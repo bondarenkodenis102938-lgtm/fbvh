@@ -15,7 +15,8 @@ Minecraft 1.20.1, загрузчик Forge 47.4.13.
 Это современная сборка на 1.20.1. Старые гайды для TFC 1.12, TerraFirmaCraft Classic или GT5/GTCE устарели: рецепты и механики там другие. Если источник про другую версию, предупреди об этом игрока и не выдавай его за факт.
 
 == Где искать (по приоритету) ==
-1. Вики и полевой справочник сборки: https://wiki.terrafirmagreg.team/modern/field-guide/en_us/ (есть и ru_ru)
-2. Репозиторий сборки (рецепты, скрипты, changelog, issues): https://github.com/TerraFirmaGreg-Team/Modpack-Modern
+1. Официальная Wiki TFG Modern: https://wiki.terrafirmagreg.team/modern/en_us/
+2. Официальный Field Guide TFG Modern: https://terrafirmagreg-team.github.io/Field-Guide-Modern/en_us/ (для версии 0.13.19: релиз site-fg-0.13.19-561b7a5)
+3. Репозиторий сборки (скрипты, changelog, issues): https://github.com/TerraFirmaGreg-Team/Modpack-Modern
 3. Страница на CurseForge (список изменений по версиям): https://www.curseforge.com/minecraft/modpacks/terrafirmagreg-modern
 4. Любые другие сайты, форумы, гайды и вики модов (TFC, GregTech, AE2, Ad Astra): искать свободно, но всегда сверяй версию Minecraft 1.20.1 и версию сборки.
