@@ -25,7 +25,7 @@ import tools
 from rcon_test import rcon
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MAX_TOOL_ROUNDS = int(os.environ.get("MAX_TOOL_ROUNDS", "8"))
+MAX_TOOL_ROUNDS = 8
 
 DEFAULT_PERSONA = (
     "Ты — Гайка, боевая подруга-кузнец на сервере TerraFirmaGreg. Говоришь как свой человек в игровом "
@@ -210,6 +210,7 @@ def run_tool(name, raw_args):
 
 def ask_llm(history, player, question, status=lambda text: None):
     deadline = time.time() + float(env("ANSWER_TIMEOUT", "180"))
+    max_tool_rounds = int(env("MAX_TOOL_ROUNDS", "8"))
     max_tool_calls = int(env("MAX_TOOL_CALLS", "16"))
     max_searches = int(env("MAX_SEARCH_CALLS", "6"))
     max_page_reads = int(env("MAX_PAGE_READS", "8"))
@@ -221,10 +222,10 @@ def ask_llm(history, player, question, status=lambda text: None):
     status("думаю…")
     force_final = False
 
-    for attempt in range(MAX_TOOL_ROUNDS + 1):
+    for attempt in range(max_tool_rounds + 1):
         remaining = deadline - time.time()
         last_chance = (
-            force_final or attempt == MAX_TOOL_ROUNDS or remaining <= 2
+            force_final or attempt == max_tool_rounds or remaining <= 2
             or used_calls >= max_tool_calls or used_chars >= max_tool_chars
             or used_tokens >= max_total_tokens
         )
@@ -246,8 +247,23 @@ def ask_llm(history, player, question, status=lambda text: None):
         calls = None if last_chance else msg.get("tool_calls")
         if not calls:
             answer = message_text(msg)
+            # Если модель упёрлась в лимит одного ответа, продолжаем с места обрыва.
+            # Это лимит одного API-вызова, а не искусственный предел длины ответа.
+            continuations = 0
+            while msg.get("_gaika_finish_reason") == "length" and continuations < 2 and time.time() < deadline:
+                continuations += 1
+                messages.append({"role": "assistant", "content": answer})
+                messages.append({"role": "user", "content":
+                    "Продолжай ответ строго с того места, где остановилась. Не повторяй уже сказанное и не делай преждевременный вывод."})
+                msg = chat_completion(
+                    messages, with_tools=False,
+                    timeout=max(5, min(float(env("LLM_REQUEST_TIMEOUT", "90")), max(5, deadline - time.time())))
+                )
+                usage = msg.get("_gaika_usage") or {}
+                used_tokens += int(usage.get("total_tokens") or 0)
+                answer += "\\n" + message_text(msg)
             if msg.get("_gaika_finish_reason") == "length":
-                log("ВНИМАНИЕ: модель оборвала ответ по лимиту выходных токенов MAX_TOKENS")
+                log("ВНИМАНИЕ: ответ всё ещё достиг лимита MAX_TOKENS после продолжений")
             return answer or "Не смогла сформулировать ответ. Попробуй переформулировать вопрос."
 
         messages.append({"role": "assistant", "content": message_text(msg), "tool_calls": calls})
