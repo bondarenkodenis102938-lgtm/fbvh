@@ -111,7 +111,7 @@ def web_search(query, site=None):
 
 def tfg_search(query):
     """Ищет сначала в официальной Wiki и Field Guide TFG Modern."""
-    query = re.sub(r"\\s+", " ", (query or "")).strip()[:250]
+    query = re.sub(r"\s+", " ", (query or "")).strip()[:250]
     if not query:
         return "Пустой запрос."
     sources = [
@@ -129,7 +129,7 @@ def tfg_search(query):
             if url in seen:
                 continue
             seen.add(url)
-            found.append("%s\n%s\n%s" % (title.strip(), url, re.sub(r"\\s+", " ", snippet).strip()[:500]))
+            found.append("%s\n%s\n%s" % (title.strip(), url, re.sub(r"\s+", " ", snippet).strip()[:500]))
     if not seen:
         return "В официальной документации TFG ничего не найдено. Попробуй другое английское название или используй общий web_search."
     return "Официальная документация TerraFirmaGreg Modern:\n\n" + "\n\n".join(found[:10])
