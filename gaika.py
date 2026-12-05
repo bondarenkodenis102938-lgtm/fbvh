@@ -166,7 +166,7 @@ def chat_completion(messages, with_tools=True, timeout=60):
     payload = {
         "model": env("LLM_MODEL", required=True),
         "messages": messages,
-        "max_tokens": int(env("MAX_TOKENS", "6000")),
+        "max_tokens": int(env("MAX_TOKENS", "12000")),
         "temperature": 0.5,
     }
     payload.update(extra_payload())
