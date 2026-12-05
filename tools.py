@@ -40,6 +40,24 @@ TOOL_SPECS = [
     {
         "type": "function",
         "function": {
+            "name": "tfg_search",
+            "description": (
+                "Специализированный поиск по официальной документации TerraFirmaGreg Modern. "
+                "Используй ПЕРВЫМ для вопросов о механиках, обработке материалов, металлургии, "
+                "машинах, планетах и особенностях сборки. Запрос формулируй по-английски, "
+                "как игровые названия. Ищи только в официальной Wiki и Field Guide TFG; "
+                "затем открой найденную страницу через read_page."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {"query": {"type": "string"}},
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "read_page",
             "description": "Читает содержимое веб-страницы (до ~12000 символов). Используй URL из результатов поиска или известных источников; читай первоисточники и проверяй версию.",
             "parameters": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]},
@@ -89,6 +107,32 @@ def web_search(query, site=None):
         "%d. %s\n   %s\n   %s" % (i, title.strip(), url, re.sub(r"\s+", " ", snippet).strip()[:300])
         for i, (title, url, snippet) in enumerate(rows, 1)
     )
+
+
+def tfg_search(query):
+    """Ищет сначала в официальной Wiki и Field Guide TFG Modern."""
+    query = re.sub(r"\\s+", " ", (query or "")).strip()[:250]
+    if not query:
+        return "Пустой запрос."
+    sources = [
+        ("Официальная Wiki", "site:wiki.terrafirmagreg.team/modern/en_us " + query),
+        ("Официальный Field Guide", "site:terrafirmagreg-team.github.io/Field-Guide-Modern/en_us " + query),
+    ]
+    found, seen = [], set()
+    for label, search_query in sources:
+        try:
+            rows = _cached(("search", search_query), lambda q=search_query: _search(q, n=6))
+        except Exception as exc:
+            found.append("%s: поиск недоступен (%s)" % (label, exc))
+            continue
+        for title, url, snippet in rows:
+            if url in seen:
+                continue
+            seen.add(url)
+            found.append("%s\n%s\n%s" % (title.strip(), url, re.sub(r"\\s+", " ", snippet).strip()[:500]))
+    if not seen:
+        return "В официальной документации TFG ничего не найдено. Попробуй другое английское название или используй общий web_search."
+    return "Официальная документация TerraFirmaGreg Modern:\n\n" + "\n\n".join(found[:10])
 
 
 class _TextExtractor(HTMLParser):
