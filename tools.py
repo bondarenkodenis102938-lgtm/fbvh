@@ -6,13 +6,18 @@
 import ipaddress
 import re
 import socket
+import threading
+import time
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
 import requests
 
-MAX_PAGE_CHARS = 6000
-MAX_DOWNLOAD = 600_000
+MAX_PAGE_CHARS = 12000
+MAX_DOWNLOAD = 1_000_000
+CACHE_TTL = 600
+_CACHE = {}
+_CACHE_LOCK = threading.Lock()
 USER_AGENT = "Mozilla/5.0 (compatible; GaikaBot/1.0)"
 
 TOOL_SPECS = [
@@ -36,11 +41,28 @@ TOOL_SPECS = [
         "type": "function",
         "function": {
             "name": "read_page",
-            "description": "Читает текст страницы по ссылке (до ~6000 символов). Ссылки бери из результатов поиска или из списка источников.",
+            "description": "Читает содержимое веб-страницы (до ~12000 символов). Используй URL из результатов поиска или известных источников; читай первоисточники и проверяй версию.",
             "parameters": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]},
         },
     },
 ]
+
+
+def _cached(key, loader):
+    now = time.time()
+    with _CACHE_LOCK:
+        item = _CACHE.get(key)
+        if item and now - item[0] < CACHE_TTL:
+            return item[1]
+    value = loader()
+    with _CACHE_LOCK:
+        _CACHE[key] = (now, value)
+        # Не даём кэшу бесконечно расти.
+        if len(_CACHE) > 200:
+            for old_key, old_item in list(_CACHE.items()):
+                if now - old_item[0] >= CACHE_TTL:
+                    _CACHE.pop(old_key, None)
+    return value
 
 
 def _search(query, n=5):
@@ -58,7 +80,7 @@ def web_search(query, site=None):
     if site:
         query = "site:%s %s" % (site.strip(), query)
     try:
-        rows = _search(query)
+        rows = _cached(("search", query), lambda: _search(query))
     except Exception as exc:  # поиск не должен ронять бота
         return "Поиск сейчас недоступен: %s" % exc
     if not rows:
@@ -134,7 +156,7 @@ def _fetch(url):
 def read_page(url):
     url = (url or "").strip()
     try:
-        body, ctype = _fetch(url)
+        body, ctype = _cached(("page", url), lambda: _fetch(url))
     except Exception as exc:
         return "Не удалось открыть страницу: %s" % exc
     text = html_to_text(body) if "html" in ctype else body
