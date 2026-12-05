@@ -261,7 +261,7 @@ def ask_llm(history, player, question, status=lambda text: None):
                 )
                 usage = msg.get("_gaika_usage") or {}
                 used_tokens += int(usage.get("total_tokens") or 0)
-                answer += "\\n" + message_text(msg)
+                answer += "\n" + message_text(msg)
             if msg.get("_gaika_finish_reason") == "length":
                 log("ВНИМАНИЕ: ответ всё ещё достиг лимита MAX_TOKENS после продолжений")
             return answer or "Не смогла сформулировать ответ. Попробуй переформулировать вопрос."
