@@ -209,14 +209,12 @@ def run_tool(name, raw_args):
 
 
 def ask_llm(history, player, question, status=lambda text: None):
-    deadline = time.time() + float(env("ANSWER_TIMEOUT", "180"))
+    deadline = time.time() + float(env("ANSWER_TIMEOUT", "300"))
     max_tool_rounds = int(env("MAX_TOOL_ROUNDS", "8"))
-    max_tool_calls = int(env("MAX_TOOL_CALLS", "16"))
-    max_searches = int(env("MAX_SEARCH_CALLS", "6"))
-    max_page_reads = int(env("MAX_PAGE_READS", "8"))
-    max_tool_chars = int(env("MAX_TOOL_RESULT_CHARS", "40000"))
-    max_total_tokens = int(env("MAX_TOTAL_TOKENS", "40000"))
-    used_calls = used_searches = used_reads = used_chars = used_tokens = 0
+    max_tool_calls = int(env("MAX_TOOL_CALLS", "32"))
+    max_tool_chars = int(env("MAX_TOOL_RESULT_CHARS", "100000"))
+    max_total_tokens = int(env("MAX_TOTAL_TOKENS", "100000"))
+    used_calls = used_chars = used_tokens = 0
     messages = [{"role": "system", "content": build_system_prompt()}, *history]
     messages.append({"role": "user", "content": "%s: %s" % (player, question)})
     status("думаю…")
@@ -272,20 +270,10 @@ def ask_llm(history, player, question, status=lambda text: None):
             if used_calls >= max_tool_calls:
                 result = "Лимит вызовов инструментов на этот вопрос достигнут. Ответь по уже собранной информации."
                 force_final = True
-            elif name == "web_search" and used_searches >= max_searches:
-                result = "Лимит поисковых запросов достигнут. Используй уже найденные источники."
-                force_final = True
-            elif name == "read_page" and used_reads >= max_page_reads:
-                result = "Лимит чтения страниц достигнут. Используй уже прочитанное."
-                force_final = True
             elif name != "anvil_solve" and used_chars >= max_tool_chars:
                 result = "Лимит объёма данных из инструментов достигнут. Подведи итог."
                 force_final = True
             else:
-                if name == "web_search":
-                    used_searches += 1
-                elif name == "read_page":
-                    used_reads += 1
                 if name != "anvil_solve":
                     status("ищу в интернете…")
                 result = str(run_tool(name, call["function"].get("arguments")))
