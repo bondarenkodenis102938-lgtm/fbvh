@@ -316,3 +316,36 @@ The `party/` and `player/` subdirectories are likely sources for team membership
 ### Next inspection step
 
 Inspect only bounded, sanitized structure from `world/ftbquests/*.snbt`, `world/ftbteams/ftbteams.snbt`, one party file, one player file, `config/ftbquests/quests/data.snbt`, one representative chapter, and the 25-byte advancement JSON files. The inspector must be read-only, cap output, redact UUIDs/player names, and never print credentials or full player-save contents. Do not inspect or download the 1.75 GB archive. No production parser has been implemented yet.
+
+
+## Read-only SNBT inspection tooling (2026-12-06)
+
+Added `scripts/inspect_ftb_data.py` as a discovery utility, not as the production collector.
+
+### What it inspects
+
+The script recursively reads bounded text files in memory over SFTP from:
+- `world/ftbquests/`
+- `world/ftbteams/`
+- `config/ftbquests/quests/` (including chapter files)
+- `world/advancements/`
+
+It prints a structural summary rather than dumping complete save files. It redacts UUIDs and identity-related scalar fields, limits file size/depth/output, and does not write to the server or save remote files locally. It uses the existing local `.env`; credentials must never be pasted into chat or committed.
+
+### Run
+
+From the Gaika project root:
+
+```cmd
+python scripts/inspect_ftb_data.py
+```
+
+The script requires the project's existing dependencies `paramiko` and `python-dotenv`. It reads only; it does not modify remote files.
+
+### Current status
+
+- Script committed to the discovery branch.
+- The script has not yet been run against the live server; its output must be reviewed before making schema claims.
+- The SNBT parser is a lightweight structural inspection parser. It is not yet a production-grade SNBT implementation and must be validated against actual files, especially typed arrays, escaped strings, and any comments or unusual syntax.
+- No UUID-to-player mapping or personal/team quest attribution has been confirmed yet.
+- Do not implement the production importer until the live inspection output and in-game cross-checks establish the real schema.
