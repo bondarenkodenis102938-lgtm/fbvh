@@ -136,6 +136,24 @@ A positive ID intersection is evidence for a relationship, not final proof of th
 8. Keep a full rebuild command that recreates the world database from current source files.
 9. Keep Gaika read-only against the world database. Store Gaika's own notes separately.
 
+## 5A. Progress semantics evidence from live inspection
+
+Latest live inspection (FTB Quests jar reported by the server inventory: 2001.4.22) produced four progress files: one team scope and three player scopes. No parser/read/limit errors occurred.
+
+Observed value shapes:
+- `started` and `completed` are compounds whose values are integers around 1.795e12. These are consistent with Unix epoch timestamps in milliseconds. FTB Quests source exposes `getStartedTime(object.id)` and `getCompletedTime(object.id)` as dates in the quest UI, and quest completion records a timestamp. Treat these as timestamp observations, not booleans.
+- `task_progress` is a compound keyed by task IDs; observed values are integers (the sampled values are 1). These are progress counters/values, not timestamps. Their meaning must be interpreted using each task's type and max-progress rules; do not globally convert every nonzero value to completed.
+- The `started` and `completed` maps match both quest IDs and task IDs. This is expected to be possible because tasks are quest objects too; do not treat task-ID matches as duplicate quests or count them as separate quest completions.
+- `claimed_rewards` has timestamp-like integer values, but its outer keys did not match the string reward IDs collected by the current analyzer. FTB issue discussion for the same FTB Quests data format notes that UUIDs in claimed-reward data are player UUIDs, not team UUIDs. The current report does not inspect enough of the map hierarchy to assign each claim safely. Keep reward-claim interpretation unknown until we inspect the exact structure and version-matched source.
+- Chapter and quest labels in the report are mostly localization keys (for example `{quests.steam_age}`), not readable display names. Preserve raw keys and add localization resolution as a separate import step.
+
+Source references consulted:
+- FTB Quests `Quest.java`: quest start/completion events record started/completed state and completion handling.
+- FTB Quests `QuestScreen.java`: extended tooltips retrieve started/completed times and render them as dates.
+- FTB issue #1991 discussion: claimed-reward data contains player UUIDs, distinct from the team UUID.
+
+Caution: these source references support the field interpretation, but the final implementation must be checked against the installed 2001.4.22 source/tag or in-game UI before promoting every detail to production semantics.
+
 ## 6. Current unknowns / validation gates
 
 - The exact meaning and value shape of `completed`, `started`, and `task_progress` entries in FTB Quests 2001.4.22.
