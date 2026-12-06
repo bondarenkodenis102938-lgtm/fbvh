@@ -282,3 +282,37 @@ This discovery was a directory/name/size inventory, not a content parser. It con
 - the structure and meaning of the 25-byte advancement JSON files.
 
 Next step: extend the read-only discovery script to list the nested contents of `world/ftbquests/`, `world/ftbteams/`, `config/ftbquests/quests/`, and relevant player metadata, then inspect only small, sanitized sample files. Do not download the 1.75 GB archive found in the server root as part of this discovery. Do not copy UUIDs, player names, credentials, or private save contents into Git.
+
+
+## Confirmed recursive discovery — 2026-12-06
+
+A read-only recursive SFTP inventory now confirms the following layout. UUIDs and player identifiers are intentionally omitted.
+
+### FTB Quests
+
+- `world/ftbquests/` contains four UUID-named `.snbt` files (72,428; 24,112; 14,980; and 21,474 bytes). Their ownership and internal schema are not yet established.
+- `config/ftbquests/quests/` contains `chapter_groups.snbt` (357 bytes), `data.snbt` (560 bytes), and `chapters/`.
+- `config/ftbquests/quests/chapters/` contains 17 chapter definition files, covering progression/topics including stone age, steam age, metallurgy, ore processing, voltage tiers, Applied Energistics 2, ComputerCraft, chemical elements, tools, and combat.
+
+### FTB Teams
+
+- `world/ftbteams/` contains `ftbteams.snbt` (60 bytes).
+- `world/ftbteams/party/` contains one UUID-named `.snbt` file (3,571 bytes).
+- `world/ftbteams/player/` contains three UUID-named `.snbt` files (801, 817, and 815 bytes).
+- `world/ftbteams/server/` exists and is empty.
+
+### Vanilla advancements and installed mods
+
+- `world/advancements/` contains three UUID-named JSON files, each 25 bytes. Their contents have not been inspected; do not assume they contain earned advancements.
+- `world/playerdata/` and `world/stats/` exist.
+- Installed relevant JARs include `ftb-quests-forge-2001.4.22.jar`, `ftb-teams-forge-2001.3.2.jar`, `ftb-library-forge-2001.2.13.jar`, `ftb-chunks-forge-2001.3.8.jar`, `ftb-essentials-forge-2001.2.4.jar`, `ftb-ranks-forge-2001.1.7.jar`, and `ftb-xmod-compat-forge-2.1.3.jar`.
+
+### Interpretation and limitations
+
+The paths suggest that quest definitions live under `config/ftbquests/quests/`, while the four UUID-named files under `world/ftbquests/` hold saved quest-related state. This is a working interpretation only. The file-to-player/team mapping and exact SNBT fields have not yet been verified.
+
+The `party/` and `player/` subdirectories are likely sources for team membership and player metadata, but their contents must be inspected before assigning identities or attributing shared progress. Do not assume the four FTB Quests files map one-to-one to the three player files and one party file.
+
+### Next inspection step
+
+Inspect only bounded, sanitized structure from `world/ftbquests/*.snbt`, `world/ftbteams/ftbteams.snbt`, one party file, one player file, `config/ftbquests/quests/data.snbt`, one representative chapter, and the 25-byte advancement JSON files. The inspector must be read-only, cap output, redact UUIDs/player names, and never print credentials or full player-save contents. Do not inspect or download the 1.75 GB archive. No production parser has been implemented yet.
