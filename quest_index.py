@@ -441,9 +441,10 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
     if status not in ("", "all", "done", "open"):
         status = ""
     done = {}
+    progress_scope = None
     if player:
         p, personal, team, combined = _progress_maps(db, player)
-        done, _ = _select_progress(personal, team, combined, scope) if p else ({}, "combined")
+        done, progress_scope = _select_progress(personal, team, combined, scope) if p else ({}, "combined")
     scored = []
     for q in db.execute("SELECT * FROM qx_quest ORDER BY chapter_order").fetchall():
         if chapter and chapter not in (q["chapter_name"] + " " + q["chapter_file"]).lower():
@@ -477,7 +478,7 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
         row["task_types"] = task_types
         if player:
             row["done"] = q["quest_id"] in done
-            row["progress_scope"] = _select_progress({}, {}, {}, scope)[1]
+            row["progress_scope"] = progress_scope
         out.append(row)
     return out
 
