@@ -283,6 +283,11 @@ WORLD_TOOL_SPECS = [
     },
 ]
 
+# Новый читаемый слой квестов (quest_index.py) заменяет старые «сырые» инструменты.
+from quest_index import QUEST_TOOL_SPECS, QUEST_TOOL_NAMES, run_quest_tool
+_REPLACED = {"list_quest_chapters", "search_quests", "get_quest_details", "get_quest_progress"}
+WORLD_TOOL_SPECS[:] = [s for s in WORLD_TOOL_SPECS if s["function"]["name"] not in _REPLACED] + QUEST_TOOL_SPECS
+
 WORLD_TOOL_NAMES = {item["function"]["name"] for item in WORLD_TOOL_SPECS}
 TOOL_SPECS.extend(WORLD_TOOL_SPECS)
 
@@ -306,6 +311,8 @@ def player_context_for_chat(player):
 
 
 def run_world_tool(name, args):
+    if name in QUEST_TOOL_NAMES:
+        return run_quest_tool(name, args)
     from world_db import (
         get_player_profile, list_quest_chapters, search_quests, get_quest_details,
         get_quest_progress, list_player_notes, save_player_note,

@@ -259,11 +259,21 @@ def get_player_context(identifier, db_path=None):
                 "SELECT COUNT(*) FROM progress_observations WHERE scope_type='team' AND scope_id=? AND state_kind='completed'",
                 (team_id,),
             ).fetchone()[0]
-        profile["progress_summary"] = {
-            "personal_completed_state_entries_unverified": personal,
-            "team_shared_completed_state_entries_unverified": team_completed,
-            "warning": "Raw FTB state entries; counts are not verified unique completed quests or tasks.",
-        }
+        try:
+            from quest_index import get_player_stage
+            stage = get_player_stage(profile["name"])
+            profile["quest_progress"] = {
+                "stage": stage.get("stage"),
+                "quests_completed": stage.get("quests_completed"),
+                "quests_total": stage.get("quests_total"),
+                "last_quest_closed_at": stage.get("last_quest_closed_at"),
+                "chapters_started": ["%s %s/%s" % (x["chapter"], x["done"], x["total"])
+                                     for x in stage.get("by_chapter", []) if x["done"]],
+                "recent_completed": [x["title"] for x in stage.get("recent_completed", [])[:5]],
+                "note": "Это реальный прогресс из FTB Quests (личный + командный). Для деталей вызови get_player_stage / get_next_quests.",
+            }
+        except Exception as exc:
+            profile["quest_progress"] = {"error": type(exc).__name__}
         profile["notes"] = [
             note for note in profile.pop("important_notes")
             if note["importance"] in ("I", "M")

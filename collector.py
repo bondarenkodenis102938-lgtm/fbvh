@@ -15,6 +15,7 @@ import paramiko
 from dotenv import load_dotenv
 
 from world_db import connect, init_db
+from quest_index import sync_lang, ensure_index
 from scripts.ftb_snbt import parse_snbt
 
 PARSER_VERSION = "ftb-snbt-1"
@@ -259,8 +260,10 @@ def run_sync(online_names=(), online_player_count=0):
                 team_count = sync_teams(sftp,root,db)
                 chapter_count = sync_chapters(sftp,root,db)
                 progress_count = sync_progress(sftp,root,db)
+                lang_count = sync_lang(sftp,root,db)
+                ensure_index(db)
                 summary = {"player_files":player_count,"team_files":team_count,
-                           "chapter_files_changed":chapter_count,"progress_files":progress_count}
+                           "chapter_files_changed":chapter_count,"progress_files":progress_count,"lang_keys":lang_count}
                 db.execute(
                     "UPDATE sync_runs SET finished_at=?,status='success',files_changed=?,summary_json=? WHERE run_id=?",
                     (int(time.time()),chapter_count,encode(summary),run_id),
