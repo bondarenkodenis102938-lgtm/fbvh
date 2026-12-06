@@ -469,7 +469,7 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
             continue
         score = sum(2 for t in tokens if t in title) + sum(
             1 for t in tokens if t in (q["items_text"] or "").lower())
-        scored.append((-score, q, task_types.split()))
+        scored.append((-score, q, task_types))
     scored.sort(key=lambda x: x[0])
     out = []
     for _, q, task_types in scored[:limit]:
