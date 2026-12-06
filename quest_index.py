@@ -461,10 +461,10 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
         if status in ("done", "open") and (not player or (status == "done") != is_done):
             continue
         title = q["title"].lower()
-        task_types = " ".join(r["task_type"] for r in db.execute(
-            "SELECT DISTINCT task_type FROM quest_tasks WHERE quest_id=?", (q["quest_id"],)))
+        task_types = [r["task_type"] for r in db.execute(
+            "SELECT DISTINCT task_type FROM quest_tasks WHERE quest_id=? ORDER BY task_type", (q["quest_id"],))]
         hay = " ".join((title, q["chapter_name"].lower(), (q["items_text"] or "").lower().replace("_", " "),
-                        (q["description"] or "").lower(), task_types.lower()))
+                        (q["description"] or "").lower(), " ".join(task_types).lower()))
         if tokens and not all(t.replace("_", " ") in hay for t in tokens):
             continue
         score = sum(2 for t in tokens if t in title) + sum(
@@ -520,8 +520,8 @@ def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") 
                     raw = json.loads(r["raw_json"] or "{}")
                 except (TypeError, ValueError):
                     raw = {}
-                out.append({"type": r[kind_col], "title": r["title"] if "title" in r.keys() else "",
-                            "data": raw})
+                out.append({"id": r[id_col], "type": r[kind_col],
+                            "title": r["title"] if "title" in r.keys() else "", "data": raw})
             return out
 
         task_rows = raw_entries("quest_tasks", "task_id", "task_type")
@@ -590,7 +590,10 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                 other = source if rel == "requires" else target
                 if other not in visited and depth < max_depth:
                     queue.append((other, depth + 1))
-        edges = list({(e["from"], e["to"], e["type"]): e for e in edges}.values())
+        unique_edges = {}
+        for edge in edges:
+            unique_edges.setdefault((edge["from"], edge["to"]), edge)
+        edges = list(unique_edges.values())
         for edge in edges:
             for endpoint in (edge["from"], edge["to"]):
                 if endpoint not in nodes and db.execute(
@@ -607,8 +610,11 @@ def list_quest_chapters() -> list[dict]:
     with connect() as db:
         ensure_index(db)
         return [dict(r) for r in db.execute(
-            "SELECT chapter_name AS chapter, COALESCE(tier,'-') AS tier, COUNT(*) AS quests "
-            "FROM qx_quest GROUP BY chapter_order ORDER BY COALESCE(tier_order,99), chapter_order")]
+            """SELECT chapter_file, chapter_name AS chapter, COALESCE(tier,'-') AS tier,
+                      COUNT(*) AS quests
+               FROM qx_quest
+               GROUP BY chapter_file, chapter_name, tier, chapter_order, tier_order
+               ORDER BY COALESCE(tier_order,99), chapter_order, chapter_name""")]
 
 
 # ---------------------------------------------------------------- описание для модели
