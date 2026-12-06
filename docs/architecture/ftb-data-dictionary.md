@@ -106,16 +106,19 @@ Until the FTB value semantics are verified, preserve the original parsed value i
 The new read-only tools are:
 
 - `scripts/ftb_mapping.py`: pure in-memory comparison helpers.
-- `scripts/analyze_ftb_mapping.py`: reads the bounded SNBT files over SFTP and emits a privacy-safe report.
+- `scripts/analyze_ftb_mapping.py`: reads bounded SNBT files over SFTP and emits a privacy-safe cross-reference report.
+- `scripts/inspect_ftb_progress_semantics.py`: reads bounded definitions/progress files and reports human-readable quest/task labels, map value shapes, nested key matches and scope attribution without printing UUIDs or opaque IDs.
 - `tests/test_ftb_mapping.py`: synthetic tests for player/team attribution, quest/task ID intersections, and identifier redaction.
 
 The analyzer checks:
-1. progress-file internal UUID against FTB Teams player and party record IDs;
-2. progress filename UUID against the internal UUID;
+1. progress filename UUID against FTB Teams player and party record IDs;
+2. the embedded `uuid` field type and whether it is a standard UUID string;
 3. party rank keys and owner against known player IDs;
-4. `completed` and `started` map keys against quest definition IDs;
+4. `completed` and `started` map keys against quest and task definition IDs;
 5. `task_progress` keys against task definition IDs;
-6. outer claimed-reward keys against quest IDs, including a possible `quest-id:reward-id` key form.
+6. claimed-reward outer keys against quest IDs, including a possible compound key form.
+
+The latest live report confirms three player-scoped files and one team-scoped file. All observed `task_progress` keys match task definition IDs. The `completed` and `started` maps contain a mixture of quest-ID matches, task-ID matches and unmatched keys. These intersections do not establish the meaning of the values.
 
 All identifiers are compared in memory. The report contains only counts, match totals, and scope labels. It does not print UUIDs, player names, team names, or opaque quest/task IDs.
 
@@ -135,16 +138,13 @@ A positive ID intersection is evidence for a relationship, not final proof of th
 
 ## 6. Current unknowns / validation gates
 
-- Which of the four quest-state files map to the three player records and the one party record.
-- Whether the internal UUID equals the filename UUID in every progress file.
-- Whether the `completed`, `started`, and `task_progress` keys fully or partially match quest/task definition IDs.
-- What the integer values in those maps mean for FTB Quests 2001.4.22.
-- Whether claimed-reward compound keys can be mapped to reward definitions without ambiguity.
-- Whether progress is team-shared, player-specific, or mixed for each file.
-- Whether the quest definitions contain duplicate quest/task IDs across chapters.
+- The exact meaning and value shape of `completed`, `started`, and `task_progress` entries in FTB Quests 2001.4.22.
+- Whether claimed-reward keys refer to reward IDs, quest IDs, or a compound encoding; inspect nested keys as well as outer keys.
+- Whether quest completion should be derived from task completion, explicit quest state, or both for this mod version.
+- Which quest chains represent TerraFirmaGreg age progression, and whether those chains align with actual unlocked gameplay.
+- Whether chapter/quest titles are localization keys and how to resolve them into player-facing labels.
 
-Do not implement the production importer or expose player progress to Gaika until these gates are checked against the live report and the in-game quest book.
-
+Do not implement the production importer or expose interpreted player progress to Gaika until the value semantics and age progression have been validated against the installed mod and the in-game quest book.
 
 ## 7. Next validation tool: progress value semantics
 
