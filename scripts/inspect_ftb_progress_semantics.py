@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import posixpath
+import re
 import stat
 from collections import Counter
 
@@ -21,6 +22,11 @@ from ftb_snbt import parse_snbt
 MAX_FILE_BYTES = 100_000
 MAX_FILES_PER_GROUP = 100
 SAMPLES_PER_KIND = 12
+UUID_RE = re.compile(r"(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+
+
+def valid_uuid(value):
+    return value.lower() if isinstance(value, str) and UUID_RE.fullmatch(value) else None
 
 
 def read_snbt(sftp, path):
@@ -173,21 +179,30 @@ def main():
         transport.connect(username=user, password=password)
         sftp = paramiko.SFTPClient.from_transport(transport)
         progress_paths, progress_skipped = list_snbt(sftp, root, "world/ftbquests")
+        player_paths, player_skipped = list_snbt(sftp, root, "world/ftbteams/player")
+        party_paths, party_skipped = list_snbt(sftp, root, "world/ftbteams/party")
         chapter_paths, chapter_skipped = list_snbt(sftp, root, "config/ftbquests/quests/chapters")
         progress, progress_errors = read_many(sftp, progress_paths, filename_uuid=True)
+        players, player_errors = read_many(sftp, player_paths)
+        parties, party_errors = read_many(sftp, party_paths)
         chapters, chapter_errors = read_many(sftp, chapter_paths)
+        player_ids = {valid_uuid(record.get("id")) for record in players}
+        party_ids = {valid_uuid(record.get("id")) for record in parties}
         quest_index, task_index, reward_index, chapter_rows = definition_indexes(chapters)
 
         rows = []
         for item in progress:
             filename_id = item.get("_filename_uuid")
             # Scope is determined only by the opaque filename UUID, never printed.
+            normalized_filename_id = valid_uuid(filename_id)
+            scope = (
+                "ambiguous" if normalized_filename_id in player_ids and normalized_filename_id in party_ids
+                else "player" if normalized_filename_id in player_ids
+                else "team" if normalized_filename_id in party_ids
+                else "unmatched"
+            )
             rows.append({
-                "scope": "team" if filename_id and len(filename_id) == 36 and filename_id in {
-                    str(record.get("id", "")).lower()
-                    for path in []
-                    for record in []
-                } else "unresolved_by_this_inspector",
+                "scope": scope,
                 "completed": classify_map(item.get("completed"), quest_index, task_index),
                 "started": classify_map(item.get("started"), quest_index, task_index),
                 "task_progress": classify_map(item.get("task_progress"), quest_index, task_index),
@@ -206,8 +221,14 @@ def main():
                 "reward_count": len(reward_index),
             },
             "progress_files": rows,
-            "read_errors": {"progress": progress_errors, "chapters": chapter_errors},
-            "skipped_over_limit": {"progress": progress_skipped, "chapters": chapter_skipped},
+            "read_errors": {
+                "progress": progress_errors, "players": player_errors,
+                "parties": party_errors, "chapters": chapter_errors,
+            },
+            "skipped_over_limit": {
+                "progress": progress_skipped, "players": player_skipped,
+                "parties": party_skipped, "chapters": chapter_skipped,
+            },
             "privacy": "No UUIDs, player names, team names or opaque quest/task/reward IDs are printed.",
         }
         print("FTB PROGRESS SEMANTICS INSPECTION (READ-ONLY)")
