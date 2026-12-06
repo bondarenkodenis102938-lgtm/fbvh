@@ -407,3 +407,92 @@ def get_quest_progress(identifier, scope="player", limit=30, db_path=None):
         )]
         return {"found": True, "scope": scope, "observations": rows,
                 "warning": "FTB progress values are preserved as raw observations; semantics are not yet verified."}
+
+
+
+def get_quest_details(quest_id, db_path=None):
+    """Return one quest with its chapter, raw dependency data, tasks and rewards."""
+    quest_id = str(quest_id or "").strip()[:128]
+    if not quest_id:
+        return {"found": False, "reason": "empty quest_id"}
+    with connect(db_path) as db:
+        row = db.execute(
+            """SELECT q.*,c.title AS chapter_title,c.subtitle AS chapter_subtitle
+               FROM quest_definitions q JOIN quest_chapters c ON c.chapter_id=q.chapter_id
+               WHERE q.quest_id=?""", (quest_id,)
+        ).fetchone()
+        if not row:
+            return {"found": False, "quest_id": quest_id}
+        quest = dict(row)
+        try:
+            dependencies = json.loads(quest.get("dependencies_json") or "[]")
+        except (TypeError, ValueError):
+            dependencies = quest.get("dependencies_json")
+        try:
+            raw = json.loads(quest.get("raw_json") or "{}")
+        except (TypeError, ValueError):
+            raw = {}
+        tasks = []
+        for item in db.execute(
+            "SELECT task_id,task_type,title,raw_json FROM quest_tasks WHERE quest_id=? ORDER BY rowid",
+            (quest_id,),
+        ):
+            task = dict(item)
+            try:
+                task["details"] = json.loads(task.pop("raw_json") or "{}")
+            except (TypeError, ValueError):
+                task["details"] = task.pop("raw_json", "")
+            tasks.append(task)
+        rewards = []
+        for item in db.execute(
+            "SELECT reward_id,reward_type,raw_json FROM quest_rewards WHERE quest_id=? ORDER BY rowid",
+            (quest_id,),
+        ):
+            reward = dict(item)
+            try:
+                reward["details"] = json.loads(reward.pop("raw_json") or "{}")
+            except (TypeError, ValueError):
+                reward["details"] = reward.pop("raw_json", "")
+            rewards.append(reward)
+        dependency_ids = []
+        if isinstance(dependencies, list):
+            for dependency in dependencies:
+                if isinstance(dependency, str):
+                    dependency_ids.append(dependency)
+                elif isinstance(dependency, dict):
+                    value = dependency.get("id") or dependency.get("quest_id")
+                    if value is not None:
+                        dependency_ids.append(str(value))
+        dependency_titles = []
+        for dep_id in dependency_ids[:100]:
+            dep = db.execute(
+                """SELECT q.quest_id,q.title,c.title AS chapter_title
+                   FROM quest_definitions q JOIN quest_chapters c ON c.chapter_id=q.chapter_id
+                   WHERE q.quest_id=?""", (dep_id,)
+            ).fetchone()
+            dependency_titles.append(dict(dep) if dep else {"quest_id": dep_id, "found": False})
+        return {
+            "found": True,
+            "quest_id": quest_id,
+            "title": quest.get("title"),
+            "chapter_id": quest.get("chapter_id"),
+            "chapter_title": quest.get("chapter_title"),
+            "chapter_subtitle": quest.get("chapter_subtitle"),
+            "description_json": quest.get("description_json"),
+            "dependencies": dependencies,
+            "resolved_dependencies": dependency_titles,
+            "repeatable": quest.get("repeatable"),
+            "tasks": tasks,
+            "rewards": rewards,
+            "raw": raw,
+        }
+
+
+def list_quest_chapters(limit=30, db_path=None):
+    limit = max(1, min(int(limit), 50))
+    with connect(db_path) as db:
+        return [dict(r) for r in db.execute(
+            """SELECT c.chapter_id,c.title,c.subtitle,c.filename,COUNT(q.quest_id) AS quest_count
+               FROM quest_chapters c LEFT JOIN quest_definitions q ON q.chapter_id=c.chapter_id
+               GROUP BY c.chapter_id ORDER BY c.rowid LIMIT ?""", (limit,)
+        )]
