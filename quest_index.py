@@ -276,6 +276,30 @@ def _done_map(db, scopes) -> dict[str, int]:
     return done
 
 
+def _progress_maps(db, player) -> tuple[dict | None, dict[str, int], dict[str, int], dict[str, int]]:
+    """Раздельные карты прогресса: личная, командная и объединённая."""
+    p = resolve_player(player, db)
+    if not p:
+        return None, {}, {}, {}
+    personal = _done_map(db, [("player", p["uuid"])])
+    team_scopes = [("team", r["team_id"]) for r in db.execute(
+        "SELECT team_id FROM team_memberships WHERE player_uuid=? AND active=1", (p["uuid"],))]
+    team = _done_map(db, team_scopes)
+    combined = dict(personal)
+    for qid, stamp in team.items():
+        combined[qid] = max(combined.get(qid, 0), stamp)
+    return dict(p), personal, team, combined
+
+
+def _select_progress(personal, team, combined, scope):
+    scope = str(scope or "combined").lower()
+    if scope in ("personal", "player"):
+        return personal, "personal"
+    if scope == "team":
+        return team, "team"
+    return combined, "combined"
+
+
 def _iso(ms: int | None) -> str | None:
     return datetime.datetime.fromtimestamp(ms / 1000).strftime("%Y-%m-%d %H:%M") if ms else None
 
@@ -445,36 +469,116 @@ def search_quests(query: str = "", limit: int = 15, player: str = "", chapter: s
         return _search_quests(db, query, limit, player, chapter, tier, status, task_type)
 
 
-def get_quest_details(quest_id: str, player: str = "") -> dict:
+def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") -> dict:
     with connect() as db:
         ensure_index(db)
         q = db.execute("SELECT * FROM qx_quest WHERE quest_id=?", (str(quest_id).strip(),)).fetchone()
         if not q:
             return {"found": False, "quest_id": quest_id}
-        done = {}
-        if player:
-            p, scopes = _scopes(db, player)
-            done = _done_map(db, scopes) if p else {}
+        p, personal, team, combined = _progress_maps(db, player) if player else (None, {}, {}, {})
+        done, scope_name = _select_progress(personal, team, combined, scope)
 
         def link(qid):
             r = db.execute("SELECT * FROM qx_quest WHERE quest_id=?", (qid,)).fetchone()
             if not r:
-                return {"title": "(неизвестный квест)"}
-            d = {"quest_id": qid, "title": r["title"], "chapter": r["chapter_name"]}
+                return {"quest_id": qid, "title": "(неизвестный квест)", "resolved": False}
+            d = {"quest_id": qid, "title": r["title"], "chapter": r["chapter_name"],
+                 "tier": r["tier"], "resolved": True,
+                 "url": "quest://" + qid}
             if player:
                 d["done"] = qid in done
             return d
-        items = lambda role: [{"item": r["item_id"], "count": r["count"]} for r in db.execute(
-            "SELECT item_id,count FROM qx_item WHERE quest_id=? AND role=?", (q["quest_id"], role))]
+
+        def raw_entries(table, id_col, kind_col):
+            rows = db.execute(
+                "SELECT * FROM " + table + " WHERE quest_id=? ORDER BY rowid", (q["quest_id"],)
+            ).fetchall()
+            out = []
+            for r in rows:
+                try:
+                    raw = json.loads(r["raw_json"] or "{}")
+                except (TypeError, ValueError):
+                    raw = {}
+                out.append({"type": r[kind_col], "title": r["title"] if "title" in r.keys() else "",
+                            "data": raw})
+            return out
+
+        task_rows = raw_entries("quest_tasks", "task_id", "task_type")
+        reward_rows = raw_entries("quest_rewards", "reward_id", "reward_type")
+        requires = [link(r["dep_id"]) for r in db.execute(
+            "SELECT dep_id FROM qx_dep WHERE quest_id=? ORDER BY dep_id", (q["quest_id"],))]
+        unlocks = [link(r["quest_id"]) for r in db.execute(
+            "SELECT quest_id FROM qx_dep WHERE dep_id=? ORDER BY quest_id LIMIT 100", (q["quest_id"],))]
         out = {
-            "found": True, **_short(q), "description": q["description"],
-            "requires": [link(r["dep_id"]) for r in db.execute("SELECT dep_id FROM qx_dep WHERE quest_id=?", (q["quest_id"],))],
-            "unlocks": [link(r["quest_id"]) for r in db.execute("SELECT quest_id FROM qx_dep WHERE dep_id=? LIMIT 12", (q["quest_id"],))],
-            "task_items": items("task"), "reward_items": items("reward"),
+            "found": True, **_short(q), "url": "quest://" + q["quest_id"],
+            "description": q["description"], "requires": requires, "unlocks": unlocks,
+            "tasks": task_rows, "rewards": reward_rows,
+            "task_items": [{"item": r["item_id"], "count": r["count"]} for r in db.execute(
+                "SELECT item_id,count FROM qx_item WHERE quest_id=? AND role='task'", (q["quest_id"],))],
+            "reward_items": [{"item": r["item_id"], "count": r["count"]} for r in db.execute(
+                "SELECT item_id,count FROM qx_item WHERE quest_id=? AND role='reward'", (q["quest_id"],))],
         }
         if player:
+            out["progress_scope"] = scope_name
             out["done"] = q["quest_id"] in done
+            out["progress"] = {
+                "personal_done": q["quest_id"] in personal,
+                "team_done": q["quest_id"] in team,
+                "combined_done": q["quest_id"] in combined,
+            }
         return out
+
+
+def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
+                   max_depth: int = 4, direction: str = "both") -> dict:
+    """Ограниченное дерево prerequisites/unlocks; узлы связаны quest:// ссылками."""
+    max_depth = max(1, min(int(max_depth), 8))
+    direction = direction if direction in ("both", "requires", "unlocks") else "both"
+    with connect() as db:
+        ensure_index(db)
+        root = db.execute("SELECT * FROM qx_quest WHERE quest_id=?", (str(quest_id).strip(),)).fetchone()
+        if not root:
+            return {"found": False, "quest_id": quest_id}
+        p, personal, team, combined = _progress_maps(db, player) if player else (None, {}, {}, {})
+        done, scope_name = _select_progress(personal, team, combined, scope)
+        nodes, edges, unresolved = {}, [], set()
+        queue = [(root["quest_id"], 0)]
+        visited = set()
+        while queue and len(nodes) < 250:
+            current, depth = queue.pop(0)
+            if current in visited:
+                continue
+            visited.add(current)
+            row = db.execute("SELECT * FROM qx_quest WHERE quest_id=?", (current,)).fetchone()
+            if not row:
+                unresolved.add(current)
+                continue
+            node = {"quest_id": current, "title": row["title"], "chapter": row["chapter_name"],
+                    "tier": row["tier"], "url": "quest://" + current,
+                    "done": current in done if player else None}
+            nodes[current] = node
+            relations = []
+            if direction in ("both", "requires"):
+                relations.extend(("requires", r["dep_id"], current) for r in db.execute(
+                    "SELECT dep_id FROM qx_dep WHERE quest_id=? ORDER BY dep_id", (current,)))
+            if direction in ("both", "unlocks"):
+                relations.extend(("unlocks", current, r["quest_id"]) for r in db.execute(
+                    "SELECT quest_id FROM qx_dep WHERE dep_id=? ORDER BY quest_id", (current,)))
+            for rel, source, target in relations:
+                edges.append({"from": source, "to": target, "type": rel})
+                other = source if rel == "requires" else target
+                if other not in visited and depth < max_depth:
+                    queue.append((other, depth + 1))
+        for edge in edges:
+            for endpoint in (edge["from"], edge["to"]):
+                if endpoint not in nodes and db.execute(
+                    "SELECT 1 FROM qx_quest WHERE quest_id=?", (endpoint,)).fetchone() is None:
+                    unresolved.add(endpoint)
+        return {"found": True, "root": quest_id, "direction": direction,
+                "progress_scope": scope_name if player else None,
+                "nodes": list(nodes.values()), "edges": edges,
+                "unresolved_dependencies": sorted(unresolved),
+                "truncated": bool(queue) or len(nodes) >= 250}
 
 
 def list_quest_chapters() -> list[dict]:
