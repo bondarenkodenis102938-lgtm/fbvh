@@ -1,0 +1,3637 @@
+.venv) C:\Users\aidaa\Downloads\няшки прокляшки\dataset\10_lian\Gaika_git>python scripts\inspect_ftb_data.py
+READ-ONLY FTB DATA INSPECTION
+Remote files are read into memory only; no server writes or local downloads.
+UUIDs and identity-related fields are redacted. Scalar samples are limited.
+
+### config/ftbquests/quests/chapter_groups.snbt (357 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (1 keys)
+$.chapter_groups: list (5 items)
+$.chapter_groups item types: {'dict': 5}
+$.chapter_groups[0]: compound (2 keys)
+$.chapter_groups[0].id: 3C4612A920658A7E
+$.chapter_groups[0].title: {quests.groups.primitive}
+
+### config/ftbquests/quests/data.snbt (560 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (20 keys)
+$.default_autoclaim_rewards: disabled
+$.default_consume_items: False
+$.default_quest_disable_jei: False
+$.default_quest_shape: square
+$.default_reward_team: False
+$.detection_delay: 20
+$.disable_gui: False
+$.drop_book_on_death: False
+$.drop_loot_crates: False
+$.emergency_items_cooldown: 300
+$.grid_scale: 0.5
+$.hide_excluded_quests: False
+$.icon: tfg:terra_firma_greg
+$.lock_message: e
+$.loot_crate_no_drop: compound (3 keys)
+$.loot_crate_no_drop.boss: 0
+$.loot_crate_no_drop.monster: 600
+$.loot_crate_no_drop.passive: 4000
+$.pause_game: True
+$.progression_mode: linear
+$.show_lock_icons: True
+$.title: TerraFirmaGreg
+$.version: 13
+
+### config/ftbquests/quests/iv__insane_voltage.snbt (1898 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 21D975CEBDE06BA9
+$.icon: tfg:iv_universal_circuit
+$.id: 32EF20533F323E02
+$.order_index: 1
+$.quest_links: list (0 items)
+$.quests: list (3 items)
+$.quests item types: {'dict': 3}
+$.quests[0]: compound (9 keys)
+$.quests[0].description: list (5 items)
+$.quests[0].description item types: {'str': 5}
+$.quests[0].description[0] sample: This Chapter will be updated later on with &lSpace Progression&r.
+$.quests[0].icon: createdeco:decal_warning
+$.quests[0].id: 6C19392E36A88F33
+$.quests[0].size: 2.5
+$.quests[0].subtitle: Here be dragons!
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 16F17ECCB810D2CB
+$.quests[0].tasks[0].title: Okay I understand it's not up to date
+$.quests[0].tasks[0].type: checkmark
+$.quests[0].title: Work in Progress
+$.quests[0].x: 4.0
+$.quests[0].y: 7.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: The quests are outdated. They will be update in a later update.
+$.title: &1IV&r - Insane Voltage &6(WIP)&r
+
+### config/ftbquests/quests/queststfg.snbt (4490 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (13 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.disable_toast: True
+$.filename: <redacted>
+$.group:
+$.icon: tfg:terra_firma_greg
+$.id: 5DD2C08324B24805
+$.images: list (2 items)
+$.images item types: {'dict': 2}
+$.images[0]: compound (6 keys)
+$.images[0].height: 2.0
+$.images[0].image: tfg:textures/gui/tfg_logo_title_4181x688_with_shadow.png
+$.images[0].rotation: 0.0
+$.images[0].width: 12.15406976744186
+$.images[0].x: 0.0
+$.images[0].y: -3.0
+$.order_index: 0
+$.quest_links: list (0 items)
+$.quests: list (8 items)
+$.quests item types: {'dict': 8}
+$.quests[0]: compound (10 keys)
+$.quests[0].can_repeat: False
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.tfg.welcome.desc}
+$.quests[0].icon: tfg:terra_firma_greg
+$.quests[0].id: 427814F6E9386772
+$.quests[0].shape: gear
+$.quests[0].size: 4.0
+$.quests[0].subtitle: {quests.tfg.welcome.subtitle}
+$.quests[0].title: {quests.tfg.welcome.title}
+$.quests[0].x: 0.0
+$.quests[0].y: 0.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.tfg.subtitle}
+$.title: {quests.tfg}
+
+### config/ftbquests/quests/progression.snbt (11589 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.disable_toast: True
+$.filename: <redacted>
+$.group: 19428C6E7A36D463
+$.icon: compound (3 keys)
+$.icon.Count: 1
+$.icon.id: gtceu:lapotronic_energy_orb
+$.icon.tag: compound (1 keys)
+$.icon.tag.Charge: 250000000
+$.id: 28EBC0FF82EFD94B
+$.order_index: 2
+$.quest_links: list (38 items)
+$.quest_links item types: {'dict': 38}
+$.quest_links[0]: compound (5 keys)
+$.quest_links[0].id: 77A0335E38D755CA
+$.quest_links[0].linked_quest: 0DBC148D92A9F69F
+$.quest_links[0].shape: square
+$.quest_links[0].x: 0.0
+$.quest_links[0].y: 1.0
+$.quests: list (18 items)
+$.quests item types: {'dict': 18}
+$.quests[0]: compound (11 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 0DBC148D92A9F69F
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.development.hull_lv.desc}
+$.quests[0].hide_dependency_lines: True
+$.quests[0].icon: gtceu:lv_machine_hull
+$.quests[0].id: 4252B1AF36FFB4F6
+$.quests[0].progression_mode: linear
+$.quests[0].size: 1.0
+$.quests[0].subtitle: {quests.development.hull_lv.subtitle}
+$.quests[0].title: {quests.development.hull_lv.title}
+$.quests[0].x: 0.0
+$.quests[0].y: -3.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.development.subtitle}
+$.title: {quests.development}
+
+### config/ftbquests/quests/cc.snbt (24026 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 31B01EAD21CA863A
+$.icon: computercraft:computer_advanced
+$.id: 1A6D6B70EC13DDC6
+$.images: list (4 items)
+$.images item types: {'dict': 4}
+$.images[0]: compound (6 keys)
+$.images[0].height: 3.0
+$.images[0].image: ad_astra:textures/environment/moon.png
+$.images[0].rotation: 0.0
+$.images[0].width: 3.0
+$.images[0].x: -6.5
+$.images[0].y: 3.5
+$.order_index: 3
+$.quest_links: list (0 items)
+$.quests: list (55 items)
+$.quests item types: {'dict': 55}
+$.quests[0]: compound (7 keys)
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.computer.welcome.desc}
+$.quests[0].id: 5F2D9F4908401D0D
+$.quests[0].subtitle: {quests.computer.welcome.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 2E906826F6FDAF5F
+$.quests[0].tasks[0].item: computercraft:computer_normal
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.computer.welcome.title}
+$.quests[0].x: -6.0
+$.quests[0].y: 3.5
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.computer.subtitle}
+$.title: {quests.computer}
+
+### config/ftbquests/quests/questssteam_age.snbt (30088 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 3C4612A920658A7E
+$.icon: compound (3 keys)
+$.icon.Count: 1
+$.icon.ForgeCaps: compound (1 keys)
+$.icon.ForgeCaps.tfc:item_heat: compound (2 keys)
+$.icon.ForgeCaps.tfc:item_heat.heat: 0.0
+$.icon.ForgeCaps.tfc:item_heat.ticks: 0
+$.icon.id: gtceu:steel_gear
+$.id: 784A885090386609
+$.order_index: 2
+$.quest_links: list (4 items)
+$.quest_links item types: {'dict': 4}
+$.quest_links[0]: compound (5 keys)
+$.quest_links[0].id: 7C03FE015586C652
+$.quest_links[0].linked_quest: 55213ACBF5F5D398
+$.quest_links[0].shape: heart
+$.quest_links[0].x: -10.5
+$.quest_links[0].y: 17.0
+$.quests: list (51 items)
+$.quests item types: {'dict': 51}
+$.quests[0]: compound (10 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 209958FE2EEA5D72
+$.quests[0].description: list (3 items)
+$.quests[0].description item types: {'str': 3}
+$.quests[0].description[0] sample: {quests.steam_age.boilers.desc.1}
+$.quests[0].id: 46FA9DD4755A5548
+$.quests[0].shape: octagon
+$.quests[0].size: 2.0
+$.quests[0].subtitle: {quests.steam_age.boilers.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (4 keys)
+$.quests[0].tasks[0].id: 07FFA9C76EE39D36
+$.quests[0].tasks[0].item: compound (3 keys)
+$.quests[0].tasks[0].item.Count: 1
+$.quests[0].tasks[0].item.id: ftbfiltersystem:smart_filter
+$.quests[0].tasks[0].item.tag: compound (1 keys)
+$.quests[0].tasks[0].item.tag.ftbfiltersystem:filter: or(item(gtceu:hp_steam_solid_boiler)item(gtceu:hp_steam_liquid_boiler)item(gtceu:hp_ste...
+$.quests[0].tasks[0].title: {quests.steam_age.boilers.tasks}
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.steam_age.boilers.title}
+$.quests[0].x: -19.5
+$.quests[0].y: 7.75
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.steam_age.subtitle}
+$.title: {quests.steam_age}
+
+### config/ftbquests/quests/ore_processing.snbt (30767 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 31B01EAD21CA863A
+$.icon: gtceu:pure_sapphire_dust
+$.id: 24C1683140DBB5F2
+$.images: list (9 items)
+$.images item types: {'dict': 9}
+$.images[0]: compound (6 keys)
+$.images[0].height: 2.0
+$.images[0].image: ftblibrary:icons/star
+$.images[0].rotation: 0.0
+$.images[0].width: 2.0
+$.images[0].x: -3.5
+$.images[0].y: -11.0
+$.order_index: 0
+$.quest_links: list (22 items)
+$.quest_links item types: {'dict': 22}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 2425C5C5109FD90C
+$.quest_links[0].linked_quest: 48C1E980F7D64317
+$.quest_links[0].x: -6.5
+$.quest_links[0].y: -13.0
+$.quests: list (43 items)
+$.quests item types: {'dict': 43}
+$.quests[0]: compound (10 keys)
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.ore_proc.native_ore.desc}
+$.quests[0].icon: compound (3 keys)
+$.quests[0].icon.Count: 1
+$.quests[0].icon.ForgeCaps: compound (1 keys)
+$.quests[0].icon.ForgeCaps.tfc:item_heat: compound (2 keys)
+$.quests[0].icon.ForgeCaps.tfc:item_heat.heat: 0.0
+$.quests[0].icon.ForgeCaps.tfc:item_heat.ticks: 0
+$.quests[0].icon.id: tfc:ore/rich_native_copper
+$.quests[0].id: 5D09BEE61210DF02
+$.quests[0].shape: gear
+$.quests[0].size: 2.0
+$.quests[0].subtitle: {quests.ore_proc.native_ore.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 1F5D8018334CFB8F
+$.quests[0].tasks[0].title: {quests.ore_proc.native_ore.task}
+$.quests[0].tasks[0].type: checkmark
+$.quests[0].title: {quests.ore_proc.native_ore.title}
+$.quests[0].x: -8.5
+$.quests[0].y: -17.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.ore_proc.subtitle}
+$.title: {quests.ore_proc}
+
+### config/ftbquests/quests/applied_energistics_2.snbt (32614 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (13 keys)
+$.autofocus_id: 6CF08AFB924905F0
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 31B01EAD21CA863A
+$.icon: ae2:controller
+$.id: 19B072F39A8AC31F
+$.images: list (7 items)
+$.images item types: {'dict': 7}
+$.images[0]: compound (6 keys)
+$.images[0].height: 1.5
+$.images[0].image: ae2:block/mysterious_cube_end_emissive
+$.images[0].rotation: 0.0
+$.images[0].width: 1.5
+$.images[0].x: -5.0
+$.images[0].y: 2.0
+$.order_index: 2
+$.quest_links: list (1 items)
+$.quest_links item types: {'dict': 1}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 6845144F7EA1081D
+$.quest_links[0].linked_quest: 24158DEE63DAEB41
+$.quest_links[0].x: 6.0
+$.quest_links[0].y: -3.5
+$.quests: list (69 items)
+$.quests item types: {'dict': 69}
+$.quests[0]: compound (10 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 00A2566109144D7F
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.ae2.certus_quartz.desc}
+$.quests[0].id: 396E85A39FF414CF
+$.quests[0].shape: gear
+$.quests[0].size: 2.0
+$.quests[0].subtitle: {quests.ae2.certus_quartz.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (4 keys)
+$.quests[0].tasks[0].id: 2BD92F72533B9DA8
+$.quests[0].tasks[0].item: compound (3 keys)
+$.quests[0].tasks[0].item.Count: 1
+$.quests[0].tasks[0].item.id: ftbfiltersystem:smart_filter
+$.quests[0].tasks[0].item.tag: compound (1 keys)
+$.quests[0].tasks[0].item.tag.ftbfiltersystem:filter: or(item(gtceu:poor_raw_certus_quartz)item(gtceu:raw_certus_quartz)item(gtceu:rich_raw_c...
+$.quests[0].tasks[0].title: {quests.ae2.certus_quartz.task}
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.ae2.certus_quartz.title}
+$.quests[0].x: -9.5
+$.quests[0].y: 0.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.ae2.subtitle}
+$.title: {quests.ae2}
+
+### config/ftbquests/quests/gregtech_energy.snbt (33829 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (13 keys)
+$.autofocus_id: 06B2E38F7DCF2678
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 31B01EAD21CA863A
+$.icon: gtceu:max_battery
+$.id: 6540429F3CA4DA1B
+$.images: list (7 items)
+$.images item types: {'dict': 7}
+$.images[0]: compound (6 keys)
+$.images[0].height: 2.0
+$.images[0].image: ftblibrary:icons/star
+$.images[0].rotation: 0.0
+$.images[0].width: 2.0
+$.images[0].x: 3.0
+$.images[0].y: -5.0
+$.order_index: 1
+$.quest_links: list (0 items)
+$.quests: list (53 items)
+$.quests item types: {'dict': 53}
+$.quests[0]: compound (10 keys)
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.gregtech_energy.start.desc}
+$.quests[0].icon: gtceu:uhv_ultimate_battery
+$.quests[0].id: 06B2E38F7DCF2678
+$.quests[0].shape: gear
+$.quests[0].size: 3.0
+$.quests[0].subtitle: {quests.gregtech_energy.start.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 07E1FA6A1BB796D4
+$.quests[0].tasks[0].title: {quests.gregtech_energy.start.task}
+$.quests[0].tasks[0].type: checkmark
+$.quests[0].title: {quests.gregtech_energy.start.title}
+$.quests[0].x: 0.0
+$.quests[0].y: -9.5
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.gregtech_energy.subtitle}
+$.title: {quests.gregtech_energy}
+
+### config/ftbquests/quests/chemical_elements.snbt (41555 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 31B01EAD21CA863A
+$.icon: tfg:flask
+$.id: 2477DBCE1DD223C0
+$.images: list (45 items)
+$.images item types: {'dict': 45}
+$.images[0]: compound (6 keys)
+$.images[0].height: 1.0
+$.images[0].image: ftbquests:textures/shapes/square/outline.png
+$.images[0].rotation: 0.0
+$.images[0].width: 1.0
+$.images[0].x: 2.0
+$.images[0].y: 3.0
+$.order_index: 4
+$.quest_links: list (0 items)
+$.quests: list (78 items)
+$.quests item types: {'dict': 78}
+$.quests[0]: compound (9 keys)
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.chemical_elements.hydrogen.desc}
+$.quests[0].disable_toast: True
+$.quests[0].icon: gtceu:hydrogen_bucket
+$.quests[0].id: 417807F06314E78F
+$.quests[0].subtitle: {quests.chemical_elements.element} #1
+$.quests[0].tasks: list (3 items)
+$.quests[0].tasks item types: {'dict': 3}
+$.quests[0].tasks[0]: compound (5 keys)
+$.quests[0].tasks[0].disable_toast: True
+$.quests[0].tasks[0].id: 1BCC8FDB759F9489
+$.quests[0].tasks[0].item: compound (3 keys)
+$.quests[0].tasks[0].item.Count: 1
+$.quests[0].tasks[0].item.id: ftbfiltersystem:smart_filter
+$.quests[0].tasks[0].item.tag: compound (1 keys)
+$.quests[0].tasks[0].item.tag.ftbfiltersystem:filter: or(nbt(fuzzy:{fluid:{FluidName:"gtceu:hydrogen"}})nbt(fuzzy:{Fluid:{FluidName:"gtceu:hy...
+$.quests[0].tasks[0].title: {material.gtceu.hydrogen}
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {material.gtceu.hydrogen}
+$.quests[0].x: 0.0
+$.quests[0].y: 0.0
+$.title: {quests.chemical_elements.chapter_title}
+
+### config/ftbquests/quests/tips__combat.snbt (46434 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 19428C6E7A36D463
+$.icon: compound (3 keys)
+$.icon.Count: 1
+$.icon.id: gtceu:neutronium_sword
+$.icon.tag: compound (6 keys)
+$.icon.tag.Damage: 0
+$.icon.tag.DisallowContainerItem: 0
+$.icon.tag.GT.Behaviours: compound (0 keys)
+$.icon.tag.GT.Tool: compound (4 keys)
+$.icon.tag.GT.Tool.AttackDamage: 103.0
+$.icon.tag.GT.Tool.AttackSpeed: -2.4
+$.icon.tag.GT.Tool.DefaultEnchantments: list (0 items)
+$.icon.tag.GT.Tool.MaxDamage: 65534
+$.icon.tag.HideFlags: 2
+$.icon.tag.Unbreakable: 1
+$.id: 72E4C93BA4A0AD00
+$.images: list (1 items)
+$.images item types: {'dict': 1}
+$.images[0]: compound (7 keys)
+$.images[0].alpha: 128
+$.images[0].height: 4.0
+$.images[0].image: applied_armorer:textures/gun/hud/moritz_sniper_semi_k30.png
+$.images[0].rotation: 0.0
+$.images[0].width: 8.0
+$.images[0].x: 13.5
+$.images[0].y: -6.0
+$.order_index: 1
+$.quest_links: list (14 items)
+$.quest_links item types: {'dict': 14}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 4016D8415F59B1A4
+$.quest_links[0].linked_quest: 38FF003C9349C0F2
+$.quest_links[0].x: 16.5
+$.quest_links[0].y: -1.5
+$.quests: list (56 items)
+$.quests item types: {'dict': 56}
+$.quests[0]: compound (10 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 0EDFCD5F30AAE7D7
+$.quests[0].disable_toast: True
+$.quests[0].icon: compound (3 keys)
+$.quests[0].icon.Count: 1
+$.quests[0].icon.ForgeCaps: compound (1 keys)
+$.quests[0].icon.ForgeCaps.tfc:item_heat: compound (2 keys)
+$.quests[0].icon.ForgeCaps.tfc:item_heat.heat: 0.0
+$.quests[0].icon.ForgeCaps.tfc:item_heat.ticks: 0
+$.quests[0].icon.id: tfc:metal/anvil/wrought_iron
+$.quests[0].id: 611C053A562DA9F0
+$.quests[0].shape: octagon
+$.quests[0].size: 1.5
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (4 keys)
+$.quests[0].tasks[0].disable_toast: True
+$.quests[0].tasks[0].id: 589AB2C0FCE86092
+$.quests[0].tasks[0].item: compound (3 keys)
+$.quests[0].tasks[0].item.Count: 1
+$.quests[0].tasks[0].item.ForgeCaps: compound (1 keys)
+$.quests[0].tasks[0].item.ForgeCaps.tfc:item_heat: compound (2 keys)
+$.quests[0].tasks[0].item.ForgeCaps.tfc:item_heat.heat: 0.0
+$.quests[0].tasks[0].item.ForgeCaps.tfc:item_heat.ticks: 0
+$.quests[0].tasks[0].item.id: tfc:metal/anvil/wrought_iron
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.combat_tips.iron_main.title}
+$.quests[0].x: 3.0
+$.quests[0].y: 0.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.combat.subtitle}
+$.title: {quests.combat}
+
+### config/ftbquests/quests/hv__high_voltage.snbt (47207 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 44D0F3E5067B5AB8
+$.icon: tfg:hv_universal_circuit
+$.id: 237BDB19A9495869
+$.order_index: 2
+$.quest_links: list (10 items)
+$.quest_links item types: {'dict': 10}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 2583D0B64E51FAC8
+$.quest_links[0].linked_quest: 5063FDFFBE3E4855
+$.quest_links[0].x: 0.0
+$.quest_links[0].y: -11.0
+$.quests: list (76 items)
+$.quests item types: {'dict': 76}
+$.quests[0]: compound (10 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 0021051273D48936
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.high_voltage.energium_crystals.desc}
+$.quests[0].icon: gtceu:energy_crystal
+$.quests[0].id: 55552589C581EE9E
+$.quests[0].size: 1.0
+$.quests[0].subtitle: {quests.high_voltage.energium_crystals.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 35D2AE2899F60BC3
+$.quests[0].tasks[0].item: gtceu:energy_crystal
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.high_voltage.energium_crystals.title}
+$.quests[0].x: -4.0
+$.quests[0].y: -4.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.high_voltage.subtitle}
+$.title: {quests.high_voltage}
+
+### config/ftbquests/quests/mv__medium_voltage.snbt (54273 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape: square
+$.filename: <redacted>
+$.group: 44D0F3E5067B5AB8
+$.icon: tfg:mv_universal_circuit
+$.id: 43E779CEEB25D55B
+$.order_index: 1
+$.quest_links: list (4 items)
+$.quest_links item types: {'dict': 4}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 4EEC4E3BE1B3D3B1
+$.quest_links[0].linked_quest: 222295CD03AF00DC
+$.quest_links[0].x: -1.5
+$.quest_links[0].y: -6.0
+$.quests: list (84 items)
+$.quests item types: {'dict': 84}
+$.quests[0]: compound (12 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 22E462070F8B027A
+$.quests[0].description: list (7 items)
+$.quests[0].description item types: {'str': 7}
+$.quests[0].description[0] sample: {quests.medium_voltage.pyrolyse.desc.1}
+$.quests[0].icon: gtceu:pyrolyse_oven
+$.quests[0].id: 53DC6E32C41C94C3
+$.quests[0].optional: True
+$.quests[0].shape: square
+$.quests[0].size: 1.0
+$.quests[0].subtitle: {quests.medium_voltage.pyrolyse.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 0FD2962C232149F8
+$.quests[0].tasks[0].item: gtceu:pyrolyse_oven
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.medium_voltage.pyrolyse.title}
+$.quests[0].x: -1.0
+$.quests[0].y: -0.5
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.medium_voltage.subtitle}
+$.title: {quests.medium_voltage}
+
+### config/ftbquests/quests/lv__low_voltage.snbt (54774 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 44D0F3E5067B5AB8
+$.icon: tfg:lv_universal_circuit
+$.id: 7D50771C3FE033D7
+$.order_index: 0
+$.quest_links: list (7 items)
+$.quest_links item types: {'dict': 7}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 0EA7766FE6845121
+$.quest_links[0].linked_quest: 0FFBB6177DEB0A23
+$.quest_links[0].x: -14.5
+$.quest_links[0].y: 15.0
+$.quests: list (92 items)
+$.quests item types: {'dict': 92}
+$.quests[0]: compound (11 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 2F7617C0C4B330DE
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.low_voltage.lv_fluid_regulator.desc}
+$.quests[0].id: 47D4545452F05E37
+$.quests[0].optional: True
+$.quests[0].shape: square
+$.quests[0].size: 1.0
+$.quests[0].subtitle: {quests.low_voltage.lv_fluid_regulator.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 5E8D784C83A4F672
+$.quests[0].tasks[0].item: gtceu:lv_fluid_regulator
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.low_voltage.lv_fluid_regulator.title}
+$.quests[0].x: 7.0
+$.quests[0].y: -8.5
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.low_voltage.subtitle}
+$.title: {quests.low_voltage}
+
+### config/ftbquests/quests/ev__extreme_voltage.snbt (61469 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 21D975CEBDE06BA9
+$.icon: tfg:ev_universal_circuit
+$.id: 6B1AD2350778D945
+$.images: list (1 items)
+$.images item types: {'dict': 1}
+$.images[0]: compound (7 keys)
+$.images[0].alpha: 32
+$.images[0].height: 8.0
+$.images[0].image: gtceu:textures/gui/overlay/atomic_overlay_2.png
+$.images[0].rotation: 0.0
+$.images[0].width: 8.0
+$.images[0].x: 10.0
+$.images[0].y: 7.0
+$.order_index: 0
+$.quest_links: list (9 items)
+$.quest_links item types: {'dict': 9}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 0D951ADFB3AF2E74
+$.quest_links[0].linked_quest: 7B2EE67E37809269
+$.quest_links[0].x: 5.0
+$.quest_links[0].y: -1.0
+$.quests: list (101 items)
+$.quests item types: {'dict': 101}
+$.quests[0]: compound (9 keys)
+$.quests[0].description: list (3 items)
+$.quests[0].description item types: {'str': 3}
+$.quests[0].description[0] sample: {quests.extreme_voltage.welcome_to_ev.desc.1}
+$.quests[0].id: 4EA8888B12D75BF1
+$.quests[0].shape: gear
+$.quests[0].size: 3.0
+$.quests[0].subtitle: {quests.extreme_voltage.welcome_to_ev.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 31E403AF10910BA2
+$.quests[0].tasks[0].item: gtceu:ev_machine_hull
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.extreme_voltage.welcome_to_ev.title}
+$.quests[0].x: -3.75
+$.quests[0].y: 0.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.extreme_voltage.subtitle}
+$.title: {quests.extreme_voltage}
+
+### config/ftbquests/quests/questsstoneage.snbt (61783 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (13 keys)
+$.autofocus_id: 3630ED3B85753BB2
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 3C4612A920658A7E
+$.icon: tfc:rock/loose/granite
+$.id: 66469D508CDD9C7E
+$.images: list (1 items)
+$.images item types: {'dict': 1}
+$.images[0]: compound (7 keys)
+$.images[0].alpha: 200
+$.images[0].height: 3.0
+$.images[0].image: ad_astra:textures/gui/sprites/sun.png
+$.images[0].rotation: 0.0
+$.images[0].width: 3.0
+$.images[0].x: 0.0
+$.images[0].y: 3.0
+$.order_index: 0
+$.quest_links: list (6 items)
+$.quest_links item types: {'dict': 6}
+$.quest_links[0]: compound (6 keys)
+$.quest_links[0].id: 409385C6F6640BEA
+$.quest_links[0].linked_quest: 427814F6E9386772
+$.quest_links[0].shape: gear
+$.quest_links[0].size: 4.0
+$.quest_links[0].x: 4.0
+$.quest_links[0].y: 0.0
+$.quests: list (79 items)
+$.quests item types: {'dict': 79}
+$.quests[0]: compound (10 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 427814F6E9386772
+$.quests[0].description: list (4 items)
+$.quests[0].description item types: {'str': 4}
+$.quests[0].description[0] sample: {quests.stone_age.find_rock.desc}
+$.quests[0].guide_page: tfg:field_guide tfg:craftsmanship/sticks_and_stones
+$.quests[0].id: 78E3BF0BEB48635B
+$.quests[0].size: 1.0
+$.quests[0].subtitle: {quests.stone_age.find_rock.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (4 keys)
+$.quests[0].tasks[0].id: 4FEBB1E609A34025
+$.quests[0].tasks[0].item: compound (3 keys)
+$.quests[0].tasks[0].item.Count: 1
+$.quests[0].tasks[0].item.id: ftbfiltersystem:smart_filter
+$.quests[0].tasks[0].item.tag: compound (1 keys)
+$.quests[0].tasks[0].item.tag.ftbfiltersystem:filter: or(item_tag(tfc:rock_knapping)item(minecraft:flint))
+$.quests[0].tasks[0].title: {quests.stone_age.find_rock.task}
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.stone_age.find_rock.title}
+$.quests[0].x: 7.0
+$.quests[0].y: 0.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.stone_age.subtitle}
+$.title: {quests.stone_age}
+
+### config/ftbquests/quests/tips__tools.snbt (69872 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (11 keys)
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 19428C6E7A36D463
+$.icon: create:white_toolbox
+$.id: 254D02A31AA8EB49
+$.order_index: 0
+$.quest_links: list (2 items)
+$.quest_links item types: {'dict': 2}
+$.quest_links[0]: compound (4 keys)
+$.quest_links[0].id: 1AD1F9822B738105
+$.quest_links[0].linked_quest: 2E36E5755B2F551C
+$.quest_links[0].x: 1.5
+$.quest_links[0].y: 8.5
+$.quests: list (106 items)
+$.quests item types: {'dict': 106}
+$.quests[0]: compound (11 keys)
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.tfg_tips.tools_tips.tools.desc}
+$.quests[0].disable_toast: True
+$.quests[0].icon: ad_astra:wrench
+$.quests[0].id: 72B3EA6588E18CCC
+$.quests[0].shape: gear
+$.quests[0].size: 3.0
+$.quests[0].subtitle: {quests.tfg_tips.tools_tips.tools.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (5 keys)
+$.quests[0].tasks[0].dimension: minecraft:overworld
+$.quests[0].tasks[0].icon: gtceu:overworld_marker
+$.quests[0].tasks[0].id: 255F794ADFBEE7B7
+$.quests[0].tasks[0].title: {quests.stone_age.temperature.task}
+$.quests[0].tasks[0].type: dimension
+$.quests[0].title: {quests.tfg_tips.tools_tips.tools.title}
+$.quests[0].x: 0.0
+$.quests[0].y: 2.0
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.tfg_tips.tools_tips.subtitle}
+$.title: {quests.tfg_tips.tools_tips.title}
+
+### config/ftbquests/quests/questsmetallurgy.snbt (85327 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.autofocus_id: 3C173357029AB649
+$.default_hide_dependency_lines: False
+$.default_quest_shape:
+$.filename: <redacted>
+$.group: 3C4612A920658A7E
+$.icon: compound (3 keys)
+$.icon.Count: 1
+$.icon.ForgeCaps: compound (1 keys)
+$.icon.ForgeCaps.tfc:item_heat: compound (2 keys)
+$.icon.ForgeCaps.tfc:item_heat.heat: 0.0
+$.icon.ForgeCaps.tfc:item_heat.ticks: 0
+$.icon.id: gtceu:wrought_iron_ingot
+$.id: 5F560FF28458A555
+$.order_index: 1
+$.quest_links: list (27 items)
+$.quest_links item types: {'dict': 27}
+$.quest_links[0]: compound (5 keys)
+$.quest_links[0].id: 19CF6D922179DFF9
+$.quest_links[0].linked_quest: 11C45DBB20ED7647
+$.quest_links[0].shape: heart
+$.quest_links[0].x: 3.125
+$.quest_links[0].y: -13.375
+$.quests: list (113 items)
+$.quests item types: {'dict': 113}
+$.quests[0]: compound (10 keys)
+$.quests[0].dependencies: list (1 items)
+$.quests[0].dependencies item types: {'str': 1}
+$.quests[0].dependencies[0] sample: 003EB186944BD36E
+$.quests[0].description: list (1 items)
+$.quests[0].description item types: {'str': 1}
+$.quests[0].description[0] sample: {quests.metal_age.this_is_a_bucket.desc}
+$.quests[0].id: 25551B8DB67BE0A9
+$.quests[0].shape: gear
+$.quests[0].size: 4.0
+$.quests[0].subtitle: {quests.metal_age.this_is_a_bucket.subtitle}
+$.quests[0].tasks: list (1 items)
+$.quests[0].tasks item types: {'dict': 1}
+$.quests[0].tasks[0]: compound (3 keys)
+$.quests[0].tasks[0].id: 4AB43F0CB3DCFD4B
+$.quests[0].tasks[0].item: minecraft:bucket
+$.quests[0].tasks[0].type: item
+$.quests[0].title: {quests.metal_age.this_is_a_bucket.title}
+$.quests[0].x: 26.625
+$.quests[0].y: -8.875
+$.subtitle: list (1 items)
+$.subtitle item types: {'str': 1}
+$.subtitle[0] sample: {quests.metal_age.subtitle}
+$.title: {quests.metal_age}
+
+### world/advancements/<UUID>.json (25 bytes)
+JSON root: dict
+Top-level keys: DataVersion
+Top-level entry count: 1
+
+### world/advancements/<UUID>.json (25 bytes)
+JSON root: dict
+Top-level keys: DataVersion
+Top-level entry count: 1
+
+### world/advancements/<UUID>.json (25 bytes)
+JSON root: dict
+Top-level keys: DataVersion
+Top-level entry count: 1
+
+### world/ftbquests/<UUID>.snbt (14980 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.version: 1
+$.uuid: <redacted>
+$.name: <redacted>
+$.lock: False
+$.rewards_blocked: False
+$.task_progress: compound (101 keys)
+$.task_progress.3CAAA57F8BBC22D9: 1
+$.task_progress.14980AA2D20804BA: 1
+$.task_progress.370C19839C680D81: 1
+$.task_progress.58949346556B7F1B: 1
+$.task_progress.3B2E3DD42DDAF870: 1
+$.task_progress.1226EDFF4F111B7D: 1
+$.task_progress.497C431206F498A5: 1
+$.task_progress.0329D517A7921656: 1
+$.task_progress.4FD1F2504A6BB61E: 1
+$.task_progress.51F42F6E5C749DDE: 1
+$.task_progress.7BB64DC7BFAFAD45: 1
+$.task_progress.6B60FB97B0D6A775: 1
+$.task_progress.542549225517097C: 1
+$.task_progress.617F298748C1698D: 1
+$.task_progress.5DB5F5F064D03CFE: 1
+$.task_progress.793B7863AF61FC8E: 1
+$.task_progress.255F794ADFBEE7B7: 1
+$.task_progress.5EF087A092F21202: 1
+$.task_progress.608D20D7FD572637: 1
+$.task_progress.4FC134F32F693083: 1
+$.task_progress.194CB4D364FB88AE: 1
+$.task_progress.0077AE7A70A4314E: 1
+$.task_progress.4562967E5C199597: 1
+$.task_progress.603DB1A67BB20D71: 1
+$.task_progress.4DF59D20C09C06A5: 1
+$.task_progress.62988AB9373F7B33: 1
+$.task_progress.7C1F481F134D4242: 1
+$.task_progress.1CF4DE167763A6E5: 1
+$.task_progress.77A0EB7DDAA334C8: 1
+$.task_progress.470DA8E62EDBA739: 1
+$.task_progress.3FAE359CD9EE75B8: 1
+$.task_progress.649CFA1B2001D3B1: 1
+$.task_progress.4CB979BADAFE0689: 1
+$.task_progress.5754EBBCC16E2E01: 1
+$.task_progress.292592992CA57C39: 1
+$.task_progress.131FAA3AC55E9344: 1
+$.task_progress.3F1120F05AD5FB2B: 1
+$.task_progress.6A9611EA5D090E35: 1
+$.task_progress.5AF9AB48418B20D1: 1
+$.task_progress.646AB38724794DD1: 1
+$.task_progress.3106F057BE27C2D5: 1
+$.task_progress.491DAE9E579A4E4C: 1
+$.task_progress.4FEBB1E609A34025: 1
+$.task_progress.589AB2C0FCE86092: 1
+$.task_progress.42657F198063D88B: 1
+$.task_progress.0619DDD319F0F2E4: 1
+$.task_progress.56785FD253BDE9E9: 1
+$.task_progress.0BE2663EA42C4597: 1
+$.task_progress.38AD3CF566E22669: 1
+$.task_progress.38651A52735D8872: 1
+$.task_progress.66D681FE9C9D8249: 1
+$.task_progress.250DF47BB97E6583: 1
+$.task_progress.139FA72AB6F06E57: 1
+$.task_progress.59BC7103C78BC630: 1
+$.task_progress.4469E283FAC0DD1D: 1
+$.task_progress.5F57E638ED5BFCA5: 1
+$.task_progress.063F02D1768BCBA5: 1
+$.task_progress.72690323A7878761: 1
+$.task_progress.19778123CAB30DAA: 1
+$.task_progress.32EA935EB5ACCD84: 1
+$.task_progress.552927025A57B775: 1
+$.task_progress.636DA3A861FDAB62: 1
+$.task_progress.365FB8F8FC235855: 1
+$.task_progress.69717EBC7DE9352A: 1
+$.task_progress.46C4A978101E25E5: 1
+$.task_progress.3A7BBC4232D0E1DD: 1
+$.task_progress.6B688395FDBDD460: 1
+$.task_progress.2BF805FFBA137197: 1
+$.task_progress.201FCF5880F6237F: 1
+$.task_progress.15B937178A5E5D8E: 1
+$.task_progress.323A28991DD98C8D: 1
+$.task_progress.69047E156509ABBF: 1
+$.task_progress.308F5E45F3701E77: 1
+$.task_progress.3601D2311BB1383F: 1
+$.task_progress.0A402FE870B1E880: 1
+$.task_progress.0E566B2921529CFE: 1
+$.task_progress.0D682F8BE96153F9: 1
+$.task_progress.3D22B852717C116B: 1
+$.task_progress.1448777B5470DF93: 1
+$.task_progress.646B2D350F952962: 1
+$.task_progress.079F2F7C23194D34: 1
+$.task_progress.0DEAAE4416D8F289: 1
+$.task_progress.3CF0D3883B83DB4A: 1
+$.task_progress.302196CB1816F316: 1
+$.task_progress.5A6EF9EBF232601C: 1
+$.task_progress.54B0B13BF33C5052: 1
+$.task_progress.4569B9DABD1A4E39: 1
+$.task_progress.5B3676A1FAFDDF5E: 1
+$.task_progress.15968839F3DEC265: 1
+$.task_progress.5C5A5003287BFE5F: 1
+$.task_progress.1E47F46FCD46B745: 1
+$.task_progress.0D15681D9A617758: 2
+$.task_progress.2AE7605A5E0535EE: 4
+$.task_progress.4FCD61B48E983629: 5
+$.task_progress.6F6ACDBC97DEF163: 8
+$.task_progress.6E29ED1400EF019F: 9
+$.task_progress.1BC63DC54B3067C5: 10
+$.task_progress.7B775F77AB42DB25: 16
+$.task_progress.27D6B7DBAB9E0711: 16
+$.task_progress.4E457945449F3230: 16
+$.task_progress.58388551672A8588: 32
+$.started: compound (177 keys)
+$.started.255F794ADFBEE7B7: 1795210632107
+$.started.254D02A31AA8EB49: 1795210632107
+$.started.0000000000000001: 1795210632107
+$.started.72B3EA6588E18CCC: 1795210632107
+$.started.02FDECC931B5E8EF: 1795210632108
+$.started.0077AE7A70A4314E: 1795210632108
+$.started.1CF4DE167763A6E5: 1795210632108
+$.started.7FA5B6354A49C396: 1795210632108
+$.started.205E3ACA10A16C23: 1795210632109
+$.started.72690323A7878761: 1795210632109
+$.started.0DEAAE4416D8F289: 1795210773222
+$.started.66469D508CDD9C7E: 1795210773222
+$.started.7BB64DC7BFAFAD45: 1795210859144
+$.started.72E4C93BA4A0AD00: 1795210859144
+$.started.56B7191D184B499C: 1795210859144
+$.started.5EF087A092F21202: 1795210884070
+$.started.38839D3E049215CE: 1795210884070
+$.started.0FB8FD84B13F10C6: 1795210887091
+$.started.5B3676A1FAFDDF5E: 1795210887091
+$.started.4FEBB1E609A34025: 1795210915741
+$.started.78E3BF0BEB48635B: 1795210915741
+$.started.379F434116632A89: 1795210915742
+$.started.2BF805FFBA137197: 1795210915742
+$.started.0D15681D9A617758: 1795210918939
+$.started.4C3414E10EDB2E82: 1795210918939
+$.started.6A9611EA5D090E35: 1795210918940
+$.started.5DB5F5F064D03CFE: 1795211089539
+$.started.617F298748C1698D: 1795211089540
+$.started.370D8B4F0C198D49: 1795211089540
+$.started.24C1683140DBB5F2: 1795211089541
+$.started.5E4B1B9C1829F855: 1795211089541
+$.started.079F2F7C23194D34: 1795211089541
+$.started.250DF47BB97E6583: 1795211179589
+$.started.4562967E5C199597: 1795212663489
+$.started.4333D5794A37CF2D: 1795212663489
+$.started.46C4A978101E25E5: 1795212693692
+$.started.646B2D350F952962: 1795212693692
+$.started.649CFA1B2001D3B1: 1795212693693
+$.started.66DCC10D1FB19E75: 1795212693693
+$.started.20B910AAAC661E09: 1795212694739
+$.started.69717EBC7DE9352A: 1795212694739
+$.started.6EBC3E2B59B1833D: 1795212694739
+$.started.0A402FE870B1E880: 1795212694739
+$.started.3CAAA57F8BBC22D9: 1795212694740
+$.started.016982E15135026B: 1795212694740
+$.started.015E7A116CCD3191: 1795212723850
+$.started.6F6ACDBC97DEF163: 1795212723850
+$.started.58949346556B7F1B: 1795212782173
+$.started.542549225517097C: 1795212825291
+$.started.67F40A90844EC0FC: 1795212825291
+$.started.1BC63DC54B3067C5: 1795212941995
+$.started.2108338E1693768B: 1795212941995
+$.started.201FCF5880F6237F: 1795213037465
+$.started.3630ED3B85753BB2: 1795213167961
+$.started.66D681FE9C9D8249: 1795213167961
+$.started.77A0EB7DDAA334C8: 1795213202440
+$.started.5301A38F7EA81140: 1795213202440
+$.started.4521BB8892B386AF: 1795213303201
+$.started.139FA72AB6F06E57: 1795213303201
+$.started.5C5A5003287BFE5F: 1795213350340
+$.started.608D20D7FD572637: 1795213411672
+$.started.749B3C8698D34E91: 1795213411672
+$.started.793B7863AF61FC8E: 1795213425592
+$.started.3B2E3DD42DDAF870: 1795213476290
+$.started.0301508D93520519: 1795213476290
+$.started.4FC134F32F693083: 1795213546592
+$.started.45B3A5C226C0EC9F: 1795213546592
+$.started.636DA3A861FDAB62: 1795213695792
+$.started.365FB8F8FC235855: 1795213728595
+$.started.021921B4D2044B3B: 1795213728595
+$.started.4FCD61B48E983629: 1795213728596
+$.started.3687ACAD307EE7EF: 1795213728596
+$.started.7D828280098F6BEE: 1795213745190
+$.started.13BC619900C60011: 1795213745190
+$.started.3106F057BE27C2D5: 1795213745190
+$.started.0619DDD319F0F2E4: 1795213745190
+$.started.718CDC407CDE32E1: 1795213745190
+$.started.3CA3B76D09F03ED6: 1795213745190
+$.started.0D682F8BE96153F9: 1795213745190
+$.started.3D22B852717C116B: 1795213745190
+$.started.5754EBBCC16E2E01: 1795213745191
+$.started.5F57E638ED5BFCA5: 1795213745191
+$.started.3A7BBC4232D0E1DD: 1795213745191
+$.started.1448777B5470DF93: 1795213745192
+$.started.552927025A57B775: 1795213765241
+$.started.76B145EFF9B5DB67: 1795360404942
+$.started.4CB979BADAFE0689: 1795360404942
+$.started.38AD3CF566E22669: 1795360417139
+$.started.25FDB2A4C3C58566: 1795360417139
+$.started.32EA935EB5ACCD84: 1795360417139
+$.started.4469E283FAC0DD1D: 1795360655191
+$.started.7B775F77AB42DB25: 1795360844138
+$.started.2AE7605A5E0535EE: 1795360852442
+$.started.0B140885C77A752D: 1795360852442
+$.started.370C19839C680D81: 1795360857690
+$.started.4C444814F1C7B600: 1795360857690
+$.started.3E8833E7CE591E6F: 1795360943488
+$.started.59BC7103C78BC630: 1795360943488
+$.started.603DB1A67BB20D71: 1795361056994
+$.started.560B17BFBE8D477D: 1795361056994
+$.started.308F5E45F3701E77: 1795363924743
+$.started.15968839F3DEC265: 1795363924743
+$.started.4E457945449F3230: 1795363939990
+$.started.451AAAE0C17DB730: 1795363944492
+$.started.58388551672A8588: 1795363944492
+$.started.618090A6D0D3B2F1: 1795363953197
+$.started.69047E156509ABBF: 1795363953197
+$.started.6EEBBF78AFA3F42A: 1795363959890
+$.started.302196CB1816F316: 1795363959890
+$.started.45A09AD0043FF92B: 1795364212740
+$.started.5A6EF9EBF232601C: 1795364212740
+$.started.1D40CAE675C4BB91: 1795364463195
+$.started.3601D2311BB1383F: 1795364463195
+$.started.3F1120F05AD5FB2B: 1795367530495
+$.started.48A8E3210B2BAE1C: 1795367530495
+$.started.5F560FF28458A555: 1795367530496
+$.started.6B688395FDBDD460: 1795367530496
+$.started.3C48CA0DAB4EE71B: 1795367530496
+$.started.234B68E86F72C29E: 1795367530497
+$.started.42657F198063D88B: 1795367530497
+$.started.497C431206F498A5: 1795367615291
+$.started.133DB645B6E0585A: 1795367615291
+$.started.3C173357029AB649: 1795367621892
+$.started.19778123CAB30DAA: 1795367621892
+$.started.1226EDFF4F111B7D: 1795367621893
+$.started.66ADFEA4352B7C1B: 1795367621893
+$.started.0EDFCD5F30AAE7D7: 1795367621895
+$.started.7C1F481F134D4242: 1795367621895
+$.started.55FDF06AC0C01D0B: 1795367621899
+$.started.5AF9AB48418B20D1: 1795367621899
+$.started.15B937178A5E5D8E: 1795451232491
+$.started.38651A52735D8872: 1795451235192
+$.started.0A92F5C4BB6AF972: 1795451315091
+$.started.323A28991DD98C8D: 1795451315091
+$.started.174DA15847665CF8: 1795451330143
+$.started.0E566B2921529CFE: 1795451330143
+$.started.14980AA2D20804BA: 1795451330144
+$.started.6E8CEE02CB5B678B: 1795451330144
+$.started.76F88CCE8FEF27B4: 1795451330144
+$.started.3FAE359CD9EE75B8: 1795451330144
+$.started.589AB2C0FCE86092: 1795451330146
+$.started.611C053A562DA9F0: 1795451330146
+$.started.4FD1F2504A6BB61E: 1795451495691
+$.started.409A4264EAE7A486: 1795451495691
+$.started.46214D40FA69DA7B: 1795451610841
+$.started.646AB38724794DD1: 1795451610841
+$.started.56785FD253BDE9E9: 1795451691790
+$.started.4E87F4BB0D441E00: 1795451691790
+$.started.4569B9DABD1A4E39: 1795451930855
+$.started.4D1CD95482EE2CDD: 1795451930855
+$.started.27D6B7DBAB9E0711: 1795452549490
+$.started.6B60FB97B0D6A775: 1795452887141
+$.started.62988AB9373F7B33: 1795452887143
+$.started.0329D517A7921656: 1795453090142
+$.started.4DF59D20C09C06A5: 1795453090143
+$.started.51F42F6E5C749DDE: 1795453102091
+$.started.6D6270D9B2F1EC01: 1795453102091
+$.started.4201BFA1946F6491: 1795453102092
+$.started.0BE2663EA42C4597: 1795453102092
+$.started.1E47F46FCD46B745: 1795453175543
+$.started.01B6CFB4A317A10F: 1795453175543
+$.started.7220A4926B6A89DC: 1795453175544
+$.started.292592992CA57C39: 1795453175544
+$.started.2204CCF9E3D88312: 1795453394096
+$.started.470DA8E62EDBA739: 1795453394096
+$.started.491DAE9E579A4E4C: 1795453581797
+$.started.538780D3B9B11070: 1795453581797
+$.started.063F02D1768BCBA5: 1795634286939
+$.started.1637121D67CB91B0: 1795634286939
+$.started.1AF194B74265872C: 1795641284291
+$.started.6E29ED1400EF019F: 1795641284291
+$.started.54B0B13BF33C5052: 1795641932693
+$.started.194CB4D364FB88AE: 1795641932697
+$.started.04E900CFE39D6A6C: 1795641944094
+$.started.3CF0D3883B83DB4A: 1795641944094
+$.started.131FAA3AC55E9344: 1795641944097
+$.started.00D957B20B4A12F3: 1795641944097
+$.completed: compound (173 keys)
+$.completed.3D7B0F3134C30364: 1795210632106
+$.completed.427814F6E9386772: 1795210632106
+$.completed.255F794ADFBEE7B7: 1795210632107
+$.completed.72B3EA6588E18CCC: 1795210632107
+$.completed.02FDECC931B5E8EF: 1795210632108
+$.completed.0077AE7A70A4314E: 1795210632108
+$.completed.1CF4DE167763A6E5: 1795210632108
+$.completed.7FA5B6354A49C396: 1795210632108
+$.completed.205E3ACA10A16C23: 1795210632109
+$.completed.72690323A7878761: 1795210632109
+$.completed.55BF74AD2E6EF14A: 1795210632109
+$.completed.4C76859CD8C12690: 1795210632110
+$.completed.02F8510F70A601A2: 1795210632110
+$.completed.28620465270505D0: 1795210632110
+$.completed.73B4762495158576: 1795210632110
+$.completed.7B4061405939BF78: 1795210632110
+$.completed.05292CA5C7BA7F0E: 1795210632110
+$.completed.186CFAA5A444ECB3: 1795210632110
+$.completed.233BDDB4B78E7D41: 1795210632110
+$.completed.0DEAAE4416D8F289: 1795210773222
+$.completed.7BB64DC7BFAFAD45: 1795210859144
+$.completed.56B7191D184B499C: 1795210859144
+$.completed.5EF087A092F21202: 1795210884070
+$.completed.38839D3E049215CE: 1795210884070
+$.completed.0FB8FD84B13F10C6: 1795210887091
+$.completed.5B3676A1FAFDDF5E: 1795210887091
+$.completed.4FEBB1E609A34025: 1795210915741
+$.completed.78E3BF0BEB48635B: 1795210915741
+$.completed.2BF805FFBA137197: 1795210915742
+$.completed.0D15681D9A617758: 1795210918939
+$.completed.4C3414E10EDB2E82: 1795210918939
+$.completed.6A9611EA5D090E35: 1795210918940
+$.completed.5DB5F5F064D03CFE: 1795211089539
+$.completed.617F298748C1698D: 1795211089540
+$.completed.370D8B4F0C198D49: 1795211089540
+$.completed.5E4B1B9C1829F855: 1795211089541
+$.completed.079F2F7C23194D34: 1795211089541
+$.completed.250DF47BB97E6583: 1795211179589
+$.completed.4562967E5C199597: 1795212663490
+$.completed.4333D5794A37CF2D: 1795212663490
+$.completed.46C4A978101E25E5: 1795212693692
+$.completed.646B2D350F952962: 1795212693692
+$.completed.649CFA1B2001D3B1: 1795212693693
+$.completed.66DCC10D1FB19E75: 1795212693693
+$.completed.20B910AAAC661E09: 1795212694739
+$.completed.69717EBC7DE9352A: 1795212694739
+$.completed.0A402FE870B1E880: 1795212694739
+$.completed.3CAAA57F8BBC22D9: 1795212694740
+$.completed.016982E15135026B: 1795212694740
+$.completed.015E7A116CCD3191: 1795212729639
+$.completed.6F6ACDBC97DEF163: 1795212729639
+$.completed.58949346556B7F1B: 1795212782173
+$.completed.542549225517097C: 1795212825291
+$.completed.67F40A90844EC0FC: 1795212825291
+$.completed.1BC63DC54B3067C5: 1795212941995
+$.completed.2108338E1693768B: 1795212941995
+$.completed.201FCF5880F6237F: 1795213037465
+$.completed.3630ED3B85753BB2: 1795213167961
+$.completed.66D681FE9C9D8249: 1795213167961
+$.completed.77A0EB7DDAA334C8: 1795213202440
+$.completed.5301A38F7EA81140: 1795213202440
+$.completed.4521BB8892B386AF: 1795213303201
+$.completed.139FA72AB6F06E57: 1795213303201
+$.completed.5C5A5003287BFE5F: 1795213350340
+$.completed.608D20D7FD572637: 1795213411672
+$.completed.749B3C8698D34E91: 1795213411672
+$.completed.793B7863AF61FC8E: 1795213425592
+$.completed.0301508D93520519: 1795213476290
+$.completed.3B2E3DD42DDAF870: 1795213476290
+$.completed.4FC134F32F693083: 1795213546592
+$.completed.45B3A5C226C0EC9F: 1795213546592
+$.completed.636DA3A861FDAB62: 1795213695792
+$.completed.365FB8F8FC235855: 1795213728595
+$.completed.021921B4D2044B3B: 1795213728595
+$.completed.4FCD61B48E983629: 1795213745189
+$.completed.3687ACAD307EE7EF: 1795213745189
+$.completed.7D828280098F6BEE: 1795213745190
+$.completed.13BC619900C60011: 1795213745190
+$.completed.3106F057BE27C2D5: 1795213745190
+$.completed.0619DDD319F0F2E4: 1795213745190
+$.completed.718CDC407CDE32E1: 1795213745190
+$.completed.3CA3B76D09F03ED6: 1795213745190
+$.completed.0D682F8BE96153F9: 1795213745190
+$.completed.3D22B852717C116B: 1795213745190
+$.completed.5754EBBCC16E2E01: 1795213745191
+$.completed.5F57E638ED5BFCA5: 1795213745191
+$.completed.3A7BBC4232D0E1DD: 1795213745191
+$.completed.1448777B5470DF93: 1795213745192
+$.completed.76B145EFF9B5DB67: 1795213765241
+$.completed.552927025A57B775: 1795213765241
+$.completed.4CB979BADAFE0689: 1795360404942
+$.completed.38AD3CF566E22669: 1795360417139
+$.completed.25FDB2A4C3C58566: 1795360417139
+$.completed.32EA935EB5ACCD84: 1795360417139
+$.completed.4469E283FAC0DD1D: 1795360655191
+$.completed.7B775F77AB42DB25: 1795360844138
+$.completed.2AE7605A5E0535EE: 1795360852442
+$.completed.0B140885C77A752D: 1795360852442
+$.completed.370C19839C680D81: 1795360857690
+$.completed.4C444814F1C7B600: 1795360857690
+$.completed.3E8833E7CE591E6F: 1795360943488
+$.completed.59BC7103C78BC630: 1795360943488
+$.completed.603DB1A67BB20D71: 1795361056994
+$.completed.560B17BFBE8D477D: 1795361056994
+$.completed.308F5E45F3701E77: 1795363924743
+$.completed.15968839F3DEC265: 1795363924743
+$.completed.4E457945449F3230: 1795363939990
+$.completed.451AAAE0C17DB730: 1795363950239
+$.completed.58388551672A8588: 1795363950239
+$.completed.618090A6D0D3B2F1: 1795363953197
+$.completed.69047E156509ABBF: 1795363953197
+$.completed.6EEBBF78AFA3F42A: 1795363959890
+$.completed.302196CB1816F316: 1795363959890
+$.completed.45A09AD0043FF92B: 1795364212740
+$.completed.5A6EF9EBF232601C: 1795364212740
+$.completed.1D40CAE675C4BB91: 1795364463195
+$.completed.3601D2311BB1383F: 1795364463195
+$.completed.3F1120F05AD5FB2B: 1795367530495
+$.completed.48A8E3210B2BAE1C: 1795367530495
+$.completed.6B688395FDBDD460: 1795367530496
+$.completed.3C48CA0DAB4EE71B: 1795367530496
+$.completed.234B68E86F72C29E: 1795367530497
+$.completed.42657F198063D88B: 1795367530497
+$.completed.497C431206F498A5: 1795367615291
+$.completed.133DB645B6E0585A: 1795367615291
+$.completed.3C173357029AB649: 1795367621892
+$.completed.19778123CAB30DAA: 1795367621892
+$.completed.1226EDFF4F111B7D: 1795367621893
+$.completed.66ADFEA4352B7C1B: 1795367621893
+$.completed.0EDFCD5F30AAE7D7: 1795367621895
+$.completed.7C1F481F134D4242: 1795367621895
+$.completed.55FDF06AC0C01D0B: 1795367621899
+$.completed.5AF9AB48418B20D1: 1795367621899
+$.completed.15B937178A5E5D8E: 1795451232491
+$.completed.38651A52735D8872: 1795451235192
+$.completed.0A92F5C4BB6AF972: 1795451315091
+$.completed.323A28991DD98C8D: 1795451315091
+$.completed.174DA15847665CF8: 1795451330143
+$.completed.0E566B2921529CFE: 1795451330143
+$.completed.14980AA2D20804BA: 1795451330144
+$.completed.6E8CEE02CB5B678B: 1795451330144
+$.completed.76F88CCE8FEF27B4: 1795451330144
+$.completed.3FAE359CD9EE75B8: 1795451330144
+$.completed.589AB2C0FCE86092: 1795451330146
+$.completed.611C053A562DA9F0: 1795451330146
+$.completed.4FD1F2504A6BB61E: 1795451495691
+$.completed.409A4264EAE7A486: 1795451495691
+$.completed.46214D40FA69DA7B: 1795451610841
+$.completed.646AB38724794DD1: 1795451610841
+$.completed.56785FD253BDE9E9: 1795451691790
+$.completed.4569B9DABD1A4E39: 1795451930855
+$.completed.4D1CD95482EE2CDD: 1795451930855
+$.completed.27D6B7DBAB9E0711: 1795452549490
+$.completed.6B60FB97B0D6A775: 1795452887141
+$.completed.62988AB9373F7B33: 1795452887143
+$.completed.0329D517A7921656: 1795453090142
+$.completed.4DF59D20C09C06A5: 1795453090143
+$.completed.51F42F6E5C749DDE: 1795453102091
+$.completed.4201BFA1946F6491: 1795453102092
+$.completed.0BE2663EA42C4597: 1795453102092
+$.completed.1E47F46FCD46B745: 1795453175543
+$.completed.7220A4926B6A89DC: 1795453175544
+$.completed.292592992CA57C39: 1795453175544
+$.completed.470DA8E62EDBA739: 1795453394096
+$.completed.491DAE9E579A4E4C: 1795453581797
+$.completed.063F02D1768BCBA5: 1795634286939
+$.completed.1637121D67CB91B0: 1795634286939
+$.completed.54B0B13BF33C5052: 1795641932694
+$.completed.194CB4D364FB88AE: 1795641932697
+$.completed.04E900CFE39D6A6C: 1795641944094
+$.completed.3CF0D3883B83DB4A: 1795641944094
+$.completed.00D957B20B4A12F3: 1795641944097
+$.completed.131FAA3AC55E9344: 1795641944097
+$.repeatable: compound (0 keys)
+$.completion_count: compound (0 keys)
+$.claimed_rewards: compound (2 keys)
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:013F1894A0BED173: 1795210632106
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:71AF6F847DC58F4D: 1795210632107
+$.player_data: compound (0 keys)
+
+### world/ftbquests/<UUID>.snbt (21474 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.version: 1
+$.uuid: <redacted>
+$.name: <redacted>
+$.lock: False
+$.rewards_blocked: False
+$.task_progress: compound (145 keys)
+$.task_progress.3CAAA57F8BBC22D9: 1
+$.task_progress.370C19839C680D81: 1
+$.task_progress.14980AA2D20804BA: 1
+$.task_progress.58949346556B7F1B: 1
+$.task_progress.3B2E3DD42DDAF870: 1
+$.task_progress.1226EDFF4F111B7D: 1
+$.task_progress.53E8B404D5233367: 1
+$.task_progress.497C431206F498A5: 1
+$.task_progress.0329D517A7921656: 1
+$.task_progress.4FD1F2504A6BB61E: 1
+$.task_progress.7F1DF0B2C51609B9: 1
+$.task_progress.51F42F6E5C749DDE: 1
+$.task_progress.7BB64DC7BFAFAD45: 1
+$.task_progress.6B60FB97B0D6A775: 1
+$.task_progress.7C6E5778818C6FE8: 1
+$.task_progress.542549225517097C: 1
+$.task_progress.64BE95016DF461FD: 1
+$.task_progress.54B5DC1982F4D816: 1
+$.task_progress.617F298748C1698D: 1
+$.task_progress.313114CA1558DD32: 1
+$.task_progress.486DE7D228F3589B: 1
+$.task_progress.44AAEAEEF1A3C9D3: 1
+$.task_progress.5DB5F5F064D03CFE: 1
+$.task_progress.793B7863AF61FC8E: 1
+$.task_progress.255F794ADFBEE7B7: 1
+$.task_progress.588EB07E980386F9: 1
+$.task_progress.4FC134F32F693083: 1
+$.task_progress.194CB4D364FB88AE: 1
+$.task_progress.630F7BBF23CF5F68: 1
+$.task_progress.0077AE7A70A4314E: 1
+$.task_progress.4562967E5C199597: 1
+$.task_progress.603DB1A67BB20D71: 1
+$.task_progress.4DF59D20C09C06A5: 1
+$.task_progress.7C1F481F134D4242: 1
+$.task_progress.4CE2E716FF6D5E0B: 1
+$.task_progress.77863C6CD510E601: 1
+$.task_progress.1CF4DE167763A6E5: 1
+$.task_progress.62988AB9373F7B33: 1
+$.task_progress.0C844D73F506F9A1: 1
+$.task_progress.0B5157E7F40A50EE: 1
+$.task_progress.4F3DE27E5A72D7BD: 1
+$.task_progress.41E832316CBD7359: 1
+$.task_progress.77A0EB7DDAA334C8: 1
+$.task_progress.3138448022A39769: 1
+$.task_progress.343DA4CA8AFBFEBC: 1
+$.task_progress.470DA8E62EDBA739: 1
+$.task_progress.3FAE359CD9EE75B8: 1
+$.task_progress.400064E41CACA499: 1
+$.task_progress.649CFA1B2001D3B1: 1
+$.task_progress.4CB979BADAFE0689: 1
+$.task_progress.5754EBBCC16E2E01: 1
+$.task_progress.3CED3CD0D664F953: 1
+$.task_progress.292592992CA57C39: 1
+$.task_progress.131FAA3AC55E9344: 1
+$.task_progress.3F1120F05AD5FB2B: 1
+$.task_progress.6A9611EA5D090E35: 1
+$.task_progress.5DF581D67442EE3B: 1
+$.task_progress.5AF9AB48418B20D1: 1
+$.task_progress.3106F057BE27C2D5: 1
+$.task_progress.340B4B4665295100: 1
+$.task_progress.491DAE9E579A4E4C: 1
+$.task_progress.4FEBB1E609A34025: 1
+$.task_progress.1ECEBAAF51B53A60: 1
+$.task_progress.589AB2C0FCE86092: 1
+$.task_progress.6C6A16120567D008: 1
+$.task_progress.0619DDD319F0F2E4: 1
+$.task_progress.42657F198063D88B: 1
+$.task_progress.0BE2663EA42C4597: 1
+$.task_progress.6D4743145560A61F: 1
+$.task_progress.38AD3CF566E22669: 1
+$.task_progress.38651A52735D8872: 1
+$.task_progress.01CB74D1BA1BC018: 1
+$.task_progress.2BF9C5E12B00EF38: 1
+$.task_progress.66D681FE9C9D8249: 1
+$.task_progress.250DF47BB97E6583: 1
+$.task_progress.1F3EE2CB3B8875EC: 1
+$.task_progress.5782F5692D6AF00A: 1
+$.task_progress.191AA0F89E28E686: 1
+$.task_progress.59BC7103C78BC630: 1
+$.task_progress.4469E283FAC0DD1D: 1
+$.task_progress.3CADC091B8162193: 1
+$.task_progress.63E8E70536A0E327: 1
+$.task_progress.4CBEBCFBCB80C624: 1
+$.task_progress.5F57E638ED5BFCA5: 1
+$.task_progress.0425FDD03AEC4F0D: 1
+$.task_progress.72690323A7878761: 1
+$.task_progress.19778123CAB30DAA: 1
+$.task_progress.32EA935EB5ACCD84: 1
+$.task_progress.552927025A57B775: 1
+$.task_progress.57623BCF9B0BA053: 1
+$.task_progress.2792584EC8F6BCF0: 1
+$.task_progress.365FB8F8FC235855: 1
+$.task_progress.655B1B05EE4BABF7: 1
+$.task_progress.69717EBC7DE9352A: 1
+$.task_progress.46C4A978101E25E5: 1
+$.task_progress.636DA3A861FDAB62: 1
+$.task_progress.2BF805FFBA137197: 1
+$.task_progress.6B688395FDBDD460: 1
+$.task_progress.3A7BBC4232D0E1DD: 1
+$.task_progress.201FCF5880F6237F: 1
+$.task_progress.37DD99D32072ADFC: 1
+$.task_progress.2C45B0BB9F3521D6: 1
+$.task_progress.311F3B56B6F5B7FE: 1
+$.task_progress.15B937178A5E5D8E: 1
+$.task_progress.33D1E0B24E8AF609: 1
+$.task_progress.323A28991DD98C8D: 1
+$.task_progress.0BB8771118915F9E: 1
+$.task_progress.204188E7669B90DE: 1
+$.task_progress.3601D2311BB1383F: 1
+$.task_progress.0A402FE870B1E880: 1
+$.task_progress.0E566B2921529CFE: 1
+$.task_progress.0D682F8BE96153F9: 1
+$.task_progress.1448777B5470DF93: 1
+$.task_progress.3D22B852717C116B: 1
+$.task_progress.56FEA0CCC63DEA40: 1
+$.task_progress.646B2D350F952962: 1
+$.task_progress.4E118068B0A83607: 1
+$.task_progress.079F2F7C23194D34: 1
+$.task_progress.0DDB3E16AE20F05D: 1
+$.task_progress.0DEAAE4416D8F289: 1
+$.task_progress.3CF0D3883B83DB4A: 1
+$.task_progress.302196CB1816F316: 1
+$.task_progress.0F2DA5DD3F25DE7E: 1
+$.task_progress.0B70FD35D2C27E4C: 1
+$.task_progress.5A6EF9EBF232601C: 1
+$.task_progress.54B0B13BF33C5052: 1
+$.task_progress.3E4598818EA85A1D: 1
+$.task_progress.4569B9DABD1A4E39: 1
+$.task_progress.5B3676A1FAFDDF5E: 1
+$.task_progress.15968839F3DEC265: 1
+$.task_progress.59AD69460AE89682: 1
+$.task_progress.5C5A5003287BFE5F: 1
+$.task_progress.04AE65FD4A7D65CA: 1
+$.task_progress.1E47F46FCD46B745: 1
+$.task_progress.0D15681D9A617758: 2
+$.task_progress.03BF6BE7D2E00D8F: 2
+$.task_progress.5795F49897E12B2F: 2
+$.task_progress.2AE7605A5E0535EE: 4
+$.task_progress.4FCD61B48E983629: 5
+$.task_progress.6F6ACDBC97DEF163: 8
+$.task_progress.1BC63DC54B3067C5: 10
+$.task_progress.7B775F77AB42DB25: 16
+$.task_progress.4E457945449F3230: 16
+$.task_progress.07B8B90BB1E8F79D: 24
+$.task_progress.58388551672A8588: 32
+$.started: compound (254 keys)
+$.started.255F794ADFBEE7B7: 1795194067872
+$.started.254D02A31AA8EB49: 1795194067872
+$.started.0000000000000001: 1795194067872
+$.started.72B3EA6588E18CCC: 1795194067872
+$.started.0077AE7A70A4314E: 1795194067892
+$.started.7FA5B6354A49C396: 1795194067892
+$.started.02FDECC931B5E8EF: 1795194067896
+$.started.1CF4DE167763A6E5: 1795194067896
+$.started.72690323A7878761: 1795194067900
+$.started.205E3ACA10A16C23: 1795194067900
+$.started.4FEBB1E609A34025: 1795195095340
+$.started.78E3BF0BEB48635B: 1795195095340
+$.started.66469D508CDD9C7E: 1795195095340
+$.started.2BF805FFBA137197: 1795195095342
+$.started.0B70FD35D2C27E4C: 1795195307490
+$.started.669F84C6A2A64145: 1795195307490
+$.started.72E4C93BA4A0AD00: 1795195439793
+$.started.491DAE9E579A4E4C: 1795195439793
+$.started.0D15681D9A617758: 1795195451640
+$.started.4C3414E10EDB2E82: 1795195451640
+$.started.6A9611EA5D090E35: 1795195581240
+$.started.56B7191D184B499C: 1795195581241
+$.started.7BB64DC7BFAFAD45: 1795195581241
+$.started.250DF47BB97E6583: 1795195723088
+$.started.69717EBC7DE9352A: 1795195728940
+$.started.016982E15135026B: 1795195728941
+$.started.3CAAA57F8BBC22D9: 1795195728941
+$.started.4333D5794A37CF2D: 1795195783789
+$.started.4562967E5C199597: 1795195783789
+$.started.0A402FE870B1E880: 1795195783790
+$.started.646B2D350F952962: 1795195789091
+$.started.46C4A978101E25E5: 1795195789092
+$.started.20B910AAAC661E09: 1795195789092
+$.started.649CFA1B2001D3B1: 1795195789093
+$.started.66DCC10D1FB19E75: 1795195789093
+$.started.015E7A116CCD3191: 1795195795240
+$.started.6F6ACDBC97DEF163: 1795195795240
+$.started.1D40CAE675C4BB91: 1795195889605
+$.started.3601D2311BB1383F: 1795195889605
+$.started.2108338E1693768B: 1795195950389
+$.started.1BC63DC54B3067C5: 1795195950389
+$.started.1562419608EB333D: 1795195989982
+$.started.01CB74D1BA1BC018: 1795195989982
+$.started.77A0EB7DDAA334C8: 1795196079438
+$.started.5301A38F7EA81140: 1795196137846
+$.started.201FCF5880F6237F: 1795196137846
+$.started.0FB8FD84B13F10C6: 1795196182439
+$.started.5B3676A1FAFDDF5E: 1795196182439
+$.started.793B7863AF61FC8E: 1795196720790
+$.started.542549225517097C: 1795196720792
+$.started.67F40A90844EC0FC: 1795196720792
+$.started.0301508D93520519: 1795196955988
+$.started.3B2E3DD42DDAF870: 1795196955988
+$.started.0DEAAE4416D8F289: 1795197492667
+$.started.365FB8F8FC235855: 1795199178761
+$.started.021921B4D2044B3B: 1795199178761
+$.started.7C6E5778818C6FE8: 1795199194790
+$.started.4FCD61B48E983629: 1795199212439
+$.started.3687ACAD307EE7EF: 1795199212439
+$.started.3630ED3B85753BB2: 1795204785063
+$.started.66D681FE9C9D8249: 1795204785063
+$.started.470DA8E62EDBA739: 1795205118941
+$.started.58949346556B7F1B: 1795205168558
+$.started.0619DDD319F0F2E4: 1795205356441
+$.started.3CA3B76D09F03ED6: 1795205356441
+$.started.3A7BBC4232D0E1DD: 1795205356441
+$.started.45B3A5C226C0EC9F: 1795205356443
+$.started.4FC134F32F693083: 1795205356443
+$.started.03BF6BE7D2E00D8F: 1795205462991
+$.started.2204CCF9E3D88312: 1795205462991
+$.started.13BC619900C60011: 1795206011340
+$.started.5F57E638ED5BFCA5: 1795206011340
+$.started.3D22B852717C116B: 1795206011340
+$.started.636DA3A861FDAB62: 1795206011341
+$.started.32EA935EB5ACCD84: 1795206882389
+$.started.38AD3CF566E22669: 1795206882389
+$.started.4CB979BADAFE0689: 1795207109890
+$.started.552927025A57B775: 1795207642290
+$.started.76B145EFF9B5DB67: 1795207642290
+$.started.7B775F77AB42DB25: 1795207642290
+$.started.2AE7605A5E0535EE: 1795209568840
+$.started.0B140885C77A752D: 1795209568840
+$.started.370C19839C680D81: 1795209572095
+$.started.4C444814F1C7B600: 1795209572095
+$.started.4E457945449F3230: 1795209572095
+$.started.15968839F3DEC265: 1795209572095
+$.started.451AAAE0C17DB730: 1795209572096
+$.started.58388551672A8588: 1795209572096
+$.started.59B30B2C92285D2D: 1795209579810
+$.started.77863C6CD510E601: 1795209579810
+$.started.25FDB2A4C3C58566: 1795209951890
+$.started.1448777B5470DF93: 1795209951890
+$.started.4469E283FAC0DD1D: 1795209955439
+$.started.4CE2E716FF6D5E0B: 1795210285790
+$.started.193F214E9F154980: 1795210285790
+$.started.5DF581D67442EE3B: 1795210290444
+$.started.24C1683140DBB5F2: 1795210290445
+$.started.3CED3CD0D664F953: 1795210290445
+$.started.1E47F46FCD46B745: 1795210792394
+$.started.7220A4926B6A89DC: 1795210792395
+$.started.292592992CA57C39: 1795210792395
+$.started.0425FDD03AEC4F0D: 1795211086141
+$.started.6EBC3E2B59B1833D: 1795211086141
+$.started.5DB5F5F064D03CFE: 1795211086141
+$.started.370D8B4F0C198D49: 1795211086143
+$.started.617F298748C1698D: 1795211086143
+$.started.5E4B1B9C1829F855: 1795211086146
+$.started.079F2F7C23194D34: 1795211086146
+$.started.5E186CD5E83BFDF0: 1795211115589
+$.started.343DA4CA8AFBFEBC: 1795211115589
+$.started.03F56DA158E0E0DC: 1795211115590
+$.started.4E118068B0A83607: 1795211115590
+$.started.41E832316CBD7359: 1795211258641
+$.started.2621BF784BEB7033: 1795211258641
+$.started.6D4743145560A61F: 1795211258641
+$.started.3138448022A39769: 1795211285188
+$.started.050444CE0EA04FDF: 1795211285188
+$.started.3462FD6E24F9BE0B: 1795211349093
+$.started.44AAEAEEF1A3C9D3: 1795211349093
+$.started.2C45B0BB9F3521D6: 1795211716073
+$.started.706A1824B1487385: 1795211716073
+$.started.410FE6D655D7C43C: 1795211838600
+$.started.57623BCF9B0BA053: 1795211838600
+$.started.3CADC091B8162193: 1795211902544
+$.started.30E26DC33FD019FE: 1795211916397
+$.started.655B1B05EE4BABF7: 1795211916397
+$.started.75C6BF1C9405B4C7: 1795213887342
+$.started.37DD99D32072ADFC: 1795213887342
+$.started.4FD1F2504A6BB61E: 1795214149241
+$.started.409A4264EAE7A486: 1795214149241
+$.started.4569B9DABD1A4E39: 1795214236278
+$.started.4D1CD95482EE2CDD: 1795214236278
+$.started.6EEBBF78AFA3F42A: 1795214536939
+$.started.302196CB1816F316: 1795214536939
+$.started.45A09AD0043FF92B: 1795214569839
+$.started.5A6EF9EBF232601C: 1795214569839
+$.started.5F560FF28458A555: 1795215246141
+$.started.3F1120F05AD5FB2B: 1795215246141
+$.started.6B688395FDBDD460: 1795215246141
+$.started.48A8E3210B2BAE1C: 1795215246141
+$.started.3C48CA0DAB4EE71B: 1795215246141
+$.started.59BC7103C78BC630: 1795215318292
+$.started.3E8833E7CE591E6F: 1795215318292
+$.started.0DDB3E16AE20F05D: 1795279802740
+$.started.1C7D0D967C6142EA: 1795279802740
+$.started.603DB1A67BB20D71: 1795281446741
+$.started.560B17BFBE8D477D: 1795281446741
+$.started.021D3DEEB15A3D17: 1795281602543
+$.started.588EB07E980386F9: 1795281602543
+$.started.7D828280098F6BEE: 1795282848645
+$.started.5754EBBCC16E2E01: 1795282848645
+$.started.3106F057BE27C2D5: 1795282848645
+$.started.718CDC407CDE32E1: 1795282848645
+$.started.0D682F8BE96153F9: 1795282848645
+$.started.2BF9C5E12B00EF38: 1795283199298
+$.started.61B15F0C9B4B647F: 1795283199298
+$.started.0BB8771118915F9E: 1795284305679
+$.started.33D1E0B24E8AF609: 1795287365045
+$.started.0537EB5AE0BD3B83: 1795287365045
+$.started.2477DBCE1DD223C0: 1795287365045
+$.started.497C431206F498A5: 1795288301797
+$.started.133DB645B6E0585A: 1795288301797
+$.started.19778123CAB30DAA: 1795288382442
+$.started.3C173357029AB649: 1795288382442
+$.started.7C1F481F134D4242: 1795288382444
+$.started.0EDFCD5F30AAE7D7: 1795288382444
+$.started.55FDF06AC0C01D0B: 1795288382447
+$.started.5AF9AB48418B20D1: 1795288382447
+$.started.3B2550394C94CEC9: 1795290545398
+$.started.6C6A16120567D008: 1795290545398
+$.started.1226EDFF4F111B7D: 1795292624941
+$.started.66ADFEA4352B7C1B: 1795292624941
+$.started.0CBA3C295E99D8EA: 1795293519340
+$.started.1ECEBAAF51B53A60: 1795293519340
+$.started.59AD69460AE89682: 1795294777594
+$.started.53E8B404D5233367: 1795294788441
+$.started.54B5DC1982F4D816: 1795294803739
+$.started.7B045998769930F0: 1795294803739
+$.started.1059288C22CB56BB: 1795295937890
+$.started.1F3EE2CB3B8875EC: 1795295937890
+$.started.4F3DE27E5A72D7BD: 1795295937891
+$.started.234B68E86F72C29E: 1795360960891
+$.started.42657F198063D88B: 1795360960891
+$.started.313114CA1558DD32: 1795361296440
+$.started.5B860F2BECC8BC93: 1795361296440
+$.started.68F1232DD918BBC2: 1795361331131
+$.started.630F7BBF23CF5F68: 1795361331131
+$.started.5795F49897E12B2F: 1795361505046
+$.started.5782F5692D6AF00A: 1795366161571
+$.started.52A82511A64B0A5B: 1795366161571
+$.started.4CBEBCFBCB80C624: 1795366164274
+$.started.494E81202B0F36A7: 1795366164274
+$.started.63E8E70536A0E327: 1795366166166
+$.started.6356072A435EFE81: 1795366166166
+$.started.311F3B56B6F5B7FE: 1795366686567
+$.started.25E6F7B0D24450ED: 1795366686567
+$.started.2F81902C6B1D4902: 1795375039240
+$.started.2792584EC8F6BCF0: 1795375039240
+$.started.4201BFA1946F6491: 1795376215589
+$.started.0BE2663EA42C4597: 1795376215589
+$.started.340B4B4665295100: 1795376400542
+$.started.611EB6284CA7119C: 1795376400542
+$.started.07400BEB7BC0C58D: 1795377053295
+$.started.07B8B90BB1E8F79D: 1795377053295
+$.started.3CF0D3883B83DB4A: 1795377465444
+$.started.131FAA3AC55E9344: 1795377465445
+$.started.0329D517A7921656: 1795377478091
+$.started.54B0B13BF33C5052: 1795377478092
+$.started.4DF59D20C09C06A5: 1795377478095
+$.started.194CB4D364FB88AE: 1795377478099
+$.started.04E900CFE39D6A6C: 1795377493197
+$.started.6B60FB97B0D6A775: 1795377493197
+$.started.5C5A5003287BFE5F: 1795377493198
+$.started.62988AB9373F7B33: 1795377493201
+$.started.00D957B20B4A12F3: 1795377493201
+$.started.51F42F6E5C749DDE: 1795377495940
+$.started.6D6270D9B2F1EC01: 1795377495940
+$.started.04AE65FD4A7D65CA: 1795379441289
+$.started.024F36B0FD8C820E: 1795379441289
+$.started.458C7F552E1E06DF: 1795379445510
+$.started.204188E7669B90DE: 1795379445510
+$.started.64BE95016DF461FD: 1795379460295
+$.started.1F9321F1743A0B79: 1795379460295
+$.started.04956BC1D18AE362: 1795379480782
+$.started.0C844D73F506F9A1: 1795379480782
+$.started.00117AD40FACB89D: 1795379482154
+$.started.400064E41CACA499: 1795379482154
+$.started.323A28991DD98C8D: 1795379724740
+$.started.5DD2C08324B24805: 1795423668404
+$.started.38651A52735D8872: 1795436093039
+$.started.0A92F5C4BB6AF972: 1795436093039
+$.started.15B937178A5E5D8E: 1795436093039
+$.started.174DA15847665CF8: 1795437145690
+$.started.0E566B2921529CFE: 1795437145690
+$.started.6E8CEE02CB5B678B: 1795437145691
+$.started.14980AA2D20804BA: 1795437145691
+$.started.3FAE359CD9EE75B8: 1795437145692
+$.started.76F88CCE8FEF27B4: 1795437145692
+$.started.589AB2C0FCE86092: 1795437145694
+$.started.611C053A562DA9F0: 1795437145694
+$.started.538780D3B9B11070: 1795437956590
+$.started.3E4598818EA85A1D: 1795437956590
+$.started.01B6CFB4A317A10F: 1795438930939
+$.started.0B5157E7F40A50EE: 1795438930939
+$.started.486DE7D228F3589B: 1795439071991
+$.started.48C1E980F7D64317: 1795439071991
+$.started.379F434116632A89: 1795439332444
+$.started.7F1DF0B2C51609B9: 1795439332444
+$.started.15277C12EEB517E1: 1795439350664
+$.started.0F2DA5DD3F25DE7E: 1795439350664
+$.completed: compound (252 keys)
+$.completed.427814F6E9386772: 1795194067854
+$.completed.3D7B0F3134C30364: 1795194067857
+$.completed.255F794ADFBEE7B7: 1795194067873
+$.completed.72B3EA6588E18CCC: 1795194067873
+$.completed.0077AE7A70A4314E: 1795194067892
+$.completed.7FA5B6354A49C396: 1795194067892
+$.completed.02FDECC931B5E8EF: 1795194067897
+$.completed.1CF4DE167763A6E5: 1795194067897
+$.completed.72690323A7878761: 1795194067900
+$.completed.205E3ACA10A16C23: 1795194067900
+$.completed.4C76859CD8C12690: 1795194067903
+$.completed.55BF74AD2E6EF14A: 1795194067903
+$.completed.28620465270505D0: 1795194067904
+$.completed.05292CA5C7BA7F0E: 1795194067904
+$.completed.233BDDB4B78E7D41: 1795194067904
+$.completed.02F8510F70A601A2: 1795194067904
+$.completed.73B4762495158576: 1795194067904
+$.completed.7B4061405939BF78: 1795194067904
+$.completed.186CFAA5A444ECB3: 1795194067904
+$.completed.4FEBB1E609A34025: 1795195095341
+$.completed.78E3BF0BEB48635B: 1795195095341
+$.completed.2BF805FFBA137197: 1795195095342
+$.completed.0B70FD35D2C27E4C: 1795195307490
+$.completed.669F84C6A2A64145: 1795195307490
+$.completed.491DAE9E579A4E4C: 1795195439793
+$.completed.0D15681D9A617758: 1795195451640
+$.completed.4C3414E10EDB2E82: 1795195451640
+$.completed.6A9611EA5D090E35: 1795195581240
+$.completed.56B7191D184B499C: 1795195581241
+$.completed.7BB64DC7BFAFAD45: 1795195581241
+$.completed.250DF47BB97E6583: 1795195723088
+$.completed.69717EBC7DE9352A: 1795195728940
+$.completed.016982E15135026B: 1795195728941
+$.completed.3CAAA57F8BBC22D9: 1795195728941
+$.completed.4333D5794A37CF2D: 1795195783790
+$.completed.0A402FE870B1E880: 1795195783790
+$.completed.4562967E5C199597: 1795195783790
+$.completed.646B2D350F952962: 1795195789091
+$.completed.46C4A978101E25E5: 1795195789092
+$.completed.20B910AAAC661E09: 1795195789092
+$.completed.649CFA1B2001D3B1: 1795195789093
+$.completed.66DCC10D1FB19E75: 1795195789093
+$.completed.1D40CAE675C4BB91: 1795195889605
+$.completed.3601D2311BB1383F: 1795195889605
+$.completed.2108338E1693768B: 1795195950389
+$.completed.1BC63DC54B3067C5: 1795195950389
+$.completed.1562419608EB333D: 1795195989982
+$.completed.01CB74D1BA1BC018: 1795195989982
+$.completed.77A0EB7DDAA334C8: 1795196079438
+$.completed.5301A38F7EA81140: 1795196137846
+$.completed.201FCF5880F6237F: 1795196137846
+$.completed.0FB8FD84B13F10C6: 1795196182439
+$.completed.5B3676A1FAFDDF5E: 1795196182439
+$.completed.793B7863AF61FC8E: 1795196720790
+$.completed.015E7A116CCD3191: 1795196720790
+$.completed.6F6ACDBC97DEF163: 1795196720790
+$.completed.542549225517097C: 1795196720792
+$.completed.67F40A90844EC0FC: 1795196720792
+$.completed.0301508D93520519: 1795196955988
+$.completed.3B2E3DD42DDAF870: 1795196955988
+$.completed.0DEAAE4416D8F289: 1795197492667
+$.completed.365FB8F8FC235855: 1795199178761
+$.completed.021921B4D2044B3B: 1795199178761
+$.completed.7C6E5778818C6FE8: 1795199194790
+$.completed.4FCD61B48E983629: 1795199212439
+$.completed.3687ACAD307EE7EF: 1795199212439
+$.completed.3630ED3B85753BB2: 1795204785064
+$.completed.66D681FE9C9D8249: 1795204785064
+$.completed.470DA8E62EDBA739: 1795205118941
+$.completed.58949346556B7F1B: 1795205168558
+$.completed.0619DDD319F0F2E4: 1795205356441
+$.completed.3CA3B76D09F03ED6: 1795205356441
+$.completed.3A7BBC4232D0E1DD: 1795205356441
+$.completed.45B3A5C226C0EC9F: 1795205356443
+$.completed.4FC134F32F693083: 1795205356443
+$.completed.03BF6BE7D2E00D8F: 1795205462992
+$.completed.2204CCF9E3D88312: 1795205462992
+$.completed.13BC619900C60011: 1795206011340
+$.completed.5F57E638ED5BFCA5: 1795206011340
+$.completed.3D22B852717C116B: 1795206011340
+$.completed.636DA3A861FDAB62: 1795206011341
+$.completed.32EA935EB5ACCD84: 1795206882389
+$.completed.38AD3CF566E22669: 1795206882389
+$.completed.4CB979BADAFE0689: 1795207109890
+$.completed.552927025A57B775: 1795207642290
+$.completed.76B145EFF9B5DB67: 1795207642290
+$.completed.7B775F77AB42DB25: 1795207642290
+$.completed.2AE7605A5E0535EE: 1795209568840
+$.completed.0B140885C77A752D: 1795209568840
+$.completed.370C19839C680D81: 1795209572095
+$.completed.4C444814F1C7B600: 1795209572095
+$.completed.4E457945449F3230: 1795209572095
+$.completed.15968839F3DEC265: 1795209572095
+$.completed.451AAAE0C17DB730: 1795209572096
+$.completed.58388551672A8588: 1795209572096
+$.completed.59B30B2C92285D2D: 1795209579810
+$.completed.77863C6CD510E601: 1795209579810
+$.completed.25FDB2A4C3C58566: 1795209951891
+$.completed.1448777B5470DF93: 1795209951891
+$.completed.4469E283FAC0DD1D: 1795209955439
+$.completed.4CE2E716FF6D5E0B: 1795210285791
+$.completed.193F214E9F154980: 1795210285791
+$.completed.5DF581D67442EE3B: 1795210290444
+$.completed.3CED3CD0D664F953: 1795210290445
+$.completed.1E47F46FCD46B745: 1795210792394
+$.completed.7220A4926B6A89DC: 1795210792395
+$.completed.292592992CA57C39: 1795210792395
+$.completed.0425FDD03AEC4F0D: 1795211086141
+$.completed.5DB5F5F064D03CFE: 1795211086141
+$.completed.370D8B4F0C198D49: 1795211086143
+$.completed.617F298748C1698D: 1795211086143
+$.completed.5E4B1B9C1829F855: 1795211086146
+$.completed.079F2F7C23194D34: 1795211086146
+$.completed.5E186CD5E83BFDF0: 1795211115589
+$.completed.343DA4CA8AFBFEBC: 1795211115589
+$.completed.03F56DA158E0E0DC: 1795211115590
+$.completed.4E118068B0A83607: 1795211115590
+$.completed.41E832316CBD7359: 1795211258641
+$.completed.2621BF784BEB7033: 1795211258641
+$.completed.6D4743145560A61F: 1795211258641
+$.completed.3138448022A39769: 1795211285188
+$.completed.050444CE0EA04FDF: 1795211285188
+$.completed.3462FD6E24F9BE0B: 1795211349093
+$.completed.44AAEAEEF1A3C9D3: 1795211349093
+$.completed.2C45B0BB9F3521D6: 1795211716073
+$.completed.706A1824B1487385: 1795211716073
+$.completed.410FE6D655D7C43C: 1795211838600
+$.completed.57623BCF9B0BA053: 1795211838600
+$.completed.3CADC091B8162193: 1795211902544
+$.completed.30E26DC33FD019FE: 1795211916397
+$.completed.655B1B05EE4BABF7: 1795211916397
+$.completed.75C6BF1C9405B4C7: 1795213887342
+$.completed.37DD99D32072ADFC: 1795213887342
+$.completed.4FD1F2504A6BB61E: 1795214149241
+$.completed.409A4264EAE7A486: 1795214149241
+$.completed.4569B9DABD1A4E39: 1795214236278
+$.completed.4D1CD95482EE2CDD: 1795214236278
+$.completed.6EEBBF78AFA3F42A: 1795214536939
+$.completed.302196CB1816F316: 1795214536939
+$.completed.45A09AD0043FF92B: 1795214569839
+$.completed.5A6EF9EBF232601C: 1795214569839
+$.completed.3F1120F05AD5FB2B: 1795215246141
+$.completed.6B688395FDBDD460: 1795215246141
+$.completed.48A8E3210B2BAE1C: 1795215246141
+$.completed.3C48CA0DAB4EE71B: 1795215246141
+$.completed.59BC7103C78BC630: 1795215318293
+$.completed.3E8833E7CE591E6F: 1795215318293
+$.completed.0DDB3E16AE20F05D: 1795279802740
+$.completed.1C7D0D967C6142EA: 1795279802740
+$.completed.603DB1A67BB20D71: 1795281446741
+$.completed.560B17BFBE8D477D: 1795281446741
+$.completed.021D3DEEB15A3D17: 1795281602543
+$.completed.588EB07E980386F9: 1795281602543
+$.completed.7D828280098F6BEE: 1795282848645
+$.completed.5754EBBCC16E2E01: 1795282848645
+$.completed.3106F057BE27C2D5: 1795282848645
+$.completed.718CDC407CDE32E1: 1795282848645
+$.completed.0D682F8BE96153F9: 1795282848645
+$.completed.2BF9C5E12B00EF38: 1795283199298
+$.completed.61B15F0C9B4B647F: 1795283199298
+$.completed.0BB8771118915F9E: 1795284305679
+$.completed.33D1E0B24E8AF609: 1795287365045
+$.completed.0537EB5AE0BD3B83: 1795287365045
+$.completed.497C431206F498A5: 1795288301797
+$.completed.133DB645B6E0585A: 1795288301797
+$.completed.19778123CAB30DAA: 1795288382442
+$.completed.3C173357029AB649: 1795288382442
+$.completed.7C1F481F134D4242: 1795288382444
+$.completed.0EDFCD5F30AAE7D7: 1795288382444
+$.completed.55FDF06AC0C01D0B: 1795288382447
+$.completed.5AF9AB48418B20D1: 1795288382447
+$.completed.3B2550394C94CEC9: 1795290545398
+$.completed.6C6A16120567D008: 1795290545398
+$.completed.1226EDFF4F111B7D: 1795292624941
+$.completed.66ADFEA4352B7C1B: 1795292624941
+$.completed.0CBA3C295E99D8EA: 1795293519340
+$.completed.1ECEBAAF51B53A60: 1795293519340
+$.completed.59AD69460AE89682: 1795294777594
+$.completed.53E8B404D5233367: 1795294788441
+$.completed.54B5DC1982F4D816: 1795294803739
+$.completed.7B045998769930F0: 1795294803739
+$.completed.4F3DE27E5A72D7BD: 1795295937891
+$.completed.1059288C22CB56BB: 1795295937891
+$.completed.1F3EE2CB3B8875EC: 1795295937891
+$.completed.234B68E86F72C29E: 1795360960891
+$.completed.42657F198063D88B: 1795360960891
+$.completed.313114CA1558DD32: 1795361296440
+$.completed.5B860F2BECC8BC93: 1795361296440
+$.completed.68F1232DD918BBC2: 1795361331131
+$.completed.630F7BBF23CF5F68: 1795361331131
+$.completed.5782F5692D6AF00A: 1795366161571
+$.completed.52A82511A64B0A5B: 1795366161571
+$.completed.4CBEBCFBCB80C624: 1795366164274
+$.completed.494E81202B0F36A7: 1795366164274
+$.completed.63E8E70536A0E327: 1795366166166
+$.completed.6356072A435EFE81: 1795366166166
+$.completed.311F3B56B6F5B7FE: 1795366686567
+$.completed.25E6F7B0D24450ED: 1795366686567
+$.completed.2F81902C6B1D4902: 1795375039240
+$.completed.2792584EC8F6BCF0: 1795375039240
+$.completed.4201BFA1946F6491: 1795376215589
+$.completed.0BE2663EA42C4597: 1795376215589
+$.completed.340B4B4665295100: 1795376400542
+$.completed.611EB6284CA7119C: 1795376400542
+$.completed.07B8B90BB1E8F79D: 1795377114946
+$.completed.3CF0D3883B83DB4A: 1795377465444
+$.completed.131FAA3AC55E9344: 1795377465446
+$.completed.0329D517A7921656: 1795377478092
+$.completed.54B0B13BF33C5052: 1795377478092
+$.completed.4DF59D20C09C06A5: 1795377478095
+$.completed.194CB4D364FB88AE: 1795377478099
+$.completed.04E900CFE39D6A6C: 1795377493197
+$.completed.6B60FB97B0D6A775: 1795377493197
+$.completed.5C5A5003287BFE5F: 1795377493198
+$.completed.62988AB9373F7B33: 1795377493201
+$.completed.00D957B20B4A12F3: 1795377493201
+$.completed.51F42F6E5C749DDE: 1795377495940
+$.completed.04AE65FD4A7D65CA: 1795379441289
+$.completed.024F36B0FD8C820E: 1795379441289
+$.completed.458C7F552E1E06DF: 1795379445510
+$.completed.204188E7669B90DE: 1795379445510
+$.completed.64BE95016DF461FD: 1795379460295
+$.completed.1F9321F1743A0B79: 1795379460295
+$.completed.04956BC1D18AE362: 1795379480782
+$.completed.0C844D73F506F9A1: 1795379480782
+$.completed.00117AD40FACB89D: 1795379482154
+$.completed.400064E41CACA499: 1795379482154
+$.completed.323A28991DD98C8D: 1795379724740
+$.completed.38651A52735D8872: 1795436093039
+$.completed.0A92F5C4BB6AF972: 1795436093039
+$.completed.15B937178A5E5D8E: 1795436093039
+$.completed.174DA15847665CF8: 1795437145690
+$.completed.0E566B2921529CFE: 1795437145690
+$.completed.6E8CEE02CB5B678B: 1795437145691
+$.completed.14980AA2D20804BA: 1795437145691
+$.completed.3FAE359CD9EE75B8: 1795437145692
+$.completed.76F88CCE8FEF27B4: 1795437145692
+$.completed.589AB2C0FCE86092: 1795437145694
+$.completed.611C053A562DA9F0: 1795437145694
+$.completed.538780D3B9B11070: 1795437956590
+$.completed.3E4598818EA85A1D: 1795437956590
+$.completed.0B5157E7F40A50EE: 1795438930939
+$.completed.486DE7D228F3589B: 1795439071991
+$.completed.48C1E980F7D64317: 1795439071991
+$.completed.379F434116632A89: 1795439332444
+$.completed.7F1DF0B2C51609B9: 1795439332444
+$.completed.15277C12EEB517E1: 1795439350664
+$.completed.0F2DA5DD3F25DE7E: 1795439350664
+$.completed.345EB58B7064BF4A: 1795439450440
+$.completed.191AA0F89E28E686: 1795439450440
+$.repeatable: compound (0 keys)
+$.completion_count: compound (1 keys)
+$.completion_count.590CE4F4FA385701: 1
+$.claimed_rewards: compound (2 keys)
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:013F1894A0BED173: 1795194067857
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:71AF6F847DC58F4D: 1795194067867
+$.player_data: compound (0 keys)
+
+### world/ftbquests/<UUID>.snbt (24112 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.version: 1
+$.uuid: <redacted>
+$.name: <redacted>
+$.lock: False
+$.rewards_blocked: False
+$.task_progress: compound (162 keys)
+$.task_progress.3CAAA57F8BBC22D9: 1
+$.task_progress.370C19839C680D81: 1
+$.task_progress.14980AA2D20804BA: 1
+$.task_progress.58949346556B7F1B: 1
+$.task_progress.3B2E3DD42DDAF870: 1
+$.task_progress.1226EDFF4F111B7D: 1
+$.task_progress.53E8B404D5233367: 1
+$.task_progress.497C431206F498A5: 1
+$.task_progress.5F38585D28010C6C: 1
+$.task_progress.0329D517A7921656: 1
+$.task_progress.4FD1F2504A6BB61E: 1
+$.task_progress.7F1DF0B2C51609B9: 1
+$.task_progress.51F42F6E5C749DDE: 1
+$.task_progress.7BB64DC7BFAFAD45: 1
+$.task_progress.64BE95016DF461FD: 1
+$.task_progress.7C6E5778818C6FE8: 1
+$.task_progress.542549225517097C: 1
+$.task_progress.6B60FB97B0D6A775: 1
+$.task_progress.54B5DC1982F4D816: 1
+$.task_progress.617F298748C1698D: 1
+$.task_progress.486DE7D228F3589B: 1
+$.task_progress.44AAEAEEF1A3C9D3: 1
+$.task_progress.5DB5F5F064D03CFE: 1
+$.task_progress.793B7863AF61FC8E: 1
+$.task_progress.608D20D7FD572637: 1
+$.task_progress.5EF087A092F21202: 1
+$.task_progress.255F794ADFBEE7B7: 1
+$.task_progress.4FC134F32F693083: 1
+$.task_progress.588EB07E980386F9: 1
+$.task_progress.194CB4D364FB88AE: 1
+$.task_progress.630F7BBF23CF5F68: 1
+$.task_progress.0077AE7A70A4314E: 1
+$.task_progress.4562967E5C199597: 1
+$.task_progress.5EB438DED5A994C4: 1
+$.task_progress.603DB1A67BB20D71: 1
+$.task_progress.0B5157E7F40A50EE: 1
+$.task_progress.7C1F481F134D4242: 1
+$.task_progress.4CE2E716FF6D5E0B: 1
+$.task_progress.77863C6CD510E601: 1
+$.task_progress.1CF4DE167763A6E5: 1
+$.task_progress.0C844D73F506F9A1: 1
+$.task_progress.4DF59D20C09C06A5: 1
+$.task_progress.62988AB9373F7B33: 1
+$.task_progress.4F3DE27E5A72D7BD: 1
+$.task_progress.41E832316CBD7359: 1
+$.task_progress.77A0EB7DDAA334C8: 1
+$.task_progress.3138448022A39769: 1
+$.task_progress.343DA4CA8AFBFEBC: 1
+$.task_progress.470DA8E62EDBA739: 1
+$.task_progress.3FAE359CD9EE75B8: 1
+$.task_progress.400064E41CACA499: 1
+$.task_progress.649CFA1B2001D3B1: 1
+$.task_progress.4CB979BADAFE0689: 1
+$.task_progress.3CED3CD0D664F953: 1
+$.task_progress.5754EBBCC16E2E01: 1
+$.task_progress.292592992CA57C39: 1
+$.task_progress.131FAA3AC55E9344: 1
+$.task_progress.3F1120F05AD5FB2B: 1
+$.task_progress.6A9611EA5D090E35: 1
+$.task_progress.5DF581D67442EE3B: 1
+$.task_progress.5AF9AB48418B20D1: 1
+$.task_progress.637B4114B73DFBA0: 1
+$.task_progress.3106F057BE27C2D5: 1
+$.task_progress.340B4B4665295100: 1
+$.task_progress.646AB38724794DD1: 1
+$.task_progress.491DAE9E579A4E4C: 1
+$.task_progress.4FEBB1E609A34025: 1
+$.task_progress.1ECEBAAF51B53A60: 1
+$.task_progress.589AB2C0FCE86092: 1
+$.task_progress.6C6A16120567D008: 1
+$.task_progress.0619DDD319F0F2E4: 1
+$.task_progress.42657F198063D88B: 1
+$.task_progress.2F89D6D6745465DC: 1
+$.task_progress.56785FD253BDE9E9: 1
+$.task_progress.0BE2663EA42C4597: 1
+$.task_progress.6D4743145560A61F: 1
+$.task_progress.38AD3CF566E22669: 1
+$.task_progress.38651A52735D8872: 1
+$.task_progress.01CB74D1BA1BC018: 1
+$.task_progress.2BF9C5E12B00EF38: 1
+$.task_progress.66D681FE9C9D8249: 1
+$.task_progress.250DF47BB97E6583: 1
+$.task_progress.1F3EE2CB3B8875EC: 1
+$.task_progress.139FA72AB6F06E57: 1
+$.task_progress.16F17ECCB810D2CB: 1
+$.task_progress.5782F5692D6AF00A: 1
+$.task_progress.191AA0F89E28E686: 1
+$.task_progress.59BC7103C78BC630: 1
+$.task_progress.4469E283FAC0DD1D: 1
+$.task_progress.3CADC091B8162193: 1
+$.task_progress.1F5D8018334CFB8F: 1
+$.task_progress.67416313AD32AB32: 1
+$.task_progress.25A552657AFA7BC2: 1
+$.task_progress.5F57E638ED5BFCA5: 1
+$.task_progress.0425FDD03AEC4F0D: 1
+$.task_progress.72690323A7878761: 1
+$.task_progress.5773F86D44ADC1B9: 1
+$.task_progress.62EF9D1895CA3811: 1
+$.task_progress.19778123CAB30DAA: 1
+$.task_progress.32EA935EB5ACCD84: 1
+$.task_progress.552927025A57B775: 1
+$.task_progress.57623BCF9B0BA053: 1
+$.task_progress.30F6C051C1A1A30E: 1
+$.task_progress.2792584EC8F6BCF0: 1
+$.task_progress.365FB8F8FC235855: 1
+$.task_progress.655B1B05EE4BABF7: 1
+$.task_progress.69717EBC7DE9352A: 1
+$.task_progress.46C4A978101E25E5: 1
+$.task_progress.636DA3A861FDAB62: 1
+$.task_progress.3A7BBC4232D0E1DD: 1
+$.task_progress.6B688395FDBDD460: 1
+$.task_progress.2BF805FFBA137197: 1
+$.task_progress.201FCF5880F6237F: 1
+$.task_progress.2C45B0BB9F3521D6: 1
+$.task_progress.6A9ABF4B83F7FC3E: 1
+$.task_progress.311F3B56B6F5B7FE: 1
+$.task_progress.15B937178A5E5D8E: 1
+$.task_progress.33D1E0B24E8AF609: 1
+$.task_progress.323A28991DD98C8D: 1
+$.task_progress.204188E7669B90DE: 1
+$.task_progress.69047E156509ABBF: 1
+$.task_progress.308F5E45F3701E77: 1
+$.task_progress.3601D2311BB1383F: 1
+$.task_progress.0A402FE870B1E880: 1
+$.task_progress.0E566B2921529CFE: 1
+$.task_progress.0D682F8BE96153F9: 1
+$.task_progress.1448777B5470DF93: 1
+$.task_progress.3D22B852717C116B: 1
+$.task_progress.56FEA0CCC63DEA40: 1
+$.task_progress.39CA01175999A291: 1
+$.task_progress.646B2D350F952962: 1
+$.task_progress.4E118068B0A83607: 1
+$.task_progress.079F2F7C23194D34: 1
+$.task_progress.0DEAAE4416D8F289: 1
+$.task_progress.0DDB3E16AE20F05D: 1
+$.task_progress.3CF0D3883B83DB4A: 1
+$.task_progress.302196CB1816F316: 1
+$.task_progress.0F2DA5DD3F25DE7E: 1
+$.task_progress.0B70FD35D2C27E4C: 1
+$.task_progress.5A6EF9EBF232601C: 1
+$.task_progress.54B0B13BF33C5052: 1
+$.task_progress.3E4598818EA85A1D: 1
+$.task_progress.14DF5B1544AB9BA9: 1
+$.task_progress.4569B9DABD1A4E39: 1
+$.task_progress.5B3676A1FAFDDF5E: 1
+$.task_progress.15968839F3DEC265: 1
+$.task_progress.5C5A5003287BFE5F: 1
+$.task_progress.59AD69460AE89682: 1
+$.task_progress.1E47F46FCD46B745: 1
+$.task_progress.0D15681D9A617758: 2
+$.task_progress.03BF6BE7D2E00D8F: 2
+$.task_progress.2AE7605A5E0535EE: 4
+$.task_progress.4FCD61B48E983629: 5
+$.task_progress.6F6ACDBC97DEF163: 8
+$.task_progress.5795F49897E12B2F: 8
+$.task_progress.1BC63DC54B3067C5: 10
+$.task_progress.7B775F77AB42DB25: 16
+$.task_progress.27D6B7DBAB9E0711: 16
+$.task_progress.4E457945449F3230: 16
+$.task_progress.07B8B90BB1E8F79D: 24
+$.task_progress.58388551672A8588: 32
+$.task_progress.062F37DF890C10F7: 69
+$.started: compound (289 keys)
+$.started.255F794ADFBEE7B7: 1795198616771
+$.started.254D02A31AA8EB49: 1795198616771
+$.started.0000000000000001: 1795198616771
+$.started.72B3EA6588E18CCC: 1795198616771
+$.started.02FDECC931B5E8EF: 1795198616772
+$.started.0077AE7A70A4314E: 1795198616772
+$.started.1CF4DE167763A6E5: 1795198616772
+$.started.7FA5B6354A49C396: 1795198616772
+$.started.72690323A7878761: 1795198616773
+$.started.205E3ACA10A16C23: 1795198616773
+$.started.0FB8FD84B13F10C6: 1795198687944
+$.started.5B3676A1FAFDDF5E: 1795198687944
+$.started.66469D508CDD9C7E: 1795198687944
+$.started.5EF087A092F21202: 1795198755108
+$.started.38839D3E049215CE: 1795198755108
+$.started.4FEBB1E609A34025: 1795198943689
+$.started.78E3BF0BEB48635B: 1795198943689
+$.started.2BF805FFBA137197: 1795198943689
+$.started.4562967E5C199597: 1795198952489
+$.started.72E4C93BA4A0AD00: 1795198957289
+$.started.56B7191D184B499C: 1795198957289
+$.started.7BB64DC7BFAFAD45: 1795198957289
+$.started.4333D5794A37CF2D: 1795198970688
+$.started.250DF47BB97E6583: 1795198970688
+$.started.0D15681D9A617758: 1795198979239
+$.started.4C3414E10EDB2E82: 1795198979239
+$.started.46C4A978101E25E5: 1795198987088
+$.started.646B2D350F952962: 1795198987088
+$.started.649CFA1B2001D3B1: 1795198987089
+$.started.66DCC10D1FB19E75: 1795198987089
+$.started.69717EBC7DE9352A: 1795198989540
+$.started.0A402FE870B1E880: 1795198989540
+$.started.20B910AAAC661E09: 1795198989540
+$.started.016982E15135026B: 1795198989541
+$.started.3CAAA57F8BBC22D9: 1795198989541
+$.started.2108338E1693768B: 1795199084142
+$.started.1BC63DC54B3067C5: 1795199084142
+$.started.015E7A116CCD3191: 1795199092341
+$.started.6F6ACDBC97DEF163: 1795199092341
+$.started.0DEAAE4416D8F289: 1795199147661
+$.started.7C6E5778818C6FE8: 1795199181641
+$.started.365FB8F8FC235855: 1795199181859
+$.started.021921B4D2044B3B: 1795199181859
+$.started.4FCD61B48E983629: 1795199190890
+$.started.3687ACAD307EE7EF: 1795199190890
+$.started.4521BB8892B386AF: 1795199467896
+$.started.139FA72AB6F06E57: 1795199467896
+$.started.5C5A5003287BFE5F: 1795199467897
+$.started.542549225517097C: 1795199500443
+$.started.67F40A90844EC0FC: 1795199500443
+$.started.1D40CAE675C4BB91: 1795199528305
+$.started.3601D2311BB1383F: 1795199528305
+$.started.3630ED3B85753BB2: 1795204785066
+$.started.66D681FE9C9D8249: 1795204785066
+$.started.03BF6BE7D2E00D8F: 1795204832093
+$.started.6A9611EA5D090E35: 1795205043438
+$.started.201FCF5880F6237F: 1795205159323
+$.started.58949346556B7F1B: 1795205168804
+$.started.13BC619900C60011: 1795205353991
+$.started.5F57E638ED5BFCA5: 1795205353991
+$.started.3D22B852717C116B: 1795205353991
+$.started.636DA3A861FDAB62: 1795205353992
+$.started.0619DDD319F0F2E4: 1795205361141
+$.started.3CA3B76D09F03ED6: 1795205361141
+$.started.3A7BBC4232D0E1DD: 1795205361142
+$.started.45B3A5C226C0EC9F: 1795205361143
+$.started.4FC134F32F693083: 1795205361143
+$.started.793B7863AF61FC8E: 1795205442095
+$.started.77A0EB7DDAA334C8: 1795205442095
+$.started.5301A38F7EA81140: 1795205442095
+$.started.0301508D93520519: 1795205452441
+$.started.3B2E3DD42DDAF870: 1795205452441
+$.started.0B70FD35D2C27E4C: 1795205513590
+$.started.669F84C6A2A64145: 1795205513590
+$.started.00117AD40FACB89D: 1795205532230
+$.started.400064E41CACA499: 1795205532230
+$.started.1E47F46FCD46B745: 1795205892640
+$.started.7220A4926B6A89DC: 1795205892641
+$.started.292592992CA57C39: 1795205892641
+$.started.04956BC1D18AE362: 1795206383130
+$.started.0C844D73F506F9A1: 1795206383130
+$.started.4CB979BADAFE0689: 1795206418539
+$.started.608D20D7FD572637: 1795206595815
+$.started.749B3C8698D34E91: 1795206595815
+$.started.552927025A57B775: 1795206786397
+$.started.76B145EFF9B5DB67: 1795206786397
+$.started.32EA935EB5ACCD84: 1795206898541
+$.started.38AD3CF566E22669: 1795206898541
+$.started.7B775F77AB42DB25: 1795207171489
+$.started.2AE7605A5E0535EE: 1795207175992
+$.started.0B140885C77A752D: 1795207175992
+$.started.7D828280098F6BEE: 1795207568491
+$.started.5754EBBCC16E2E01: 1795207568491
+$.started.3106F057BE27C2D5: 1795207568491
+$.started.718CDC407CDE32E1: 1795207568491
+$.started.0D682F8BE96153F9: 1795207568491
+$.started.370C19839C680D81: 1795207727792
+$.started.4C444814F1C7B600: 1795207727792
+$.started.308F5E45F3701E77: 1795207727792
+$.started.4E457945449F3230: 1795207727792
+$.started.15968839F3DEC265: 1795207727792
+$.started.451AAAE0C17DB730: 1795207741744
+$.started.58388551672A8588: 1795207741744
+$.started.2BF9C5E12B00EF38: 1795209527741
+$.started.61B15F0C9B4B647F: 1795209527741
+$.started.24C1683140DBB5F2: 1795209574625
+$.started.1F5D8018334CFB8F: 1795209574625
+$.started.5D09BEE61210DF02: 1795209574625
+$.started.1562419608EB333D: 1795209588642
+$.started.01CB74D1BA1BC018: 1795209588642
+$.started.64BE95016DF461FD: 1795209591741
+$.started.1F9321F1743A0B79: 1795209591741
+$.started.6EBC3E2B59B1833D: 1795209653491
+$.started.5DB5F5F064D03CFE: 1795209653491
+$.started.370D8B4F0C198D49: 1795209653492
+$.started.617F298748C1698D: 1795209653492
+$.started.5E4B1B9C1829F855: 1795209653494
+$.started.079F2F7C23194D34: 1795209653494
+$.started.4CE2E716FF6D5E0B: 1795209691841
+$.started.0425FDD03AEC4F0D: 1795209691841
+$.started.193F214E9F154980: 1795209691841
+$.started.4469E283FAC0DD1D: 1795209943890
+$.started.25FDB2A4C3C58566: 1795209946490
+$.started.1448777B5470DF93: 1795209946490
+$.started.62EF9D1895CA3811: 1795210071559
+$.started.6B10099F3F0931B9: 1795210071559
+$.started.5DF581D67442EE3B: 1795210093741
+$.started.3CED3CD0D664F953: 1795210093742
+$.started.59B30B2C92285D2D: 1795210141879
+$.started.77863C6CD510E601: 1795210141879
+$.started.59BC7103C78BC630: 1795210598042
+$.started.3E8833E7CE591E6F: 1795210598042
+$.started.41E832316CBD7359: 1795211384991
+$.started.2621BF784BEB7033: 1795211384991
+$.started.5E186CD5E83BFDF0: 1795211384991
+$.started.343DA4CA8AFBFEBC: 1795211384991
+$.started.03F56DA158E0E0DC: 1795211384993
+$.started.4E118068B0A83607: 1795211384993
+$.started.6D4743145560A61F: 1795211402292
+$.started.3138448022A39769: 1795211405589
+$.started.3462FD6E24F9BE0B: 1795211405589
+$.started.050444CE0EA04FDF: 1795211405589
+$.started.44AAEAEEF1A3C9D3: 1795211405589
+$.started.618090A6D0D3B2F1: 1795211419878
+$.started.69047E156509ABBF: 1795211419878
+$.started.2C45B0BB9F3521D6: 1795211540321
+$.started.706A1824B1487385: 1795211540321
+$.started.410FE6D655D7C43C: 1795211823005
+$.started.57623BCF9B0BA053: 1795211823005
+$.started.3CADC091B8162193: 1795211885297
+$.started.30E26DC33FD019FE: 1795211890546
+$.started.655B1B05EE4BABF7: 1795211890546
+$.started.458C7F552E1E06DF: 1795213858842
+$.started.204188E7669B90DE: 1795213858842
+$.started.470DA8E62EDBA739: 1795214105293
+$.started.2204CCF9E3D88312: 1795214105293
+$.started.4FD1F2504A6BB61E: 1795214188290
+$.started.409A4264EAE7A486: 1795214188290
+$.started.4569B9DABD1A4E39: 1795214236303
+$.started.4D1CD95482EE2CDD: 1795214236303
+$.started.6EEBBF78AFA3F42A: 1795214358444
+$.started.302196CB1816F316: 1795214358444
+$.started.45A09AD0043FF92B: 1795214646941
+$.started.5A6EF9EBF232601C: 1795214646941
+$.started.3F1120F05AD5FB2B: 1795215254841
+$.started.48A8E3210B2BAE1C: 1795215254841
+$.started.5F560FF28458A555: 1795215254842
+$.started.6B688395FDBDD460: 1795215254842
+$.started.3C48CA0DAB4EE71B: 1795215254842
+$.started.603DB1A67BB20D71: 1795280419945
+$.started.560B17BFBE8D477D: 1795280419945
+$.started.0DDB3E16AE20F05D: 1795280685143
+$.started.1C7D0D967C6142EA: 1795280685143
+$.started.021D3DEEB15A3D17: 1795281622339
+$.started.588EB07E980386F9: 1795281622339
+$.started.33D1E0B24E8AF609: 1795287324291
+$.started.0537EB5AE0BD3B83: 1795287324291
+$.started.2477DBCE1DD223C0: 1795287324291
+$.started.74F9429B68CBDB9E: 1795287745842
+$.started.67416313AD32AB32: 1795287745842
+$.started.497C431206F498A5: 1795287883792
+$.started.133DB645B6E0585A: 1795287883792
+$.started.19778123CAB30DAA: 1795288376742
+$.started.3C173357029AB649: 1795288376742
+$.started.7C1F481F134D4242: 1795288376745
+$.started.0EDFCD5F30AAE7D7: 1795288376745
+$.started.55FDF06AC0C01D0B: 1795288376753
+$.started.5AF9AB48418B20D1: 1795288376753
+$.started.1226EDFF4F111B7D: 1795288611839
+$.started.66ADFEA4352B7C1B: 1795288611839
+$.started.3B2550394C94CEC9: 1795289480892
+$.started.6C6A16120567D008: 1795289480892
+$.started.68F1232DD918BBC2: 1795289674427
+$.started.630F7BBF23CF5F68: 1795289674427
+$.started.234B68E86F72C29E: 1795292305140
+$.started.42657F198063D88B: 1795292305140
+$.started.5795F49897E12B2F: 1795293206040
+$.started.0CBA3C295E99D8EA: 1795293463340
+$.started.1ECEBAAF51B53A60: 1795293463340
+$.started.07400BEB7BC0C58D: 1795293722340
+$.started.07B8B90BB1E8F79D: 1795293722340
+$.started.53E8B404D5233367: 1795294793392
+$.started.54B5DC1982F4D816: 1795294797189
+$.started.7B045998769930F0: 1795294797190
+$.started.59AD69460AE89682: 1795294797190
+$.started.1059288C22CB56BB: 1795295999590
+$.started.1F3EE2CB3B8875EC: 1795295999590
+$.started.5782F5692D6AF00A: 1795296339156
+$.started.52A82511A64B0A5B: 1795296339156
+$.started.379F434116632A89: 1795296406142
+$.started.7F1DF0B2C51609B9: 1795296406142
+$.started.4F3DE27E5A72D7BD: 1795296432539
+$.started.6356072A435EFE81: 1795296432539
+$.started.5F38585D28010C6C: 1795296652992
+$.started.494E81202B0F36A7: 1795296652992
+$.started.15277C12EEB517E1: 1795296688250
+$.started.0F2DA5DD3F25DE7E: 1795296688250
+$.started.345EB58B7064BF4A: 1795296688251
+$.started.191AA0F89E28E686: 1795296688251
+$.started.486DE7D228F3589B: 1795296883591
+$.started.48C1E980F7D64317: 1795296883591
+$.started.01B6CFB4A317A10F: 1795363463490
+$.started.0B5157E7F40A50EE: 1795363463490
+$.started.2F81902C6B1D4902: 1795375033039
+$.started.2792584EC8F6BCF0: 1795375033039
+$.started.51F42F6E5C749DDE: 1795376228294
+$.started.6D6270D9B2F1EC01: 1795376228294
+$.started.4201BFA1946F6491: 1795376228295
+$.started.0BE2663EA42C4597: 1795376228295
+$.started.56FEA0CCC63DEA40: 1795376350141
+$.started.1AFAFB838E3C036E: 1795376350141
+$.started.340B4B4665295100: 1795376397490
+$.started.611EB6284CA7119C: 1795376397490
+$.started.3CF0D3883B83DB4A: 1795377461990
+$.started.131FAA3AC55E9344: 1795377461991
+$.started.0329D517A7921656: 1795377474490
+$.started.4DF59D20C09C06A5: 1795377474492
+$.started.6B60FB97B0D6A775: 1795377487642
+$.started.62988AB9373F7B33: 1795377487644
+$.started.04E900CFE39D6A6C: 1795377665448
+$.started.54B0B13BF33C5052: 1795377665448
+$.started.00D957B20B4A12F3: 1795377665450
+$.started.194CB4D364FB88AE: 1795377665450
+$.started.3E4598818EA85A1D: 1795377780347
+$.started.538780D3B9B11070: 1795377888642
+$.started.491DAE9E579A4E4C: 1795377888642
+$.started.2F89D6D6745465DC: 1795378131844
+$.started.14710C5B4981CECC: 1795378131844
+$.started.323A28991DD98C8D: 1795379733240
+$.started.15B937178A5E5D8E: 1795381094089
+$.completed: compound (282 keys)
+$.completed.3D7B0F3134C30364: 1795198616769
+$.completed.427814F6E9386772: 1795198616769
+$.completed.255F794ADFBEE7B7: 1795198616771
+$.completed.72B3EA6588E18CCC: 1795198616771
+$.completed.02FDECC931B5E8EF: 1795198616772
+$.completed.0077AE7A70A4314E: 1795198616772
+$.completed.1CF4DE167763A6E5: 1795198616772
+$.completed.7FA5B6354A49C396: 1795198616772
+$.completed.4C76859CD8C12690: 1795198616773
+$.completed.28620465270505D0: 1795198616773
+$.completed.05292CA5C7BA7F0E: 1795198616773
+$.completed.72690323A7878761: 1795198616773
+$.completed.233BDDB4B78E7D41: 1795198616773
+$.completed.55BF74AD2E6EF14A: 1795198616773
+$.completed.02F8510F70A601A2: 1795198616773
+$.completed.73B4762495158576: 1795198616773
+$.completed.7B4061405939BF78: 1795198616773
+$.completed.205E3ACA10A16C23: 1795198616773
+$.completed.186CFAA5A444ECB3: 1795198616773
+$.completed.0FB8FD84B13F10C6: 1795198687945
+$.completed.5B3676A1FAFDDF5E: 1795198687945
+$.completed.5EF087A092F21202: 1795198755108
+$.completed.38839D3E049215CE: 1795198755108
+$.completed.4FEBB1E609A34025: 1795198943689
+$.completed.78E3BF0BEB48635B: 1795198943689
+$.completed.2BF805FFBA137197: 1795198943689
+$.completed.4562967E5C199597: 1795198952489
+$.completed.56B7191D184B499C: 1795198957289
+$.completed.7BB64DC7BFAFAD45: 1795198957289
+$.completed.4333D5794A37CF2D: 1795198970688
+$.completed.250DF47BB97E6583: 1795198970688
+$.completed.0D15681D9A617758: 1795198981145
+$.completed.4C3414E10EDB2E82: 1795198981145
+$.completed.46C4A978101E25E5: 1795198987088
+$.completed.646B2D350F952962: 1795198987088
+$.completed.649CFA1B2001D3B1: 1795198987089
+$.completed.66DCC10D1FB19E75: 1795198987089
+$.completed.69717EBC7DE9352A: 1795198989540
+$.completed.0A402FE870B1E880: 1795198989540
+$.completed.20B910AAAC661E09: 1795198989540
+$.completed.016982E15135026B: 1795198989541
+$.completed.3CAAA57F8BBC22D9: 1795198989541
+$.completed.2108338E1693768B: 1795199084142
+$.completed.1BC63DC54B3067C5: 1795199084142
+$.completed.0DEAAE4416D8F289: 1795199147661
+$.completed.7C6E5778818C6FE8: 1795199181641
+$.completed.365FB8F8FC235855: 1795199181859
+$.completed.021921B4D2044B3B: 1795199181859
+$.completed.4FCD61B48E983629: 1795199190890
+$.completed.3687ACAD307EE7EF: 1795199190890
+$.completed.015E7A116CCD3191: 1795199225593
+$.completed.6F6ACDBC97DEF163: 1795199225593
+$.completed.4521BB8892B386AF: 1795199467896
+$.completed.139FA72AB6F06E57: 1795199467896
+$.completed.5C5A5003287BFE5F: 1795199467897
+$.completed.542549225517097C: 1795199500443
+$.completed.67F40A90844EC0FC: 1795199500443
+$.completed.1D40CAE675C4BB91: 1795199528305
+$.completed.3601D2311BB1383F: 1795199528305
+$.completed.3630ED3B85753BB2: 1795204785066
+$.completed.66D681FE9C9D8249: 1795204785066
+$.completed.03BF6BE7D2E00D8F: 1795204840842
+$.completed.6A9611EA5D090E35: 1795205043438
+$.completed.201FCF5880F6237F: 1795205159323
+$.completed.58949346556B7F1B: 1795205168804
+$.completed.13BC619900C60011: 1795205353991
+$.completed.5F57E638ED5BFCA5: 1795205353991
+$.completed.3D22B852717C116B: 1795205353991
+$.completed.636DA3A861FDAB62: 1795205353992
+$.completed.0619DDD319F0F2E4: 1795205361142
+$.completed.3CA3B76D09F03ED6: 1795205361142
+$.completed.3A7BBC4232D0E1DD: 1795205361142
+$.completed.45B3A5C226C0EC9F: 1795205361143
+$.completed.4FC134F32F693083: 1795205361143
+$.completed.793B7863AF61FC8E: 1795205442095
+$.completed.77A0EB7DDAA334C8: 1795205442095
+$.completed.5301A38F7EA81140: 1795205442095
+$.completed.0301508D93520519: 1795205452441
+$.completed.3B2E3DD42DDAF870: 1795205452441
+$.completed.0B70FD35D2C27E4C: 1795205513590
+$.completed.669F84C6A2A64145: 1795205513590
+$.completed.00117AD40FACB89D: 1795205532230
+$.completed.400064E41CACA499: 1795205532230
+$.completed.1E47F46FCD46B745: 1795205892640
+$.completed.7220A4926B6A89DC: 1795205892641
+$.completed.292592992CA57C39: 1795205892641
+$.completed.04956BC1D18AE362: 1795206383130
+$.completed.0C844D73F506F9A1: 1795206383130
+$.completed.4CB979BADAFE0689: 1795206418539
+$.completed.608D20D7FD572637: 1795206595815
+$.completed.749B3C8698D34E91: 1795206595815
+$.completed.552927025A57B775: 1795206786397
+$.completed.76B145EFF9B5DB67: 1795206786397
+$.completed.32EA935EB5ACCD84: 1795206898541
+$.completed.38AD3CF566E22669: 1795206898541
+$.completed.7B775F77AB42DB25: 1795207171489
+$.completed.2AE7605A5E0535EE: 1795207175992
+$.completed.0B140885C77A752D: 1795207175992
+$.completed.7D828280098F6BEE: 1795207568491
+$.completed.5754EBBCC16E2E01: 1795207568491
+$.completed.3106F057BE27C2D5: 1795207568491
+$.completed.718CDC407CDE32E1: 1795207568491
+$.completed.0D682F8BE96153F9: 1795207568491
+$.completed.370C19839C680D81: 1795207727792
+$.completed.4C444814F1C7B600: 1795207727792
+$.completed.308F5E45F3701E77: 1795207727792
+$.completed.4E457945449F3230: 1795207727792
+$.completed.15968839F3DEC265: 1795207727792
+$.completed.451AAAE0C17DB730: 1795207741744
+$.completed.58388551672A8588: 1795207741744
+$.completed.2BF9C5E12B00EF38: 1795209527741
+$.completed.61B15F0C9B4B647F: 1795209527741
+$.completed.1F5D8018334CFB8F: 1795209574625
+$.completed.5D09BEE61210DF02: 1795209574625
+$.completed.1562419608EB333D: 1795209588642
+$.completed.01CB74D1BA1BC018: 1795209588642
+$.completed.64BE95016DF461FD: 1795209591741
+$.completed.1F9321F1743A0B79: 1795209591741
+$.completed.5DB5F5F064D03CFE: 1795209653491
+$.completed.370D8B4F0C198D49: 1795209653492
+$.completed.617F298748C1698D: 1795209653492
+$.completed.5E4B1B9C1829F855: 1795209653494
+$.completed.079F2F7C23194D34: 1795209653494
+$.completed.4CE2E716FF6D5E0B: 1795209691841
+$.completed.0425FDD03AEC4F0D: 1795209691841
+$.completed.193F214E9F154980: 1795209691841
+$.completed.4469E283FAC0DD1D: 1795209943890
+$.completed.25FDB2A4C3C58566: 1795209946490
+$.completed.1448777B5470DF93: 1795209946490
+$.completed.62EF9D1895CA3811: 1795210071559
+$.completed.6B10099F3F0931B9: 1795210071559
+$.completed.5DF581D67442EE3B: 1795210093741
+$.completed.3CED3CD0D664F953: 1795210093742
+$.completed.59B30B2C92285D2D: 1795210141879
+$.completed.77863C6CD510E601: 1795210141879
+$.completed.59BC7103C78BC630: 1795210598042
+$.completed.3E8833E7CE591E6F: 1795210598042
+$.completed.41E832316CBD7359: 1795211384991
+$.completed.2621BF784BEB7033: 1795211384991
+$.completed.5E186CD5E83BFDF0: 1795211384991
+$.completed.343DA4CA8AFBFEBC: 1795211384991
+$.completed.03F56DA158E0E0DC: 1795211384994
+$.completed.4E118068B0A83607: 1795211384994
+$.completed.6D4743145560A61F: 1795211402292
+$.completed.3138448022A39769: 1795211405589
+$.completed.3462FD6E24F9BE0B: 1795211405589
+$.completed.050444CE0EA04FDF: 1795211405589
+$.completed.44AAEAEEF1A3C9D3: 1795211405589
+$.completed.618090A6D0D3B2F1: 1795211419878
+$.completed.69047E156509ABBF: 1795211419878
+$.completed.2C45B0BB9F3521D6: 1795211540321
+$.completed.706A1824B1487385: 1795211540321
+$.completed.410FE6D655D7C43C: 1795211823005
+$.completed.57623BCF9B0BA053: 1795211823005
+$.completed.3CADC091B8162193: 1795211885297
+$.completed.30E26DC33FD019FE: 1795211890546
+$.completed.655B1B05EE4BABF7: 1795211890546
+$.completed.458C7F552E1E06DF: 1795213858843
+$.completed.204188E7669B90DE: 1795213858843
+$.completed.470DA8E62EDBA739: 1795214105293
+$.completed.2204CCF9E3D88312: 1795214105293
+$.completed.4FD1F2504A6BB61E: 1795214188290
+$.completed.409A4264EAE7A486: 1795214188290
+$.completed.4569B9DABD1A4E39: 1795214236303
+$.completed.4D1CD95482EE2CDD: 1795214236303
+$.completed.6EEBBF78AFA3F42A: 1795214358445
+$.completed.302196CB1816F316: 1795214358445
+$.completed.45A09AD0043FF92B: 1795214646941
+$.completed.5A6EF9EBF232601C: 1795214646941
+$.completed.3F1120F05AD5FB2B: 1795215254841
+$.completed.48A8E3210B2BAE1C: 1795215254841
+$.completed.6B688395FDBDD460: 1795215254842
+$.completed.3C48CA0DAB4EE71B: 1795215254842
+$.completed.603DB1A67BB20D71: 1795280419945
+$.completed.560B17BFBE8D477D: 1795280419945
+$.completed.0DDB3E16AE20F05D: 1795280685143
+$.completed.1C7D0D967C6142EA: 1795280685143
+$.completed.021D3DEEB15A3D17: 1795281622339
+$.completed.588EB07E980386F9: 1795281622339
+$.completed.33D1E0B24E8AF609: 1795287324291
+$.completed.0537EB5AE0BD3B83: 1795287324291
+$.completed.74F9429B68CBDB9E: 1795287745842
+$.completed.67416313AD32AB32: 1795287745842
+$.completed.497C431206F498A5: 1795287883792
+$.completed.133DB645B6E0585A: 1795287883792
+$.completed.19778123CAB30DAA: 1795288376742
+$.completed.3C173357029AB649: 1795288376742
+$.completed.7C1F481F134D4242: 1795288376745
+$.completed.0EDFCD5F30AAE7D7: 1795288376745
+$.completed.55FDF06AC0C01D0B: 1795288376753
+$.completed.5AF9AB48418B20D1: 1795288376753
+$.completed.1226EDFF4F111B7D: 1795288611839
+$.completed.66ADFEA4352B7C1B: 1795288611839
+$.completed.3B2550394C94CEC9: 1795289480892
+$.completed.6C6A16120567D008: 1795289480892
+$.completed.68F1232DD918BBC2: 1795289674427
+$.completed.630F7BBF23CF5F68: 1795289674427
+$.completed.234B68E86F72C29E: 1795292305140
+$.completed.42657F198063D88B: 1795292305140
+$.completed.0CBA3C295E99D8EA: 1795293463340
+$.completed.1ECEBAAF51B53A60: 1795293463340
+$.completed.53E8B404D5233367: 1795294793392
+$.completed.54B5DC1982F4D816: 1795294797189
+$.completed.7B045998769930F0: 1795294797189
+$.completed.59AD69460AE89682: 1795294797190
+$.completed.1059288C22CB56BB: 1795295999590
+$.completed.1F3EE2CB3B8875EC: 1795295999590
+$.completed.5782F5692D6AF00A: 1795296339156
+$.completed.52A82511A64B0A5B: 1795296339156
+$.completed.379F434116632A89: 1795296406142
+$.completed.7F1DF0B2C51609B9: 1795296406142
+$.completed.4F3DE27E5A72D7BD: 1795296432539
+$.completed.5F38585D28010C6C: 1795296652992
+$.completed.15277C12EEB517E1: 1795296688250
+$.completed.0F2DA5DD3F25DE7E: 1795296688250
+$.completed.345EB58B7064BF4A: 1795296688251
+$.completed.191AA0F89E28E686: 1795296688251
+$.completed.486DE7D228F3589B: 1795296883592
+$.completed.48C1E980F7D64317: 1795296883592
+$.completed.0B5157E7F40A50EE: 1795363463490
+$.completed.2F81902C6B1D4902: 1795375033040
+$.completed.2792584EC8F6BCF0: 1795375033040
+$.completed.51F42F6E5C749DDE: 1795376228294
+$.completed.4201BFA1946F6491: 1795376228295
+$.completed.0BE2663EA42C4597: 1795376228295
+$.completed.56FEA0CCC63DEA40: 1795376350141
+$.completed.1AFAFB838E3C036E: 1795376350141
+$.completed.340B4B4665295100: 1795376397490
+$.completed.611EB6284CA7119C: 1795376397490
+$.completed.3CF0D3883B83DB4A: 1795377461990
+$.completed.131FAA3AC55E9344: 1795377461991
+$.completed.0329D517A7921656: 1795377474490
+$.completed.4DF59D20C09C06A5: 1795377474492
+$.completed.6B60FB97B0D6A775: 1795377487642
+$.completed.62988AB9373F7B33: 1795377487644
+$.completed.04E900CFE39D6A6C: 1795377665448
+$.completed.54B0B13BF33C5052: 1795377665448
+$.completed.00D957B20B4A12F3: 1795377665450
+$.completed.194CB4D364FB88AE: 1795377665450
+$.completed.538780D3B9B11070: 1795377780347
+$.completed.3E4598818EA85A1D: 1795377780347
+$.completed.491DAE9E579A4E4C: 1795377888642
+$.completed.2F89D6D6745465DC: 1795378131844
+$.completed.14710C5B4981CECC: 1795378131844
+$.completed.323A28991DD98C8D: 1795379733240
+$.completed.15B937178A5E5D8E: 1795381094089
+$.completed.38651A52735D8872: 1795381248694
+$.completed.0A92F5C4BB6AF972: 1795381248694
+$.completed.311F3B56B6F5B7FE: 1795436160291
+$.completed.25E6F7B0D24450ED: 1795436160291
+$.repeatable: compound (0 keys)
+$.completion_count: compound (0 keys)
+$.claimed_rewards: compound (2 keys)
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:013F1894A0BED173: 1795198616769
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:71AF6F847DC58F4D: 1795198616770
+$.player_data: compound (0 keys)
+
+### world/ftbquests/<UUID>.snbt (72428 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (12 keys)
+$.version: 1
+$.uuid: <redacted>
+$.name: <redacted>
+$.lock: False
+$.rewards_blocked: False
+$.task_progress: compound (496 keys)
+$.task_progress.370C19839C680D81: 1
+$.task_progress.382292DB7CBC368C: 1
+$.task_progress.18046502A04BADA8: 1
+$.task_progress.5F38585D28010C6C: 1
+$.task_progress.59EF011ACBBE19B0: 1
+$.task_progress.64BE95016DF461FD: 1
+$.task_progress.2A5965A7455A3027: 1
+$.task_progress.486DE7D228F3589B: 1
+$.task_progress.4E6D1A59F2BAE607: 1
+$.task_progress.02A8B23277FFD95E: 1
+$.task_progress.3AD198BF4ECFCB8B: 1
+$.task_progress.1567AABEC83A6346: 1
+$.task_progress.3CA212C1B9E8039F: 1
+$.task_progress.06FABD2435859557: 1
+$.task_progress.263569419A799471: 1
+$.task_progress.255F794ADFBEE7B7: 1
+$.task_progress.5EF087A092F21202: 1
+$.task_progress.15F49241A9FBF3E0: 1
+$.task_progress.5F5A6967B674C05A: 1
+$.task_progress.608D20D7FD572637: 1
+$.task_progress.215F5A3EDBA0CD80: 1
+$.task_progress.0077AE7A70A4314E: 1
+$.task_progress.339B48BCF11A29E0: 1
+$.task_progress.499CACFF0350B3CA: 1
+$.task_progress.0B5157E7F40A50EE: 1
+$.task_progress.24835F05BC647EE1: 1
+$.task_progress.1CF4DE167763A6E5: 1
+$.task_progress.108424445D0F748A: 1
+$.task_progress.70FEF63FB9A58B02: 1
+$.task_progress.2B8B038789480789: 1
+$.task_progress.41E832316CBD7359: 1
+$.task_progress.3138448022A39769: 1
+$.task_progress.7D7A9CBE1E368E53: 1
+$.task_progress.3FAE359CD9EE75B8: 1
+$.task_progress.470DA8E62EDBA739: 1
+$.task_progress.400064E41CACA499: 1
+$.task_progress.6D628C84743356F0: 1
+$.task_progress.6D8C5AA895D6DC15: 1
+$.task_progress.1BCC8FDB759F9489: 1
+$.task_progress.3ED614851DD3DE35: 1
+$.task_progress.141D63D0A43D2470: 1
+$.task_progress.717CF950E5000569: 1
+$.task_progress.3106F057BE27C2D5: 1
+$.task_progress.499E5B550E5EC2CF: 1
+$.task_progress.0019B970BCA5A917: 1
+$.task_progress.4FEBB1E609A34025: 1
+$.task_progress.6C6A16120567D008: 1
+$.task_progress.1E83FFC1C170AEE3: 1
+$.task_progress.146E09EE00F0EC3F: 1
+$.task_progress.42657F198063D88B: 1
+$.task_progress.0619DDD319F0F2E4: 1
+$.task_progress.097544AEABF80A81: 1
+$.task_progress.5CC7BDBF599B405A: 1
+$.task_progress.56785FD253BDE9E9: 1
+$.task_progress.4FDD99090C920E21: 1
+$.task_progress.71D7678CDD6C364C: 1
+$.task_progress.0C9D5C87DEC212D2: 1
+$.task_progress.1EB13766F05F6ED6: 1
+$.task_progress.1F3EE2CB3B8875EC: 1
+$.task_progress.35F0EFF2E4A514E3: 1
+$.task_progress.66D681FE9C9D8249: 1
+$.task_progress.5705903FEC888E64: 1
+$.task_progress.5E0385522B78E03A: 1
+$.task_progress.3CADC091B8162193: 1
+$.task_progress.4469E283FAC0DD1D: 1
+$.task_progress.07B7D41ACDCD1DEA: 1
+$.task_progress.1F5D8018334CFB8F: 1
+$.task_progress.25D97237B649797B: 1
+$.task_progress.25A552657AFA7BC2: 1
+$.task_progress.710B94F88C7078C9: 1
+$.task_progress.68CF2CA933A92E47: 1
+$.task_progress.72690323A7878761: 1
+$.task_progress.62EF9D1895CA3811: 1
+$.task_progress.07FFA9C76EE39D36: 1
+$.task_progress.32EA935EB5ACCD84: 1
+$.task_progress.552927025A57B775: 1
+$.task_progress.7734D5D897479316: 1
+$.task_progress.7B3C64B98597B573: 1
+$.task_progress.3BBEAD3334C1E3D0: 1
+$.task_progress.471CCF5193150865: 1
+$.task_progress.3B6862254E5EF802: 1
+$.task_progress.365FB8F8FC235855: 1
+$.task_progress.69717EBC7DE9352A: 1
+$.task_progress.46C4A978101E25E5: 1
+$.task_progress.201FCF5880F6237F: 1
+$.task_progress.3FC7579C544460B1: 1
+$.task_progress.1D82D22878EE6D21: 1
+$.task_progress.6A9ABF4B83F7FC3E: 1
+$.task_progress.2C45B0BB9F3521D6: 1
+$.task_progress.311F3B56B6F5B7FE: 1
+$.task_progress.1FCAA896B5AF5DD2: 1
+$.task_progress.732AF8D135994E94: 1
+$.task_progress.323A28991DD98C8D: 1
+$.task_progress.205DA615BD77B731: 1
+$.task_progress.59512A7A04D517E6: 1
+$.task_progress.5F999E22A26C9E6C: 1
+$.task_progress.0772AE56AC1CCBAC: 1
+$.task_progress.543388DB123E7328: 1
+$.task_progress.338A9BD12F85CE50: 1
+$.task_progress.58EE183C4957F2EE: 1
+$.task_progress.5569D0030FB45C5D: 1
+$.task_progress.72ED34F55F7DDC14: 1
+$.task_progress.47F346E1C0F41655: 1
+$.task_progress.6E8FF139A4CEDC09: 1
+$.task_progress.7B8795BDB70864D8: 1
+$.task_progress.0DDB3E16AE20F05D: 1
+$.task_progress.3C7E6E92CACFE1E6: 1
+$.task_progress.5892192552832DEA: 1
+$.task_progress.34092F5FBDFB9761: 1
+$.task_progress.32BE8D1ADFDF3231: 1
+$.task_progress.721B06917C6DD9DD: 1
+$.task_progress.338F94FE331E0954: 1
+$.task_progress.16B634A9D2DC4099: 1
+$.task_progress.4569B9DABD1A4E39: 1
+$.task_progress.5B3676A1FAFDDF5E: 1
+$.task_progress.5F344E4EF2AD2CE3: 1
+$.task_progress.625810E1A0D28993: 1
+$.task_progress.14980AA2D20804BA: 1
+$.task_progress.3F510CDD8E437540: 1
+$.task_progress.497C431206F498A5: 1
+$.task_progress.3F76A6864626C87F: 1
+$.task_progress.5C48A838AB442329: 1
+$.task_progress.7F1DF0B2C51609B9: 1
+$.task_progress.7FB54E81CE55D1B7: 1
+$.task_progress.1367C83F3529D5EA: 1
+$.task_progress.542549225517097C: 1
+$.task_progress.1871A9FA59079915: 1
+$.task_progress.2A068958F7451FFB: 1
+$.task_progress.05D8CEDF02CFAF79: 1
+$.task_progress.617F298748C1698D: 1
+$.task_progress.54B5DC1982F4D816: 1
+$.task_progress.3B5EC702928D4E22: 1
+$.task_progress.44AAEAEEF1A3C9D3: 1
+$.task_progress.5DB5F5F064D03CFE: 1
+$.task_progress.3B4AD711D049C1FA: 1
+$.task_progress.7EF3EDA1698AFB7F: 1
+$.task_progress.143EA7ABC19B6AFC: 1
+$.task_progress.7595657F7017B1F6: 1
+$.task_progress.630F7BBF23CF5F68: 1
+$.task_progress.20BCD64D8D893582: 1
+$.task_progress.5EB438DED5A994C4: 1
+$.task_progress.171A20DD9F208437: 1
+$.task_progress.40C5C1A1726CCDBC: 1
+$.task_progress.4998CA4B8DDF6E02: 1
+$.task_progress.6E500B14003B937D: 1
+$.task_progress.0D2DC79ED3C74B1F: 1
+$.task_progress.0DCF304790B84769: 1
+$.task_progress.4DF59D20C09C06A5: 1
+$.task_progress.77863C6CD510E601: 1
+$.task_progress.3271DD5653C52CAB: 1
+$.task_progress.0C844D73F506F9A1: 1
+$.task_progress.004AF02E40B60ECF: 1
+$.task_progress.539A1E3793AD3088: 1
+$.task_progress.7B4585B39907E2EA: 1
+$.task_progress.23DE370285589CB4: 1
+$.task_progress.4DDF3370CD118230: 1
+$.task_progress.649CFA1B2001D3B1: 1
+$.task_progress.6ED3F6674D310225: 1
+$.task_progress.04ABF554A826FE47: 1
+$.task_progress.292592992CA57C39: 1
+$.task_progress.778070D37700A631: 1
+$.task_progress.7A37B370D2D40E6A: 1
+$.task_progress.5EFDA797946C97C4: 1
+$.task_progress.637B4114B73DFBA0: 1
+$.task_progress.66E04B6A41557709: 1
+$.task_progress.5AF9AB48418B20D1: 1
+$.task_progress.5772AD3BB700FD84: 1
+$.task_progress.5DF581D67442EE3B: 1
+$.task_progress.5EC42A72DEC6F9FC: 1
+$.task_progress.646AB38724794DD1: 1
+$.task_progress.17C78AA6BBFD0513: 1
+$.task_progress.491DAE9E579A4E4C: 1
+$.task_progress.153F8811183001E5: 1
+$.task_progress.1E7AC4D2CC8E1B0B: 1
+$.task_progress.2F8D9ACDF8EB5B8D: 1
+$.task_progress.5005121E0361DBD2: 1
+$.task_progress.068F7BD3AA0EF8E7: 1
+$.task_progress.38AD3CF566E22669: 1
+$.task_progress.56622AE6FBE714A2: 1
+$.task_progress.16F17ECCB810D2CB: 1
+$.task_progress.74770DF964D26059: 1
+$.task_progress.139FA72AB6F06E57: 1
+$.task_progress.7258D0D474B6F26E: 1
+$.task_progress.7CB1E90EAF7861FB: 1
+$.task_progress.4BE1575C5EB0E127: 1
+$.task_progress.34DEF2F6B2463512: 1
+$.task_progress.4EE63FDD07EC0467: 1
+$.task_progress.4063492DE569E3DB: 1
+$.task_progress.443E37E091069F5E: 1
+$.task_progress.063F02D1768BCBA5: 1
+$.task_progress.5773F86D44ADC1B9: 1
+$.task_progress.5261A2540855D957: 1
+$.task_progress.7D354B529103D126: 1
+$.task_progress.41001037515E3120: 1
+$.task_progress.57623BCF9B0BA053: 1
+$.task_progress.719E92C53E0439A9: 1
+$.task_progress.2792584EC8F6BCF0: 1
+$.task_progress.4D1E98E699F1E724: 1
+$.task_progress.71433924A1ACEDA1: 1
+$.task_progress.402700D6CCD2BEF1: 1
+$.task_progress.651E492E49A866DE: 1
+$.task_progress.2BF805FFBA137197: 1
+$.task_progress.6B688395FDBDD460: 1
+$.task_progress.3D2B14604D281C6C: 1
+$.task_progress.334F07058A050458: 1
+$.task_progress.268110D7B7999A7B: 1
+$.task_progress.0BE1B03517DCF8C2: 1
+$.task_progress.295425BB3FED8220: 1
+$.task_progress.422B0536DAAF3DD4: 1
+$.task_progress.5E7E9401FF7C5402: 1
+$.task_progress.4073ACBE457E1E17: 1
+$.task_progress.6A4DFF7493955B8D: 1
+$.task_progress.079BC5815364308D: 1
+$.task_progress.204188E7669B90DE: 1
+$.task_progress.1DD6337895FBD102: 1
+$.task_progress.7218CBCCA313343B: 1
+$.task_progress.07146369A0BF82E7: 1
+$.task_progress.19146D7510558652: 1
+$.task_progress.0AEC3F770A6166A4: 1
+$.task_progress.39CA01175999A291: 1
+$.task_progress.074B26FF3804A5DE: 1
+$.task_progress.066CDB0C97CF74EF: 1
+$.task_progress.5BAA167FA59D5C32: 1
+$.task_progress.673D38EB62FFD65F: 1
+$.task_progress.00630DE980C1D57D: 1
+$.task_progress.69AFBED9D1866F49: 1
+$.task_progress.5133FF6E770AAB1C: 1
+$.task_progress.3CF0D3883B83DB4A: 1
+$.task_progress.5AFB1D186D7B075E: 1
+$.task_progress.3AD2A100023C5E23: 1
+$.task_progress.54B0B13BF33C5052: 1
+$.task_progress.1095906933C39F9A: 1
+$.task_progress.5C5A5003287BFE5F: 1
+$.task_progress.15968839F3DEC265: 1
+$.task_progress.04AE65FD4A7D65CA: 1
+$.task_progress.59AD69460AE89682: 1
+$.task_progress.60E79E2DF0407ADA: 1
+$.task_progress.1E47F46FCD46B745: 1
+$.task_progress.03E10424828B049E: 1
+$.task_progress.7350ECE723ABE8F4: 1
+$.task_progress.1226EDFF4F111B7D: 1
+$.task_progress.7C2595BA70CBB39E: 1
+$.task_progress.5A032E6A73291B4E: 1
+$.task_progress.0329D517A7921656: 1
+$.task_progress.4FD1F2504A6BB61E: 1
+$.task_progress.0CF65A33917DB2B4: 1
+$.task_progress.51F42F6E5C749DDE: 1
+$.task_progress.4251CFAC53CD0017: 1
+$.task_progress.26EA0D8EDFCF3727: 1
+$.task_progress.6B60FB97B0D6A775: 1
+$.started: compound (856 keys)
+$.started.255F794ADFBEE7B7: 1795198616771
+$.started.72B3EA6588E18CCC: 1795198616771
+$.started.0000000000000001: 1795198616771
+$.started.254D02A31AA8EB49: 1795198616771
+$.started.0077AE7A70A4314E: 1795198616772
+$.started.7FA5B6354A49C396: 1795198616772
+$.started.02FDECC931B5E8EF: 1795198616772
+$.started.1CF4DE167763A6E5: 1795198616772
+$.started.72690323A7878761: 1795198616773
+$.started.205E3ACA10A16C23: 1795198616773
+$.started.0FB8FD84B13F10C6: 1795198687944
+$.started.5B3676A1FAFDDF5E: 1795198687944
+$.started.66469D508CDD9C7E: 1795198687944
+$.started.5EF087A092F21202: 1795198755108
+$.started.38839D3E049215CE: 1795198755108
+$.started.2BF805FFBA137197: 1795198943689
+$.started.78E3BF0BEB48635B: 1795198943689
+$.started.4FEBB1E609A34025: 1795198943689
+$.started.4562967E5C199597: 1795198952489
+$.started.7BB64DC7BFAFAD45: 1795198957289
+$.started.72E4C93BA4A0AD00: 1795198957289
+$.started.56B7191D184B499C: 1795198957289
+$.started.250DF47BB97E6583: 1795198970688
+$.started.4333D5794A37CF2D: 1795198970688
+$.started.0D15681D9A617758: 1795198979239
+$.started.4C3414E10EDB2E82: 1795198979239
+$.started.646B2D350F952962: 1795198987088
+$.started.46C4A978101E25E5: 1795198987088
+$.started.649CFA1B2001D3B1: 1795198987089
+$.started.66DCC10D1FB19E75: 1795198987089
+$.started.69717EBC7DE9352A: 1795198989540
+$.started.20B910AAAC661E09: 1795198989540
+$.started.0A402FE870B1E880: 1795198989540
+$.started.3CAAA57F8BBC22D9: 1795198989541
+$.started.016982E15135026B: 1795198989541
+$.started.1BC63DC54B3067C5: 1795199084142
+$.started.2108338E1693768B: 1795199084142
+$.started.015E7A116CCD3191: 1795199092341
+$.started.6F6ACDBC97DEF163: 1795199092341
+$.started.0DEAAE4416D8F289: 1795199147661
+$.started.7C6E5778818C6FE8: 1795199181641
+$.started.365FB8F8FC235855: 1795199181859
+$.started.021921B4D2044B3B: 1795199181859
+$.started.4FCD61B48E983629: 1795199190890
+$.started.3687ACAD307EE7EF: 1795199190890
+$.started.4521BB8892B386AF: 1795199467896
+$.started.139FA72AB6F06E57: 1795199467896
+$.started.5C5A5003287BFE5F: 1795199467897
+$.started.542549225517097C: 1795199500443
+$.started.67F40A90844EC0FC: 1795199500443
+$.started.3601D2311BB1383F: 1795199528305
+$.started.1D40CAE675C4BB91: 1795199528305
+$.started.3630ED3B85753BB2: 1795204785066
+$.started.66D681FE9C9D8249: 1795204785066
+$.started.03BF6BE7D2E00D8F: 1795204832093
+$.started.6A9611EA5D090E35: 1795205043438
+$.started.201FCF5880F6237F: 1795205159323
+$.started.58949346556B7F1B: 1795205168804
+$.started.13BC619900C60011: 1795205353991
+$.started.5F57E638ED5BFCA5: 1795205353991
+$.started.3D22B852717C116B: 1795205353991
+$.started.636DA3A861FDAB62: 1795205353992
+$.started.0619DDD319F0F2E4: 1795205361141
+$.started.3CA3B76D09F03ED6: 1795205361141
+$.started.3A7BBC4232D0E1DD: 1795205361142
+$.started.45B3A5C226C0EC9F: 1795205361143
+$.started.4FC134F32F693083: 1795205361143
+$.started.77A0EB7DDAA334C8: 1795205442095
+$.started.5301A38F7EA81140: 1795205442095
+$.started.793B7863AF61FC8E: 1795205442095
+$.started.0301508D93520519: 1795205452441
+$.started.3B2E3DD42DDAF870: 1795205452441
+$.started.669F84C6A2A64145: 1795205513590
+$.started.0B70FD35D2C27E4C: 1795205513590
+$.started.400064E41CACA499: 1795205532230
+$.started.00117AD40FACB89D: 1795205532230
+$.started.1E47F46FCD46B745: 1795205892640
+$.started.292592992CA57C39: 1795205892641
+$.started.7220A4926B6A89DC: 1795205892641
+$.started.04956BC1D18AE362: 1795206383130
+$.started.0C844D73F506F9A1: 1795206383130
+$.started.4CB979BADAFE0689: 1795206418539
+$.started.608D20D7FD572637: 1795206595815
+$.started.749B3C8698D34E91: 1795206595815
+$.started.552927025A57B775: 1795206786397
+$.started.76B145EFF9B5DB67: 1795206786397
+$.started.32EA935EB5ACCD84: 1795206898541
+$.started.38AD3CF566E22669: 1795206898541
+$.started.7B775F77AB42DB25: 1795207171489
+$.started.0B140885C77A752D: 1795207175992
+$.started.2AE7605A5E0535EE: 1795207175992
+$.started.7D828280098F6BEE: 1795207568491
+$.started.5754EBBCC16E2E01: 1795207568491
+$.started.0D682F8BE96153F9: 1795207568491
+$.started.3106F057BE27C2D5: 1795207568491
+$.started.718CDC407CDE32E1: 1795207568491
+$.started.308F5E45F3701E77: 1795207727792
+$.started.370C19839C680D81: 1795207727792
+$.started.4E457945449F3230: 1795207727792
+$.started.15968839F3DEC265: 1795207727792
+$.started.4C444814F1C7B600: 1795207727792
+$.started.451AAAE0C17DB730: 1795207741744
+$.started.58388551672A8588: 1795207741744
+$.started.2BF9C5E12B00EF38: 1795209527741
+$.started.1F5D8018334CFB8F: 1795209574625
+$.started.5D09BEE61210DF02: 1795209574625
+$.started.24C1683140DBB5F2: 1795209574625
+$.started.01CB74D1BA1BC018: 1795209588642
+$.started.1562419608EB333D: 1795209588642
+$.started.1F9321F1743A0B79: 1795209591741
+$.started.64BE95016DF461FD: 1795209591741
+$.started.5DB5F5F064D03CFE: 1795209653491
+$.started.617F298748C1698D: 1795209653492
+$.started.370D8B4F0C198D49: 1795209653492
+$.started.5E4B1B9C1829F855: 1795209653494
+$.started.079F2F7C23194D34: 1795209653494
+$.started.4CE2E716FF6D5E0B: 1795209691841
+$.started.193F214E9F154980: 1795209691841
+$.started.0425FDD03AEC4F0D: 1795209691841
+$.started.4469E283FAC0DD1D: 1795209943890
+$.started.25FDB2A4C3C58566: 1795209946490
+$.started.1448777B5470DF93: 1795209946490
+$.started.6B10099F3F0931B9: 1795210071559
+$.started.62EF9D1895CA3811: 1795210071559
+$.started.5DF581D67442EE3B: 1795210093741
+$.started.3CED3CD0D664F953: 1795210093742
+$.started.77863C6CD510E601: 1795210141879
+$.started.59B30B2C92285D2D: 1795210141879
+$.started.3E8833E7CE591E6F: 1795210598042
+$.started.59BC7103C78BC630: 1795210598042
+$.started.2621BF784BEB7033: 1795211384991
+$.started.5E186CD5E83BFDF0: 1795211384991
+$.started.343DA4CA8AFBFEBC: 1795211384991
+$.started.41E832316CBD7359: 1795211384991
+$.started.03F56DA158E0E0DC: 1795211384993
+$.started.4E118068B0A83607: 1795211384993
+$.started.6D4743145560A61F: 1795211402292
+$.started.3138448022A39769: 1795211405589
+$.started.44AAEAEEF1A3C9D3: 1795211405589
+$.started.3462FD6E24F9BE0B: 1795211405589
+$.started.050444CE0EA04FDF: 1795211405589
+$.started.69047E156509ABBF: 1795211419878
+$.started.618090A6D0D3B2F1: 1795211419878
+$.started.2C45B0BB9F3521D6: 1795211540321
+$.started.706A1824B1487385: 1795211540321
+$.started.410FE6D655D7C43C: 1795211823005
+$.started.57623BCF9B0BA053: 1795211823005
+$.started.3CADC091B8162193: 1795211885297
+$.started.30E26DC33FD019FE: 1795211890546
+$.started.655B1B05EE4BABF7: 1795211890546
+$.started.458C7F552E1E06DF: 1795213858842
+$.started.204188E7669B90DE: 1795213858842
+$.started.75C6BF1C9405B4C7: 1795213887342
+$.started.37DD99D32072ADFC: 1795213887342
+$.started.470DA8E62EDBA739: 1795214105293
+$.started.2204CCF9E3D88312: 1795214105293
+$.started.4FD1F2504A6BB61E: 1795214188290
+$.started.409A4264EAE7A486: 1795214188290
+$.started.4569B9DABD1A4E39: 1795214236303
+$.started.4D1CD95482EE2CDD: 1795214236303
+$.started.302196CB1816F316: 1795214358444
+$.started.6EEBBF78AFA3F42A: 1795214358444
+$.started.5A6EF9EBF232601C: 1795214646941
+$.started.45A09AD0043FF92B: 1795214646941
+$.started.3F1120F05AD5FB2B: 1795215254841
+$.started.48A8E3210B2BAE1C: 1795215254841
+$.started.5F560FF28458A555: 1795215254842
+$.started.3C48CA0DAB4EE71B: 1795215254842
+$.started.6B688395FDBDD460: 1795215254842
+$.started.560B17BFBE8D477D: 1795280419945
+$.started.603DB1A67BB20D71: 1795280419945
+$.started.0DDB3E16AE20F05D: 1795280685143
+$.started.1C7D0D967C6142EA: 1795280685143
+$.started.021D3DEEB15A3D17: 1795281622339
+$.started.588EB07E980386F9: 1795281622339
+$.started.0BB8771118915F9E: 1795284305679
+$.started.2477DBCE1DD223C0: 1795287324291
+$.started.0537EB5AE0BD3B83: 1795287324291
+$.started.33D1E0B24E8AF609: 1795287324291
+$.started.74F9429B68CBDB9E: 1795287745842
+$.started.67416313AD32AB32: 1795287745842
+$.started.497C431206F498A5: 1795287883792
+$.started.133DB645B6E0585A: 1795287883792
+$.started.3C173357029AB649: 1795288376742
+$.started.19778123CAB30DAA: 1795288376742
+$.started.0EDFCD5F30AAE7D7: 1795288376745
+$.started.7C1F481F134D4242: 1795288376745
+$.started.55FDF06AC0C01D0B: 1795288376753
+$.started.5AF9AB48418B20D1: 1795288376753
+$.started.66ADFEA4352B7C1B: 1795288611839
+$.started.1226EDFF4F111B7D: 1795288611839
+$.started.6C6A16120567D008: 1795289480892
+$.started.3B2550394C94CEC9: 1795289480892
+$.started.630F7BBF23CF5F68: 1795289674427
+$.started.68F1232DD918BBC2: 1795289674427
+$.started.42657F198063D88B: 1795292305140
+$.started.5795F49897E12B2F: 1795293206040
+$.started.0CBA3C295E99D8EA: 1795293463340
+$.started.1ECEBAAF51B53A60: 1795293463340
+$.started.07B8B90BB1E8F79D: 1795293722340
+$.started.53E8B404D5233367: 1795294793392
+$.started.54B5DC1982F4D816: 1795294797189
+$.started.59AD69460AE89682: 1795294797190
+$.started.7B045998769930F0: 1795294797190
+$.started.1059288C22CB56BB: 1795295999590
+$.started.1F3EE2CB3B8875EC: 1795295999590
+$.started.5782F5692D6AF00A: 1795296339156
+$.started.7F1DF0B2C51609B9: 1795296406142
+$.started.379F434116632A89: 1795296406142
+$.started.4F3DE27E5A72D7BD: 1795296432539
+$.started.6356072A435EFE81: 1795296432539
+$.started.5F38585D28010C6C: 1795296652992
+$.started.494E81202B0F36A7: 1795296652992
+$.started.15277C12EEB517E1: 1795296688250
+$.started.0F2DA5DD3F25DE7E: 1795296688250
+$.started.191AA0F89E28E686: 1795296688251
+$.started.345EB58B7064BF4A: 1795296688251
+$.started.486DE7D228F3589B: 1795296883591
+$.started.48C1E980F7D64317: 1795296883591
+$.started.313114CA1558DD32: 1795361296440
+$.started.5B860F2BECC8BC93: 1795361296440
+$.started.0B5157E7F40A50EE: 1795363463490
+$.started.4CBEBCFBCB80C624: 1795366164274
+$.started.63E8E70536A0E327: 1795366166166
+$.started.2792584EC8F6BCF0: 1795375033039
+$.started.51F42F6E5C749DDE: 1795376228294
+$.started.4201BFA1946F6491: 1795376228295
+$.started.0BE2663EA42C4597: 1795376228295
+$.started.56FEA0CCC63DEA40: 1795376350141
+$.started.1AFAFB838E3C036E: 1795376350141
+$.started.340B4B4665295100: 1795376397490
+$.started.611EB6284CA7119C: 1795376397490
+$.started.3CF0D3883B83DB4A: 1795377461990
+$.started.131FAA3AC55E9344: 1795377461991
+$.started.0329D517A7921656: 1795377474490
+$.started.4DF59D20C09C06A5: 1795377474492
+$.started.6B60FB97B0D6A775: 1795377487642
+$.started.62988AB9373F7B33: 1795377487644
+$.started.04E900CFE39D6A6C: 1795377665448
+$.started.54B0B13BF33C5052: 1795377665448
+$.started.194CB4D364FB88AE: 1795377665450
+$.started.00D957B20B4A12F3: 1795377665450
+$.started.3E4598818EA85A1D: 1795377780347
+$.started.491DAE9E579A4E4C: 1795377888642
+$.started.538780D3B9B11070: 1795377888642
+$.started.2F89D6D6745465DC: 1795378131844
+$.started.14710C5B4981CECC: 1795378131844
+$.started.024F36B0FD8C820E: 1795379441289
+$.started.04AE65FD4A7D65CA: 1795379441289
+$.started.323A28991DD98C8D: 1795379733240
+$.completed: compound (835 keys)
+$.completed.427814F6E9386772: 1795198616769
+$.completed.3D7B0F3134C30364: 1795198616769
+$.completed.255F794ADFBEE7B7: 1795198616771
+$.completed.72B3EA6588E18CCC: 1795198616771
+$.completed.0077AE7A70A4314E: 1795198616772
+$.completed.7FA5B6354A49C396: 1795198616772
+$.completed.02FDECC931B5E8EF: 1795198616772
+$.completed.1CF4DE167763A6E5: 1795198616772
+$.completed.72690323A7878761: 1795198616773
+$.completed.7B4061405939BF78: 1795198616773
+$.completed.55BF74AD2E6EF14A: 1795198616773
+$.completed.186CFAA5A444ECB3: 1795198616773
+$.completed.02F8510F70A601A2: 1795198616773
+$.completed.73B4762495158576: 1795198616773
+$.completed.4C76859CD8C12690: 1795198616773
+$.completed.28620465270505D0: 1795198616773
+$.completed.05292CA5C7BA7F0E: 1795198616773
+$.completed.233BDDB4B78E7D41: 1795198616773
+$.completed.205E3ACA10A16C23: 1795198616773
+$.completed.0FB8FD84B13F10C6: 1795198687945
+$.completed.5B3676A1FAFDDF5E: 1795198687945
+$.completed.5EF087A092F21202: 1795198755108
+$.completed.38839D3E049215CE: 1795198755108
+$.completed.2BF805FFBA137197: 1795198943689
+$.completed.78E3BF0BEB48635B: 1795198943689
+$.completed.4FEBB1E609A34025: 1795198943689
+$.completed.4562967E5C199597: 1795198952489
+$.completed.7BB64DC7BFAFAD45: 1795198957289
+$.completed.56B7191D184B499C: 1795198957289
+$.completed.250DF47BB97E6583: 1795198970688
+$.completed.4333D5794A37CF2D: 1795198970688
+$.completed.0D15681D9A617758: 1795198981145
+$.completed.4C3414E10EDB2E82: 1795198981145
+$.completed.646B2D350F952962: 1795198987088
+$.completed.46C4A978101E25E5: 1795198987088
+$.completed.649CFA1B2001D3B1: 1795198987089
+$.completed.66DCC10D1FB19E75: 1795198987089
+$.completed.69717EBC7DE9352A: 1795198989540
+$.completed.20B910AAAC661E09: 1795198989540
+$.completed.0A402FE870B1E880: 1795198989540
+$.completed.3CAAA57F8BBC22D9: 1795198989541
+$.completed.016982E15135026B: 1795198989541
+$.completed.1BC63DC54B3067C5: 1795199084142
+$.completed.2108338E1693768B: 1795199084142
+$.completed.0DEAAE4416D8F289: 1795199147661
+$.completed.7C6E5778818C6FE8: 1795199181641
+$.completed.365FB8F8FC235855: 1795199181859
+$.completed.021921B4D2044B3B: 1795199181859
+$.completed.4FCD61B48E983629: 1795199190890
+$.completed.3687ACAD307EE7EF: 1795199190890
+$.completed.015E7A116CCD3191: 1795199225593
+$.completed.6F6ACDBC97DEF163: 1795199225593
+$.completed.4521BB8892B386AF: 1795199467896
+$.completed.139FA72AB6F06E57: 1795199467896
+$.completed.5C5A5003287BFE5F: 1795199467897
+$.completed.542549225517097C: 1795199500443
+$.completed.67F40A90844EC0FC: 1795199500443
+$.completed.3601D2311BB1383F: 1795199528305
+$.completed.1D40CAE675C4BB91: 1795199528305
+$.completed.3630ED3B85753BB2: 1795204785066
+$.completed.66D681FE9C9D8249: 1795204785066
+$.completed.03BF6BE7D2E00D8F: 1795204840842
+$.completed.6A9611EA5D090E35: 1795205043438
+$.completed.201FCF5880F6237F: 1795205159323
+$.completed.58949346556B7F1B: 1795205168804
+$.completed.13BC619900C60011: 1795205353991
+$.completed.5F57E638ED5BFCA5: 1795205353991
+$.completed.3D22B852717C116B: 1795205353991
+$.completed.636DA3A861FDAB62: 1795205353992
+$.completed.0619DDD319F0F2E4: 1795205361142
+$.completed.3CA3B76D09F03ED6: 1795205361142
+$.completed.3A7BBC4232D0E1DD: 1795205361142
+$.completed.45B3A5C226C0EC9F: 1795205361143
+$.completed.4FC134F32F693083: 1795205361143
+$.completed.77A0EB7DDAA334C8: 1795205442095
+$.completed.5301A38F7EA81140: 1795205442095
+$.completed.793B7863AF61FC8E: 1795205442095
+$.completed.0301508D93520519: 1795205452441
+$.completed.3B2E3DD42DDAF870: 1795205452441
+$.completed.669F84C6A2A64145: 1795205513590
+$.completed.0B70FD35D2C27E4C: 1795205513590
+$.completed.400064E41CACA499: 1795205532230
+$.completed.00117AD40FACB89D: 1795205532230
+$.completed.1E47F46FCD46B745: 1795205892640
+$.completed.292592992CA57C39: 1795205892641
+$.completed.7220A4926B6A89DC: 1795205892641
+$.completed.04956BC1D18AE362: 1795206383130
+$.completed.0C844D73F506F9A1: 1795206383130
+$.completed.4CB979BADAFE0689: 1795206418539
+$.completed.608D20D7FD572637: 1795206595815
+$.completed.749B3C8698D34E91: 1795206595815
+$.completed.552927025A57B775: 1795206786397
+$.completed.76B145EFF9B5DB67: 1795206786397
+$.completed.32EA935EB5ACCD84: 1795206898541
+$.completed.38AD3CF566E22669: 1795206898541
+$.completed.7B775F77AB42DB25: 1795207171489
+$.completed.0B140885C77A752D: 1795207175992
+$.completed.2AE7605A5E0535EE: 1795207175992
+$.completed.7D828280098F6BEE: 1795207568491
+$.completed.5754EBBCC16E2E01: 1795207568491
+$.completed.0D682F8BE96153F9: 1795207568491
+$.completed.3106F057BE27C2D5: 1795207568491
+$.completed.718CDC407CDE32E1: 1795207568491
+$.completed.308F5E45F3701E77: 1795207727792
+$.completed.370C19839C680D81: 1795207727792
+$.completed.4E457945449F3230: 1795207727792
+$.completed.15968839F3DEC265: 1795207727792
+$.completed.4C444814F1C7B600: 1795207727792
+$.completed.451AAAE0C17DB730: 1795207741744
+$.completed.58388551672A8588: 1795207741744
+$.completed.61B15F0C9B4B647F: 1795209527741
+$.completed.2BF9C5E12B00EF38: 1795209527741
+$.completed.1F5D8018334CFB8F: 1795209574625
+$.completed.5D09BEE61210DF02: 1795209574625
+$.completed.01CB74D1BA1BC018: 1795209588642
+$.completed.1562419608EB333D: 1795209588642
+$.completed.1F9321F1743A0B79: 1795209591741
+$.completed.64BE95016DF461FD: 1795209591741
+$.completed.5DB5F5F064D03CFE: 1795209653491
+$.completed.617F298748C1698D: 1795209653492
+$.completed.370D8B4F0C198D49: 1795209653492
+$.completed.5E4B1B9C1829F855: 1795209653494
+$.completed.079F2F7C23194D34: 1795209653494
+$.completed.4CE2E716FF6D5E0B: 1795209691841
+$.completed.193F214E9F154980: 1795209691841
+$.completed.0425FDD03AEC4F0D: 1795209691841
+$.completed.4469E283FAC0DD1D: 1795209943890
+$.completed.25FDB2A4C3C58566: 1795209946490
+$.completed.1448777B5470DF93: 1795209946490
+$.completed.6B10099F3F0931B9: 1795210071559
+$.completed.62EF9D1895CA3811: 1795210071559
+$.completed.5DF581D67442EE3B: 1795210093741
+$.completed.3CED3CD0D664F953: 1795210093742
+$.completed.77863C6CD510E601: 1795210141879
+$.completed.59B30B2C92285D2D: 1795210141879
+$.completed.3E8833E7CE591E6F: 1795210598042
+$.completed.59BC7103C78BC630: 1795210598042
+$.completed.2621BF784BEB7033: 1795211384991
+$.completed.5E186CD5E83BFDF0: 1795211384991
+$.completed.343DA4CA8AFBFEBC: 1795211384991
+$.completed.41E832316CBD7359: 1795211384991
+$.completed.03F56DA158E0E0DC: 1795211384994
+$.completed.4E118068B0A83607: 1795211384994
+$.completed.6D4743145560A61F: 1795211402292
+$.completed.3138448022A39769: 1795211405589
+$.completed.44AAEAEEF1A3C9D3: 1795211405589
+$.completed.3462FD6E24F9BE0B: 1795211405589
+$.completed.050444CE0EA04FDF: 1795211405589
+$.completed.69047E156509ABBF: 1795211419878
+$.completed.618090A6D0D3B2F1: 1795211419878
+$.completed.2C45B0BB9F3521D6: 1795211540321
+$.completed.706A1824B1487385: 1795211540321
+$.completed.410FE6D655D7C43C: 1795211823005
+$.completed.57623BCF9B0BA053: 1795211823005
+$.completed.3CADC091B8162193: 1795211885297
+$.completed.30E26DC33FD019FE: 1795211890546
+$.completed.655B1B05EE4BABF7: 1795211890546
+$.completed.458C7F552E1E06DF: 1795213858843
+$.completed.204188E7669B90DE: 1795213858843
+$.completed.75C6BF1C9405B4C7: 1795213887342
+$.completed.37DD99D32072ADFC: 1795213887342
+$.completed.470DA8E62EDBA739: 1795214105293
+$.completed.2204CCF9E3D88312: 1795214105293
+$.completed.4FD1F2504A6BB61E: 1795214188290
+$.completed.409A4264EAE7A486: 1795214188290
+$.completed.4569B9DABD1A4E39: 1795214236303
+$.completed.4D1CD95482EE2CDD: 1795214236303
+$.completed.302196CB1816F316: 1795214358445
+$.completed.6EEBBF78AFA3F42A: 1795214358445
+$.completed.5A6EF9EBF232601C: 1795214646941
+$.completed.45A09AD0043FF92B: 1795214646941
+$.completed.3F1120F05AD5FB2B: 1795215254841
+$.completed.48A8E3210B2BAE1C: 1795215254841
+$.completed.3C48CA0DAB4EE71B: 1795215254842
+$.completed.6B688395FDBDD460: 1795215254842
+$.completed.560B17BFBE8D477D: 1795280419945
+$.completed.603DB1A67BB20D71: 1795280419945
+$.completed.0DDB3E16AE20F05D: 1795280685143
+$.completed.1C7D0D967C6142EA: 1795280685143
+$.completed.021D3DEEB15A3D17: 1795281622339
+$.completed.588EB07E980386F9: 1795281622339
+$.completed.0BB8771118915F9E: 1795284305679
+$.completed.0537EB5AE0BD3B83: 1795287324291
+$.completed.33D1E0B24E8AF609: 1795287324291
+$.completed.74F9429B68CBDB9E: 1795287745842
+$.completed.67416313AD32AB32: 1795287745842
+$.completed.497C431206F498A5: 1795287883792
+$.completed.133DB645B6E0585A: 1795287883792
+$.completed.3C173357029AB649: 1795288376742
+$.completed.19778123CAB30DAA: 1795288376742
+$.completed.0EDFCD5F30AAE7D7: 1795288376745
+$.completed.7C1F481F134D4242: 1795288376745
+$.completed.55FDF06AC0C01D0B: 1795288376753
+$.completed.5AF9AB48418B20D1: 1795288376753
+$.completed.66ADFEA4352B7C1B: 1795288611839
+$.completed.1226EDFF4F111B7D: 1795288611839
+$.completed.6C6A16120567D008: 1795289480892
+$.completed.3B2550394C94CEC9: 1795289480892
+$.completed.630F7BBF23CF5F68: 1795289674427
+$.completed.68F1232DD918BBC2: 1795289674427
+$.completed.42657F198063D88B: 1795292305140
+$.completed.234B68E86F72C29E: 1795292305140
+$.completed.0CBA3C295E99D8EA: 1795293463340
+$.completed.1ECEBAAF51B53A60: 1795293463340
+$.completed.53E8B404D5233367: 1795294793392
+$.completed.54B5DC1982F4D816: 1795294797189
+$.completed.7B045998769930F0: 1795294797189
+$.completed.59AD69460AE89682: 1795294797190
+$.completed.1059288C22CB56BB: 1795295999590
+$.completed.1F3EE2CB3B8875EC: 1795295999590
+$.completed.5782F5692D6AF00A: 1795296339156
+$.completed.52A82511A64B0A5B: 1795296339156
+$.completed.7F1DF0B2C51609B9: 1795296406142
+$.completed.379F434116632A89: 1795296406142
+$.completed.4F3DE27E5A72D7BD: 1795296432539
+$.completed.5F38585D28010C6C: 1795296652992
+$.completed.15277C12EEB517E1: 1795296688250
+$.completed.0F2DA5DD3F25DE7E: 1795296688250
+$.completed.191AA0F89E28E686: 1795296688251
+$.completed.345EB58B7064BF4A: 1795296688251
+$.completed.486DE7D228F3589B: 1795296883592
+$.completed.48C1E980F7D64317: 1795296883592
+$.completed.313114CA1558DD32: 1795361296440
+$.completed.5B860F2BECC8BC93: 1795361296440
+$.completed.0B5157E7F40A50EE: 1795363463490
+$.completed.4CBEBCFBCB80C624: 1795366164274
+$.completed.494E81202B0F36A7: 1795366164274
+$.completed.63E8E70536A0E327: 1795366166166
+$.completed.6356072A435EFE81: 1795366166166
+$.completed.2F81902C6B1D4902: 1795375033040
+$.completed.2792584EC8F6BCF0: 1795375033040
+$.completed.51F42F6E5C749DDE: 1795376228294
+$.completed.4201BFA1946F6491: 1795376228295
+$.completed.0BE2663EA42C4597: 1795376228295
+$.completed.56FEA0CCC63DEA40: 1795376350141
+$.completed.1AFAFB838E3C036E: 1795376350141
+$.completed.340B4B4665295100: 1795376397490
+$.completed.611EB6284CA7119C: 1795376397490
+$.completed.3CF0D3883B83DB4A: 1795377461990
+$.completed.131FAA3AC55E9344: 1795377461991
+$.completed.0329D517A7921656: 1795377474490
+$.completed.4DF59D20C09C06A5: 1795377474492
+$.completed.6B60FB97B0D6A775: 1795377487642
+$.completed.62988AB9373F7B33: 1795377487644
+$.completed.04E900CFE39D6A6C: 1795377665448
+$.completed.54B0B13BF33C5052: 1795377665448
+$.completed.194CB4D364FB88AE: 1795377665450
+$.completed.00D957B20B4A12F3: 1795377665450
+$.completed.538780D3B9B11070: 1795377780347
+$.completed.3E4598818EA85A1D: 1795377780347
+$.repeatable: compound (0 keys)
+$.completion_count: compound (1 keys)
+$.completion_count.590CE4F4FA385701: 2
+$.claimed_rewards: compound (22 keys)
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:013F1894A0BED173: 1795194067857
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:71AF6F847DC58F4D: 1795194067867
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:013F1894A0BED173: 1795198616769
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:71AF6F847DC58F4D: 1795198616770
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:013F1894A0BED173: 1795210632106
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:71AF6F847DC58F4D: 1795210632107
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:2135759D738A8AA1: 1795607576947
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:297A49D8B4F04508: 1795607577664
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:6402410E15263863: 1795607577979
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:260BA8E2AB90DDF7: 1795607578263
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:260BA8E2AB90DDF7: 1795791382129
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:297A49D8B4F04508: 1795791382130
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:6402410E15263863: 1795791382130
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:2135759D738A8AA1: 1795791382130
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:58D1E7EFD006D7F7: 1795982519648
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:260BA8E2AB90DDF7: 1796113207371
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:6402410E15263863: 1796113207574
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:2135759D738A8AA1: 1796113207790
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:297A49D8B4F04508: 1796113208013
+$.claimed_rewards.356586787ceb3aa9842d2c7dbed617d3:64CA1397D201AF37: 1796336863921
+$.claimed_rewards.aa670977e21d3d0aabe5bbfc74e545ec:64CA1397D201AF37: 1796336912797
+$.claimed_rewards.d16e52c9960e3c6ca154c4f1d1410404:64CA1397D201AF37: 1796377538851
+$.player_data: compound (0 keys)
+
+### world/ftbteams/ftbteams.snbt (60 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (2 keys)
+$.id: <UUID>
+$.extra: compound (0 keys)
+
+### world/ftbteams/<UUID>.snbt (801 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (7 keys)
+$.id: <UUID>
+$.type: player
+$.player_name: <redacted>
+$.ranks: compound (0 keys)
+$.properties: compound (17 keys)
+$.properties.ftbteams:display_name: <redacted>
+$.properties.ftbteams:description:
+$.properties.ftbteams:color: #59CAFF
+$.properties.ftbteams:free_to_join: 0
+$.properties.ftbteams:max_msg_history_size: 1000
+$.properties.ftbchunks:allow_explosions: 0
+$.properties.ftbchunks:allow_mob_griefing: 0
+$.properties.ftbchunks:allow_fake_players: <redacted>
+$.properties.ftbchunks:allow_named_fake_players: list (0 items)
+$.properties.ftbchunks:allow_fake_players_by_id: <redacted>
+$.properties.ftbchunks:allow_pvp: 1
+$.properties.ftbchunks:block_edit_mode: allies
+$.properties.ftbchunks:block_interact_mode: allies
+$.properties.ftbchunks:entity_interact_mode: allies
+$.properties.ftbchunks:nonliving_entity_attack_mode: allies
+$.properties.ftbchunks:claim_visibility: public
+$.properties.ftbchunks:location_mode: allies
+$.message_history: list (0 items)
+$.extra: compound (0 keys)
+
+### world/ftbteams/<UUID>.snbt (815 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (7 keys)
+$.id: <UUID>
+$.type: player
+$.player_name: <redacted>
+$.ranks: compound (0 keys)
+$.properties: compound (17 keys)
+$.properties.ftbteams:display_name: <redacted>
+$.properties.ftbteams:description:
+$.properties.ftbteams:color: #FF5961
+$.properties.ftbteams:free_to_join: 0
+$.properties.ftbteams:max_msg_history_size: 1000
+$.properties.ftbchunks:allow_explosions: 0
+$.properties.ftbchunks:allow_mob_griefing: 0
+$.properties.ftbchunks:allow_fake_players: <redacted>
+$.properties.ftbchunks:allow_named_fake_players: list (0 items)
+$.properties.ftbchunks:allow_fake_players_by_id: <redacted>
+$.properties.ftbchunks:allow_pvp: 1
+$.properties.ftbchunks:block_edit_mode: allies
+$.properties.ftbchunks:block_interact_mode: allies
+$.properties.ftbchunks:entity_interact_mode: allies
+$.properties.ftbchunks:nonliving_entity_attack_mode: allies
+$.properties.ftbchunks:claim_visibility: public
+$.properties.ftbchunks:location_mode: allies
+$.message_history: list (0 items)
+$.extra: compound (0 keys)
+
+### world/ftbteams/<UUID>.snbt (817 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (7 keys)
+$.id: <UUID>
+$.type: player
+$.player_name: <redacted>
+$.ranks: compound (0 keys)
+$.properties: compound (17 keys)
+$.properties.ftbteams:display_name: <redacted>
+$.properties.ftbteams:description:
+$.properties.ftbteams:color: #FF598F
+$.properties.ftbteams:free_to_join: 0
+$.properties.ftbteams:max_msg_history_size: 1000
+$.properties.ftbchunks:allow_explosions: 0
+$.properties.ftbchunks:allow_mob_griefing: 0
+$.properties.ftbchunks:allow_fake_players: <redacted>
+$.properties.ftbchunks:allow_named_fake_players: list (0 items)
+$.properties.ftbchunks:allow_fake_players_by_id: <redacted>
+$.properties.ftbchunks:allow_pvp: 1
+$.properties.ftbchunks:block_edit_mode: allies
+$.properties.ftbchunks:block_interact_mode: allies
+$.properties.ftbchunks:entity_interact_mode: allies
+$.properties.ftbchunks:nonliving_entity_attack_mode: allies
+$.properties.ftbchunks:claim_visibility: public
+$.properties.ftbchunks:location_mode: allies
+$.message_history: list (0 items)
+$.extra: compound (0 keys)
+
+### world/ftbteams/<UUID>.snbt (3571 bytes)
+Parser: FTB-compatible SNBT parser
+$: compound (7 keys)
+$.id: <UUID>
+$.type: party
+$.owner: <redacted>
+$.ranks: compound (3 keys)
+$.ranks.<UUID>: officer
+$.ranks.<UUID>: officer
+$.ranks.<UUID>: owner
+$.properties: compound (17 keys)
+$.properties.ftbteams:display_name: <redacted>
+$.properties.ftbteams:description: Любим собачий суп
+$.properties.ftbteams:color: #FF6C59
+$.properties.ftbteams:free_to_join: 0
+$.properties.ftbteams:max_msg_history_size: 1000
+$.properties.ftbchunks:allow_explosions: 0
+$.properties.ftbchunks:allow_mob_griefing: 0
+$.properties.ftbchunks:allow_fake_players: <redacted>
+$.properties.ftbchunks:allow_named_fake_players: list (0 items)
+$.properties.ftbchunks:allow_fake_players_by_id: <redacted>
+$.properties.ftbchunks:allow_pvp: 1
+$.properties.ftbchunks:block_edit_mode: allies
+$.properties.ftbchunks:block_interact_mode: allies
+$.properties.ftbchunks:entity_interact_mode: allies
+$.properties.ftbchunks:nonliving_entity_attack_mode: allies
+$.properties.ftbchunks:claim_visibility: public
+$.properties.ftbchunks:location_mode: allies
+$.message_history: list (12 items)
+$.message_history item types: {'dict': 12}
+$.message_history[0]: compound (3 keys)
+$.message_history[0].from: 00000000-0000-0000-0000-000000000000
+$.message_history[0].date: 1795561107749
+$.message_history[0].text: {"color":"yellow","translate":"ftbteams.message.joined","with":[{"text":"bugaga"}]}
+$.extra: compound (0 keys)
+
+(.venv) C:\Users\aidaa\Downloads\няшки прокляшки\dataset\10_lian\Gaika_git>
