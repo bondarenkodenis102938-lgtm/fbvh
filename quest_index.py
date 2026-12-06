@@ -688,7 +688,8 @@ QUEST_TOOL_SPECS = [
         "name": "search_quests",
         "description": "Поиск квестов с комбинируемыми фильтрами: chapter, tier, task_type, status и текст. status требует player. scope: personal/team/combined. Возвращает также типы задач и статус выбранного источника прогресса.",
         "parameters": {"type": "object", "properties": {
-            "query": _P, "player": _P, "chapter": _P, "tier": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]},
+            "query": {"type": "string", "description": "Текстовый поиск; передай пустую строку, если нужны только фильтры."},
+            "player": _P, "chapter": _P, "tier": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]},
             "status": {"type": "string", "enum": ["done", "open", "all"]},
             "task_type": _P, "limit": {"type": "integer", "minimum": 1, "maximum": 40}
         }, "required": ["query"]}}},
