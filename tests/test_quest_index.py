@@ -130,6 +130,28 @@ class QuestIndexTests(unittest.TestCase):
         self.assertEqual(result["rewards"][0]["type"], "item")
         self.assertEqual(result["rewards"][0]["data"]["item"]["Count"], 4)
 
+
+    def test_chapter_overview_keeps_side_chapters_separate(self):
+        self._seed_quests()
+        chapters = quest_index.list_quest_chapters()
+        self.assertEqual(len(chapters), 2)
+        self.assertEqual({row["chapter"] for row in chapters},
+                         {"Каменный век", "Низкое напряжение"})
+
+    def test_unknown_dependency_is_reported_not_treated_as_satisfied(self):
+        self._seed_quests()
+        with world_db.connect(self.path) as db:
+            db.execute("INSERT INTO qx_dep(quest_id,dep_id) VALUES(?,?)", ("q2", "missing-id"))
+        player_uuid = "00000000-0000-0000-0000-000000000001"
+        with world_db.connect(self.path) as db:
+            db.execute(
+                "INSERT INTO players(uuid,last_known_name,first_seen_at,last_seen_at) VALUES(?,?,?,?)",
+                (player_uuid, "TestPlayer", 1, 1),
+            )
+        result = quest_index.get_next_quests("TestPlayer")
+        self.assertNotIn("q2", [q["quest_id"] for q in result["quests"]])
+        self.assertIn("missing-id", result["unresolved_dependency_ids"])
+
     def test_signature_changes_when_translation_text_changes(self):
         with world_db.connect(self.path) as db:
             db.execute(
