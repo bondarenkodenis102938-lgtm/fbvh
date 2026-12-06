@@ -310,7 +310,7 @@ def _iso(ms: int | None) -> str | None:
 
 def _short(r) -> dict:
     return {"quest_id": r["quest_id"], "title": r["title"], "chapter": r["chapter_name"],
-            "tier": r["tier"]}
+            "tier": r["tier"], "url": "quest://" + r["quest_id"]}
 
 
 # ---------------------------------------------------------------- инструменты
@@ -608,15 +608,31 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                 "truncated": bool(queue) or len(nodes) >= 250}
 
 
-def list_quest_chapters() -> list[dict]:
+def list_quest_chapters(player: str = "", scope: str = "combined") -> list[dict]:
     with connect() as db:
         ensure_index(db)
-        return [dict(r) for r in db.execute(
+        p, personal, team, combined = _progress_maps(db, player) if player else (None, {}, {}, {})
+        done, scope_name = _select_progress(personal, team, combined, scope)
+        rows = db.execute(
             """SELECT chapter_file, chapter_name AS chapter, COALESCE(tier,'-') AS tier,
-                      COUNT(*) AS quests
+                      chapter_order, tier_order, COUNT(*) AS quests
                FROM qx_quest
                GROUP BY chapter_file, chapter_name, tier, chapter_order, tier_order
-               ORDER BY COALESCE(tier_order,99), chapter_order, chapter_name""")]
+               ORDER BY COALESCE(tier_order,99), chapter_order, chapter_name"""
+        ).fetchall()
+        out = []
+        for row in rows:
+            quest_ids = [r["quest_id"] for r in db.execute(
+                "SELECT quest_id FROM qx_quest WHERE chapter_file=?", (row["chapter_file"],))]
+            completed = sum(qid in done for qid in quest_ids)
+            item = {"chapter_file": row["chapter_file"], "chapter": row["chapter"],
+                    "tier": row["tier"], "quests": row["quests"]}
+            if player:
+                item.update({"completed": completed, "remaining": row["quests"] - completed,
+                             "percent": round(100 * completed / row["quests"]) if row["quests"] else 0,
+                             "progress_scope": scope_name})
+            out.append(item)
+        return out
 
 
 # ---------------------------------------------------------------- описание для модели
@@ -637,8 +653,8 @@ QUEST_TOOL_SPECS = [
         "parameters": {"type": "object", "properties": {"player": _P, "chapter": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]}, "limit": {"type": "integer", "minimum": 1, "maximum": 30}}, "required": ["player"]}}},
     {"type": "function", "function": {
         "name": "list_quest_chapters",
-        "description": "Список глав FTB Quests с количеством квестов и этапом. Используй для навигации по книге.",
-        "parameters": {"type": "object", "properties": {}}}},
+        "description": "Список всех глав FTB Quests с количеством квестов и этапом; с player также показывает выполнено/осталось/процент. scope: personal/team/combined.",
+        "parameters": {"type": "object", "properties": {"player": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]}}}}},
     {"type": "function", "function": {
         "name": "search_quests",
         "description": "Поиск квестов с комбинируемыми фильтрами: chapter, tier, task_type, status и текст. status требует player. scope: personal/team/combined. Возвращает также типы задач и статус выбранного источника прогресса.",
@@ -672,7 +688,7 @@ def run_quest_tool(name: str, args: dict) -> Any:
     if name == "get_next_quests":
         return get_next_quests(args["player"], args.get("chapter", ""), args.get("limit", 10), args.get("scope", "combined"))
     if name == "list_quest_chapters":
-        return list_quest_chapters()
+        return list_quest_chapters(args.get("player", ""), args.get("scope", "combined"))
     if name == "search_quests":
         return search_quests(
             args.get("query", ""), args.get("limit", 15), args.get("player", ""),
