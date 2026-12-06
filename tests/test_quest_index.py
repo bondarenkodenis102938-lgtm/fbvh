@@ -44,6 +44,11 @@ class QuestIndexTests(unittest.TestCase):
                 "INSERT INTO quest_tasks(task_id,quest_id,task_type,title,raw_json,updated_at) VALUES(?,?,?,?,?,?)",
                 ("t2", "q2", "craft", "", "{}", 1),
             )
+            db.execute(
+                "INSERT INTO schema_meta(key,value) VALUES('qx_signature',?) "
+                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                (quest_index._signature(db),),
+            )
 
     def test_search_filters_by_chapter_tier_and_task_type(self):
         self._seed_quests()
