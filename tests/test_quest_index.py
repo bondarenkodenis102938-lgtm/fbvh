@@ -26,6 +26,26 @@ class QuestIndexTests(unittest.TestCase):
 
     def _seed_quests(self):
         with world_db.connect(self.path) as db:
+            for chapter_id, filename, title in (
+                ("c1", "questsstoneage.snbt", "Каменный век"),
+                ("c2", "lv__low_voltage.snbt", "Низкое напряжение"),
+            ):
+                db.execute(
+                    """INSERT INTO quest_chapters(
+                        chapter_id,filename,title,raw_json,source_hash,updated_at
+                    ) VALUES(?,?,?,?,?,?)""",
+                    (chapter_id, filename, title, "{}", "fixture", 1),
+                )
+            for quest_id, chapter_id, title in (
+                ("q1", "c1", "Получить медь"), ("q2", "c2", "Собрать генератор")
+            ):
+                db.execute(
+                    """INSERT INTO quest_definitions(
+                        quest_id,chapter_id,title,description_json,dependencies_json,
+                        repeatable,raw_json,source_hash,updated_at
+                    ) VALUES(?,?,?,?,?,?,?,?,?)""",
+                    (quest_id, chapter_id, title, "[]", "[]", 0, "{}", "fixture", 1),
+                )
             db.execute(
                 """INSERT INTO qx_quest VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
                 ("q1", "c1", "questsstoneage", "Каменный век", 0, 1, "STONE",
