@@ -56,12 +56,15 @@ def list_snbt(sftp, root, relative):
     return files, skipped
 
 
-def read_group(sftp, paths):
+def read_group(sftp, paths, include_source_uuid=False):
     values = []
     errors = 0
     for path in paths:
         try:
-            values.append(read_snbt(sftp, path))
+            value = read_snbt(sftp, path)
+            if include_source_uuid:
+                value["_source_filename_uuid"] = posixpath.basename(path)[:-5]
+            values.append(value)
         except Exception:
             # Never include paths or raw parser/server errors in the report.
             errors += 1
@@ -90,9 +93,7 @@ def main():
             sftp, root, "config/ftbquests/quests/chapters"
         )
 
-        progress, progress_errors = read_group(sftp, progress_paths)
-        for path, record in zip(progress_paths, progress):
-            record["_source_filename_uuid"] = posixpath.basename(path)[:-5]
+        progress, progress_errors = read_group(sftp, progress_paths, include_source_uuid=True)
         players, player_errors = read_group(sftp, player_paths)
         parties, party_errors = read_group(sftp, party_paths)
         chapters, chapter_errors = read_group(sftp, chapter_paths)
