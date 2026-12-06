@@ -90,7 +90,7 @@ def value_shape(value, depth=0):
     if isinstance(value, (bool, int, float)):
         return {"type": type(value).__name__, "value": value}
     if isinstance(value, str):
-        return {"type": "string", "length": len(value), "preview": value[:60]}
+        return {"type": "string", "length": len(value)}
     return {"type": type(value).__name__}
 
 
@@ -135,36 +135,45 @@ def definition_indexes(chapters):
 
 def classify_map(mapping, quest_index, task_index, reward_index=None):
     if not isinstance(mapping, dict):
-        return {"container": value_shape(mapping), "key_matches": {}, "samples": []}
+        return {"container": value_shape(mapping), "key_matches": {}, "nested_key_matches": {}, "samples": []}
     counts = Counter()
-    samples = []
+    nested_counts = Counter()
+    sample_buckets = {"quest": [], "task": [], "reward": [], "other": []}
     for key, value in mapping.items():
         key = str(key)
         if key in quest_index:
-            kind, label = "quest", quest_index[key]["title"]
+            kind = "quest"
+            details = {"quest": quest_index[key]["title"], "chapter": quest_index[key]["chapter"]}
         elif key in task_index:
-            kind, label = "task", task_index[key]["task_title"]
+            kind = "task"
+            details = {"task": task_index[key]["task_title"], "quest": task_index[key]["quest_title"], "task_type": task_index[key]["task_type"]}
         elif reward_index is not None and key in reward_index:
-            kind, label = "reward", reward_index[key]["reward_type"]
+            kind = "reward"
+            details = {"reward_type": reward_index[key]["reward_type"], "quest": reward_index[key]["quest_title"]}
         else:
-            kind, label = "other", None
+            kind = "other"
+            details = {"label": "unmatched definition key"}
         counts[kind] += 1
-        if len(samples) < SAMPLES_PER_KIND:
-            if kind == "quest":
-                details = {"quest": label, "chapter": quest_index[key]["chapter"]}
-            elif kind == "task":
-                details = {"task": label, "quest": task_index[key]["quest_title"], "task_type": task_index[key]["task_type"]}
-            elif kind == "reward":
-                details = {"reward_type": label, "quest": reward_index[key]["quest_title"]}
-            else:
-                details = {"label": "unmatched definition key"}
-            samples.append({"kind": kind, **details, "value": value_shape(value)})
+        if isinstance(value, dict):
+            for nested_key in value:
+                nested_key = str(nested_key)
+                if nested_key in quest_index:
+                    nested_counts["quest"] += 1
+                elif nested_key in task_index:
+                    nested_counts["task"] += 1
+                elif reward_index is not None and nested_key in reward_index:
+                    nested_counts["reward"] += 1
+                else:
+                    nested_counts["other"] += 1
+        if len(sample_buckets[kind]) < 6:
+            sample_buckets[kind].append({"kind": kind, **details, "value": value_shape(value)})
+    samples = [sample for kind in ("quest", "task", "reward", "other") for sample in sample_buckets[kind]]
     return {
         "container": value_shape(mapping),
         "key_matches": dict(counts),
+        "nested_key_matches": dict(nested_counts),
         "samples": samples,
     }
-
 
 def main():
     load_dotenv()
