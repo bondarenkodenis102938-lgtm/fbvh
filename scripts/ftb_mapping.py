@@ -89,10 +89,12 @@ def analyze_progress(progress_files, player_records, party_records, definitions)
     task_ids = definitions["task_ids"]
     rows = []
     for progress in progress_files:
-        raw_uuid = _uuid(progress.get("uuid"))
+        embedded_value = progress.get("uuid")
+        raw_uuid = _uuid(embedded_value)
         filename_uuid = _uuid(progress.get("_source_filename_uuid"))
-        player_match = raw_uuid in players if raw_uuid else False
-        party_match = raw_uuid in parties if raw_uuid else False
+        identity_uuid = filename_uuid or raw_uuid
+        player_match = identity_uuid in players if identity_uuid else False
+        party_match = identity_uuid in parties if identity_uuid else False
         if player_match and party_match:
             scope = "ambiguous_player_and_party"
         elif player_match:
@@ -113,14 +115,18 @@ def analyze_progress(progress_files, player_records, party_records, definitions)
         )
         rows.append({
             "scope": scope,
-            "uuid_present": raw_uuid is not None,
+            "embedded_uuid_type": type(embedded_value).__name__ if "uuid" in progress else "missing",
+            "embedded_uuid_is_standard_string": raw_uuid is not None,
+            "identity_source": "filename" if filename_uuid else ("embedded_uuid" if raw_uuid else "unresolved"),
             "filename_uuid_matches_internal_uuid": (
                 filename_uuid == raw_uuid if filename_uuid and raw_uuid else None
             ),
             "completed_keys": len(completed),
             "completed_quest_matches": len(completed & quest_ids),
+            "completed_task_matches": len(completed & task_ids),
             "started_keys": len(started),
             "started_quest_matches": len(started & quest_ids),
+            "started_task_matches": len(started & task_ids),
             "task_progress_keys": len(task_progress),
             "task_progress_task_matches": len(task_progress & task_ids),
             "claimed_reward_outer_keys": len(claimed_keys),
