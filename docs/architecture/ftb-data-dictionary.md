@@ -11,7 +11,7 @@ All paths below are relative to the SFTP root. The collector must continue to us
 | Source | Confirmed contents | What it represents |
 |---|---|---|
 | `config/ftbquests/quests/chapters/*.snbt` | 17 chapter files; parsed successfully | Static quest-book definitions |
-| `world/ftbquests/*.snbt` | 4 UUID-named files; parsed successfully | Saved quest-related state; exact ownership not yet confirmed |
+| `world/ftbquests/*.snbt` | 4 UUID-named files; parsed successfully | 3 player-scoped and 1 team-scoped progress files, matched by filename UUID to FTB Teams records |
 | `world/ftbteams/player/*.snbt` | 3 player records | FTB Teams player identity records |
 | `world/ftbteams/party/*.snbt` | 1 party record | FTB Teams party record |
 | `world/advancements/*.json` | 3 files, each containing only `DataVersion` | No earned advancement entries were present in the inspected files |
@@ -20,7 +20,7 @@ The chapter files contain a `quests` list. Quest objects can contain IDs, titles
 
 FTB Teams player records expose fields including `id`, `type`, `player_name`, `ranks`, `properties`, `message_history`, and `extra`. The party record exposes `id`, `type`, `owner`, `ranks`, `properties`, `message_history`, and `extra`.
 
-The four quest-state files expose top-level fields including `uuid`, `task_progress`, `started`, `completed`, `repeatable`, `completion_count`, `claimed_rewards`, and `player_data`. The exact semantics of these maps and their ownership must be validated by cross-referencing IDs and checking the in-game quest book.
+The four quest-state files expose top-level fields including `uuid`, `task_progress`, `started`, `completed`, `repeatable`, `completion_count`, `claimed_rewards`, and `player_data`. Ownership is now confirmed by filename UUID: three files match player records and one matches the party record. The internal `uuid` field is a string but not a standard UUID string in these files, so it is not used as the identity key. Map value semantics still require validation against FTB Quests 2001.4.22 and the in-game quest book.
 
 ## 2. Separate data domains
 
@@ -144,3 +144,21 @@ A positive ID intersection is evidence for a relationship, not final proof of th
 - Whether the quest definitions contain duplicate quest/task IDs across chapters.
 
 Do not implement the production importer or expose player progress to Gaika until these gates are checked against the live report and the in-game quest book.
+
+
+## 7. Next validation tool: progress value semantics
+
+Run after pulling the latest branch:
+
+```cmd
+python scripts/inspect_ftb_progress_semantics.py
+```
+
+This bounded, read-only inspector:
+- reads the same quest definitions and four progress files over SFTP;
+- attributes each file to player/team using the already validated filename UUID mapping;
+- compares progress-map keys against quest, task and reward definition IDs;
+- prints human-readable quest/task labels and bounded value shapes, not opaque IDs or personal identifiers;
+- summarizes `completion_count`, `repeatable`, and `player_data` structures.
+
+The output is diagnostic evidence, not yet a production progress interpretation. Do not populate boolean completion fields or infer the current age until value semantics and the age quest chain have been validated against the installed mod and the in-game quest book.
