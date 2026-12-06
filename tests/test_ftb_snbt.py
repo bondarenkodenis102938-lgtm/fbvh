@@ -48,9 +48,10 @@ class FtbSnbtTests(unittest.TestCase):
         self.assertEqual(value, {"a": 1, "b": [2, 3], "c": []})
 
     def test_quoted_escapes(self):
-        value = parse_snbt(r'{"text": "line\nquote: \"ok\"", single: \'it\\\'s fine\'}')
+        value = parse_snbt(r'''{"text": "line\nquote: \"ok\""}''')
         self.assertEqual(value["text"], 'line\nquote: "ok"')
-        self.assertEqual(value["single"], "it's fine")
+        single = parse_snbt(r"{single: 'it\'s fine'}")
+        self.assertEqual(single["single"], "it's fine")
 
     def test_typed_numeric_suffixes(self):
         value = parse_snbt("{byte: 1b short: 2s long: 3L float: 1.5f double: 2.5d}")
