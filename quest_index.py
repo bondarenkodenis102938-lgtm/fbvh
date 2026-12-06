@@ -604,51 +604,63 @@ _P = {"type": "string"}
 QUEST_TOOL_SPECS = [
     {"type": "function", "function": {
         "name": "get_player_stage",
-        "description": "Этап игрока в сборке (STONE/METAL/STEAM/LV/MV/HV/EV/IV), сколько квестов закрыто и прогресс по главам, последние закрытые квесты. ВЫЗЫВАЙ ПЕРВЫМ, когда нужно понять, на каком этапе игрок. Не спрашивай игрока об этапе, пока не вызвала это.",
-        "parameters": {"type": "object", "properties": {"player": _P}, "required": ["player"]}}},
+        "description": "Сводка этапа и прогресса игрока. scope: personal (только игрок), team (командные квесты), combined (оба вместе, по умолчанию). ВЫЗЫВАЙ ПЕРВЫМ для определения этапа; смотри также progress_breakdown.",
+        "parameters": {"type": "object", "properties": {"player": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]}}, "required": ["player"]}}},
     {"type": "function", "function": {
         "name": "get_recent_quests",
-        "description": "Последние закрытые квесты игрока с названиями и временем.",
-        "parameters": {"type": "object", "properties": {"player": _P, "limit": {"type": "integer", "minimum": 1, "maximum": 40}}, "required": ["player"]}}},
+        "description": "Последние закрытые квесты. scope: personal, team или combined (по умолчанию).",
+        "parameters": {"type": "object", "properties": {"player": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]}, "limit": {"type": "integer", "minimum": 1, "maximum": 40}}, "required": ["player"]}}},
     {"type": "function", "function": {
         "name": "get_next_quests",
-        "description": "Что игрок может делать дальше: квесты, у которых все зависимости закрыты, а сам не закрыт. chapter (необязательно): часть названия главы или этап, например HV.",
-        "parameters": {"type": "object", "properties": {"player": _P, "chapter": _P, "limit": {"type": "integer", "minimum": 1, "maximum": 30}}, "required": ["player"]}}},
+        "description": "Что доступно дальше по зависимостям. scope: personal, team или combined (по умолчанию). chapter фильтрует главу/этап.",
+        "parameters": {"type": "object", "properties": {"player": _P, "chapter": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]}, "limit": {"type": "integer", "minimum": 1, "maximum": 30}}, "required": ["player"]}}},
     {"type": "function", "function": {
         "name": "list_quest_chapters",
-        "description": "Главы FTB Quests: название, этап и число квестов.",
+        "description": "Список глав FTB Quests с количеством квестов и этапом. Используй для навигации по книге.",
         "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {
         "name": "search_quests",
-        "description": "Искать квесты по названию, описанию и предметам. Дополнительно фильтруй по chapter (часть названия главы), tier (STONE/METAL/STEAM/LV/MV/HV/EV/IV), task_type (тип задачи из FTB) и status (done/open). Для status обязательно передай player. Можно сочетать несколько фильтров в одном вызове. Ищи предметы по английскому ID, например 'electric blast furnace'.",
+        "description": "Поиск квестов с комбинируемыми фильтрами: chapter, tier, task_type, status и текст. status требует player. scope: personal/team/combined. Возвращает также типы задач и статус выбранного источника прогресса.",
         "parameters": {"type": "object", "properties": {
-            "query": _P, "player": _P, "chapter": _P, "tier": _P,
+            "query": _P, "player": _P, "chapter": _P, "tier": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]},
             "status": {"type": "string", "enum": ["done", "open", "all"]},
             "task_type": _P, "limit": {"type": "integer", "minimum": 1, "maximum": 40}
         }, "required": ["query"]}}},
     {"type": "function", "function": {
         "name": "get_quest_details",
-        "description": "Один квест по ID: описание, что нужно сделать, что открывает, награды. С player показывает, что уже закрыто.",
-        "parameters": {"type": "object", "properties": {"quest_id": _P, "player": _P}, "required": ["quest_id"]}}},
+        "description": "Полная карточка квеста: описание, структурированные данные всех задач/наград, предметы, требования и открываемые квесты. С player — прогресс; scope personal/team/combined.",
+        "parameters": {"type": "object", "properties": {"quest_id": _P, "player": _P, "scope": {"type": "string", "enum": ["personal", "team", "combined"]}}, "required": ["quest_id"]}}},
+    {"type": "function", "function": {
+        "name": "get_quest_tree",
+        "description": "Дерево зависимостей: что требуется до квеста и что он открывает. Возвращает nodes/edges со ссылками quest://ID, статусы выполненных узлов и неизвестные ID. Вызывай для цепочек и веток квестов.",
+        "parameters": {"type": "object", "properties": {
+            "quest_id": _P, "player": _P,
+            "scope": {"type": "string", "enum": ["personal", "team", "combined"]},
+            "direction": {"type": "string", "enum": ["both", "requires", "unlocks"]},
+            "max_depth": {"type": "integer", "minimum": 1, "maximum": 8}
+        }, "required": ["quest_id"]}}},
 ]
 QUEST_TOOL_NAMES = {s["function"]["name"] for s in QUEST_TOOL_SPECS}
 
 
 def run_quest_tool(name: str, args: dict) -> Any:
     if name == "get_player_stage":
-        return get_player_stage(args["player"])
+        return get_player_stage(args["player"], args.get("scope", "combined"))
     if name == "get_recent_quests":
-        return get_recent_quests(args["player"], args.get("limit", 15))
+        return get_recent_quests(args["player"], args.get("limit", 15), args.get("scope", "combined"))
     if name == "get_next_quests":
-        return get_next_quests(args["player"], args.get("chapter", ""), args.get("limit", 10))
+        return get_next_quests(args["player"], args.get("chapter", ""), args.get("limit", 10), args.get("scope", "combined"))
     if name == "list_quest_chapters":
         return list_quest_chapters()
     if name == "search_quests":
         return search_quests(
             args.get("query", ""), args.get("limit", 15), args.get("player", ""),
             args.get("chapter", ""), args.get("tier", ""), args.get("status", ""),
-            args.get("task_type", ""),
+            args.get("task_type", ""), args.get("scope", "combined"),
         )
     if name == "get_quest_details":
-        return get_quest_details(args["quest_id"], args.get("player", ""))
+        return get_quest_details(args["quest_id"], args.get("player", ""), args.get("scope", "combined"))
+    if name == "get_quest_tree":
+        return get_quest_tree(args["quest_id"], args.get("player", ""), args.get("scope", "combined"),
+                              args.get("max_depth", 4), args.get("direction", "both"))
     return {"error": "unknown quest tool"}
