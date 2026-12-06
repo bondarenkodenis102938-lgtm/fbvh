@@ -127,7 +127,7 @@ def audit(sftp, root: str):
 
         # Stack is LIFO: append low-priority directories first so important
         # game-data folders are popped and inspected first.
-        stack.extend(sorted(child_dirs, key=dir_priority, reverse=True))
+        stack.extend(sorted(child_dirs, key=lambda item: dir_priority(item[0]), reverse=True))
 
     return files, directories, errors, visited_dirs, truncated
 
