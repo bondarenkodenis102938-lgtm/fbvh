@@ -91,6 +91,8 @@ def main():
         )
 
         progress, progress_errors = read_group(sftp, progress_paths)
+        for path, record in zip(progress_paths, progress):
+            record["_source_filename_uuid"] = posixpath.basename(path)[:-5]
         players, player_errors = read_group(sftp, player_paths)
         parties, party_errors = read_group(sftp, party_paths)
         chapters, chapter_errors = read_group(sftp, chapter_paths)
