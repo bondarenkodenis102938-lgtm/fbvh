@@ -60,23 +60,27 @@ python gaika.py --test
 - `persona.txt` — характер и манера общения.
 - `pack_info.txt` — версия сборки, сведения о сервере и приоритет источников.
 - `anvil.py` — локальный калькулятор ковки.
-- `tools.py` — веб-поиск и чтение страниц.
+- `tools.py` — веб-поиск, чтение страниц и инструменты доступа к базе мира.
 
-## Experimental world data backend
+## World database integration
 
-A separate read-only collector and SQLite layer are now included as an isolated first integration stage:
+Gaika is connected to the local SQLite world database:
 
-- `collector.py` polls RCON every five minutes and imports player/team records, FTB quest definitions and raw progress observations over read-only SFTP only while players are online.
-- `world_db.py` stores the imported data and provides bounded profile, note and quest lookup functions.
-- `scripts/ftb_snbt.py` parses the newline-separated SNBT dialect used by FTB.
-- The collector does not write to the Minecraft server. Credentials remain in the local `.env` file.
+- On every player question, Gaika automatically loads a compact profile, team membership, important notes and a cautious progress summary for the chat sender.
+- Model tools: `get_player_profile`, `list_quest_chapters`, `search_quests`, `get_quest_details`, `get_quest_progress`, `list_player_notes` and `save_player_note`.
+- Quest details include the chapter, stored dependency data, resolvable prerequisite quest titles, tasks and rewards.
+- Gaika can save its own player notes. Imported game data and raw progress observations remain read-only to the assistant.
+- Progress values are deliberately labelled as raw FTB observations until their exact meaning is verified. Gaika must not claim that a quest is completed from an ambiguous raw value.
+- The database is local at `data/gaika_world.sqlite` by default and can be overridden with `GAIKA_DB_PATH`.
 
-This backend is **not yet connected to Gaika's chat/tool flow**. Run it separately only after installing updated dependencies and validating the tests:
+The collector remains a separate process. It polls RCON and, when players are online, imports player/team records, FTB quest definitions and progress over read-only SFTP. Start it in a second CMD window with `python collector.py` when you want the local database refreshed. It shares the local `.env` file and never writes to server files.
+
+Validate the integration after pulling:
 
 ```cmd
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python -m py_compile world_db.py collector.py gaika.py
+python -m py_compile world_db.py collector.py gaika.py tools.py
 ```
 
-Then, in a separate CMD window, start the collector with `python collector.py`. It shares the existing local `.env` configuration. The SQLite database is created under `data/gaika_world.sqlite` and is not committed.
+Then start Gaika normally with `python gaika.py`. It initializes the local database schema safely and includes the current chat player's profile in the model context.
