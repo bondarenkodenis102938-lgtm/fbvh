@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 """Read-only discovery of Minecraft/TFG world-data paths over SFTP.
 
-Uses the existing .env file. Prints paths, names and file sizes only;
-it never prints credentials or reads file contents.
+Uses the existing .env file. Prints paths, names and file sizes only.
+It never prints credentials, file contents, UUIDs, or player cache contents.
 """
 from __future__ import annotations
 
 import os
 import posixpath
+import re
+import stat
 import sys
 
 import paramiko
 from dotenv import load_dotenv
 
 load_dotenv()
+
+UUID_RE = re.compile(
+    r"(?i)(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9a-f])"
+)
 
 
 def env_required(name: str) -> str:
@@ -23,25 +29,68 @@ def env_required(name: str) -> str:
     return value
 
 
-def list_dir(sftp: paramiko.SFTPClient, path: str, limit: int = 100) -> None:
-    print(f"\n=== {path} ===")
+def safe_name(name: str) -> str:
+    return UUID_RE.sub("<UUID>", name)
+
+
+def list_dir(sftp: paramiko.SFTPClient, path: str, limit: int = 100) -> list:
+    print(f"\n=== {safe_name(path)} ===")
     try:
         entries = sftp.listdir_attr(path)
     except (OSError, IOError) as exc:
-        print(f"[not available] {exc}")
-        return
-
-    if not entries:
-        print("(empty)")
-        return
+        print(f"[not available: {type(exc).__name__}]")
+        return []
 
     entries.sort(key=lambda item: item.filename.lower())
+    if not entries:
+        print("(empty)")
+        return entries
+
     for item in entries[:limit]:
-        kind = "DIR " if item.st_mode is not None and (item.st_mode & 0o170000) == 0o040000 else "FILE"
-        size = "" if kind == "DIR " else f"  {item.st_size} bytes"
-        print(f"{kind} {item.filename}{size}")
+        is_dir = item.st_mode is not None and stat.S_ISDIR(item.st_mode)
+        kind = "DIR " if is_dir else "FILE"
+        size = "" if is_dir else f"  {item.st_size} bytes"
+        print(f"{kind} {safe_name(item.filename)}{size}")
     if len(entries) > limit:
         print(f"... and {len(entries) - limit} more entries")
+    return entries
+
+
+def walk_target(sftp: paramiko.SFTPClient, start: str, max_depth: int = 3) -> None:
+    """List a bounded subtree; never read file contents or follow symlinks."""
+    print(f"\n######## TREE: {safe_name(start)} (max depth {max_depth}) ########")
+    seen = 0
+
+    def visit(path: str, depth: int) -> None:
+        nonlocal seen
+        if depth > max_depth or seen >= 250:
+            return
+        try:
+            entries = sftp.listdir_attr(path)
+        except (OSError, IOError) as exc:
+            print(f"{safe_name(path)} [not available: {type(exc).__name__}]")
+            return
+
+        entries.sort(key=lambda item: item.filename.lower())
+        if not entries:
+            print(f"{safe_name(path)} [empty]")
+            return
+
+        for item in entries:
+            if seen >= 250:
+                print("[stopped at 250 entries]")
+                return
+            seen += 1
+            child_path = posixpath.join(path, item.filename)
+            name = safe_name(item.filename)
+            if item.st_mode is not None and stat.S_ISDIR(item.st_mode):
+                print(f"{'  ' * depth}DIR  {name}/")
+                if depth < max_depth:
+                    visit(child_path, depth + 1)
+            else:
+                print(f"{'  ' * depth}FILE {name}  {item.st_size} bytes")
+
+    visit(start, 0)
 
 
 def main() -> int:
@@ -56,67 +105,41 @@ def main() -> int:
     try:
         transport.connect(username=username, password=password)
         sftp = paramiko.SFTPClient.from_transport(transport)
-        print("SFTP connected. Read-only discovery; no files will be changed.")
-        print(f"Remote root: {root}")
+        print("SFTP connected. READ-ONLY inventory; no files are changed or downloaded.")
+        print(f"Remote root: {safe_name(root)}")
 
-        # Main world folders: advancement JSONs and data/ contain the likely sources.
-        paths = [
-            root,
-            posixpath.join(root, "world"),
+        # Detailed, bounded trees for the actual FTB definitions/progress locations.
+        targets = (
+            posixpath.join(root, "world", "ftbquests"),
+            posixpath.join(root, "world", "ftbteams"),
+            posixpath.join(root, "config", "ftbquests", "quests"),
             posixpath.join(root, "world", "advancements"),
-            posixpath.join(root, "world", "data"),
+        )
+        for target in targets:
+            walk_target(sftp, target, max_depth=4)
+
+        # FTB-related world data directories, if present.
+        list_dir(sftp, posixpath.join(root, "world", "data"), limit=100)
+
+        # Show relevant configuration filenames only.
+        for target in (
+            posixpath.join(root, "defaultconfigs", "ftbquests"),
+            posixpath.join(root, "defaultconfigs", "ftbranks"),
             posixpath.join(root, "world", "serverconfig"),
-            posixpath.join(root, "config"),
-            posixpath.join(root, "defaultconfigs"),
-            posixpath.join(root, "kubejs"),
-            posixpath.join(root, "patchouli_books"),
-        ]
-        for path in paths:
-            list_dir(sftp, path, limit=80)
-
-        # Show only quest/team-related names in world/data and config subfolders.
-        for parent in (
-            posixpath.join(root, "world", "data"),
-            posixpath.join(root, "config"),
-            posixpath.join(root, "defaultconfigs"),
         ):
-            try:
-                children = sftp.listdir_attr(parent)
-            except OSError:
-                continue
-            for child in children:
-                if child.st_mode is not None and (child.st_mode & 0o170000) == 0o040000:
-                    name = child.filename.lower()
-                    if any(key in name for key in ("ftb", "quest", "team", "patchouli")):
-                        list_dir(sftp, posixpath.join(parent, child.filename), limit=80)
+            list_dir(sftp, target, limit=100)
 
-        # Mod filenames only; useful for identifying exact installed FTB versions.
-        mods_path = posixpath.join(root, "mods")
-        print(f"\n=== matching mod jars in {mods_path} ===")
-        try:
-            jars = sftp.listdir(mods_path)
-            matches = [
-                name for name in jars
-                if name.lower().endswith(".jar")
-                and any(key in name.lower() for key in ("ftb", "quest", "team", "patchouli", "emi"))
-            ]
-            for name in sorted(matches, key=str.lower):
-                print(name)
-            if not matches:
-                print("(no matching jar names found)")
-        except OSError as exc:
-            print(f"[not available] {exc}")
-
-        # Player identity cache filenames are useful for UUID/name mapping.
+        print("\n=== identity cache metadata (contents intentionally not read) ===")
         for filename in ("usercache.json", "usernamecache.json"):
             path = posixpath.join(root, filename)
             try:
-                stat = sftp.stat(path)
-                print(f"\nFOUND {path} ({stat.st_size} bytes)")
+                info = sftp.stat(path)
+                print(f"FOUND {safe_name(path)} ({info.st_size} bytes)")
             except OSError:
-                print(f"\nNOT FOUND {path}")
+                print(f"NOT FOUND {safe_name(path)}")
 
-        print("\nDiscovery complete. Send me the output (it contains paths/names, not credentials).")
+        print("\nDiscovery complete. This output contains filenames and sizes only.")
+        print("Do not send .env, credentials, or the large server archive.")
         return 0
     finally:
         if sftp is not None:
