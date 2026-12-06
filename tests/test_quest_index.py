@@ -67,6 +67,64 @@ class QuestIndexTests(unittest.TestCase):
         self.assertEqual([row["quest_id"] for row in done], ["q1"])
         self.assertEqual([row["quest_id"] for row in opened], ["q2"])
 
+
+    def test_personal_and_team_progress_are_separate(self):
+        self._seed_quests()
+        player_uuid = "00000000-0000-0000-0000-000000000001"
+        team_id = "00000000-0000-0000-0000-000000000002"
+        with world_db.connect(self.path) as db:
+            db.execute(
+                "INSERT INTO players(uuid,last_known_name,first_seen_at,last_seen_at) VALUES(?,?,?,?)",
+                (player_uuid, "TestPlayer", 1, 1),
+            )
+            db.execute(
+                "INSERT INTO teams(team_id,display_name,updated_at) VALUES(?,?,?)",
+                (team_id, "Test Team", 1),
+            )
+            db.execute(
+                "INSERT INTO team_memberships(team_id,player_uuid,first_seen_at,last_seen_at,active) VALUES(?,?,?,?,1)",
+                (team_id, player_uuid, 1, 1),
+            )
+            for scope_type, scope_id, quest_id in (
+                ("player", player_uuid, "q1"), ("team", team_id, "q2")
+            ):
+                db.execute(
+                    """INSERT INTO progress_observations(
+                        scope_type,scope_id,state_kind,object_id,object_type,value_json,source_file,observed_at
+                    ) VALUES(?,?,?,?,?,?,?,?)""",
+                    (scope_type, scope_id, "completed", quest_id, "quest", "123000", "test.snbt", 1),
+                )
+            personal = quest_index.get_player_stage("TestPlayer", "personal") if False else None
+            p, personal_map, team_map, combined_map = quest_index._progress_maps(db, "TestPlayer")
+        self.assertIn("q1", personal_map)
+        self.assertNotIn("q2", personal_map)
+        self.assertIn("q2", team_map)
+        self.assertNotIn("q1", team_map)
+        self.assertEqual(set(combined_map), {"q1", "q2"})
+
+    def test_quest_tree_contains_prerequisite_and_unlock_edges(self):
+        self._seed_quests()
+        with world_db.connect(self.path) as db:
+            db.execute("INSERT INTO qx_dep(quest_id,dep_id) VALUES(?,?)", ("q2", "q1"))
+            result = quest_index.get_quest_tree("q1", max_depth=3)
+        self.assertTrue(result["found"])
+        self.assertEqual({n["quest_id"] for n in result["nodes"]}, {"q1", "q2"})
+        self.assertIn({"from": "q1", "to": "q2", "type": "unlocks"}, result["edges"])
+        self.assertTrue(all(n["url"].startswith("quest://") for n in result["nodes"]))
+
+    def test_details_include_raw_task_and_reward_structures(self):
+        self._seed_quests()
+        with world_db.connect(self.path) as db:
+            db.execute(
+                "INSERT INTO quest_rewards(reward_id,quest_id,reward_type,raw_json,updated_at) VALUES(?,?,?,?,?)",
+                ("r1", "q1", "item", '{"item":{"id":"minecraft:iron_ingot","Count":4}}', 1),
+            )
+            result = quest_index.get_quest_details("q1")
+        self.assertEqual(result["tasks"][0]["type"], "item")
+        self.assertIn("data", result["tasks"][0])
+        self.assertEqual(result["rewards"][0]["type"], "item")
+        self.assertEqual(result["rewards"][0]["data"]["item"]["Count"], 4)
+
     def test_signature_changes_when_translation_text_changes(self):
         with world_db.connect(self.path) as db:
             db.execute(
