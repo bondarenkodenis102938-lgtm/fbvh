@@ -15,8 +15,13 @@ from collections import Counter
 from dotenv import load_dotenv
 import paramiko
 
+try:
+    import nbtlib
+except ImportError:
+    nbtlib = None
+
 MAX_FILE_BYTES = 100_000
-MAX_FILES = 30
+MAX_FILES = 100
 MAX_DEPTH = 7
 UUID_RE = re.compile(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b")
 SENSITIVE_KEY_RE = re.compile(r"(uuid|player|owner|name|member|user|team.?id)", re.I)
@@ -202,13 +207,18 @@ def main():
                     print("JSON parse error:", type(exc).__name__)
                 continue
             try:
-                parsed = Parser(content).parse()
+                if nbtlib is not None:
+                    parsed = nbtlib.parse_nbt(content)
+                    print("Parser: nbtlib")
+                else:
+                    parsed = Parser(content).parse()
+                    print("Parser: built-in lightweight parser")
                 for line in inspect_node(parsed):
                     print(line)
             except Exception as exc:
                 print("SNBT structural parse failed:", type(exc).__name__, str(exc)[:160])
                 # Fallback: show key names only, never raw values.
-                keys = re.findall(r'(?m)(?:^|[{,\s])([A-Za-z0-9_.+-]+)\s*:', content)
+                keys = re.findall(r'(?m)(?:^|[{,\\s])([A-Za-z0-9_.+-]+)\\s*:', content)
                 print("Detected keys:", ", ".join(dict.fromkeys(keys[:100])) or "(none)")
         if len(targets) > MAX_FILES:
             print(f"\nNOTE: inspected first {MAX_FILES} of {len(targets)} candidate files.")
