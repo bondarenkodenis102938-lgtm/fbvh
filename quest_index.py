@@ -592,6 +592,7 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
         nodes, edges, unresolved = {}, [], set()
         queue = [(root["quest_id"], 0)]
         visited = set()
+        truncated_by_depth = False
         while queue and len(nodes) < 250:
             current, depth = queue.pop(0)
             if current in visited:
@@ -609,6 +610,16 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                                     "team_done": current in team,
                                     "combined_done": current in combined}
             nodes[current] = node
+            if depth >= max_depth:
+                has_more = False
+                if direction in ("both", "requires"):
+                    has_more = has_more or bool(db.execute(
+                        "SELECT 1 FROM qx_dep WHERE quest_id=? LIMIT 1", (current,)).fetchone())
+                if direction in ("both", "unlocks"):
+                    has_more = has_more or bool(db.execute(
+                        "SELECT 1 FROM qx_dep WHERE dep_id=? LIMIT 1", (current,)).fetchone())
+                truncated_by_depth = truncated_by_depth or has_more
+                continue
             relations = []
             if direction in ("both", "requires"):
                 relations.extend(("requires", r["dep_id"], current) for r in db.execute(
@@ -619,7 +630,7 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
             for rel, source, target in relations:
                 edges.append({"from": source, "to": target, "type": rel})
                 other = source if rel == "requires" else target
-                if other not in visited and depth < max_depth:
+                if other not in visited:
                     queue.append((other, depth + 1))
         unique_edges = {}
         for edge in edges:
@@ -634,7 +645,7 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                 "progress_scope": scope_name if p else None,
                 "nodes": list(nodes.values()), "edges": edges,
                 "unresolved_dependencies": sorted(unresolved),
-                "truncated": bool(queue) or len(nodes) >= 250}
+                "truncated": truncated_by_depth or bool(queue) or len(nodes) >= 250}
 
 
 def list_quest_chapters(player: str = "", scope: str = "combined") -> list[dict]:
