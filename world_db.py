@@ -260,11 +260,14 @@ def get_player_context(identifier, db_path=None):
                 (team_id,),
             ).fetchone()[0]
         profile["progress_summary"] = {
-            "personal_completed_observations": personal,
-            "team_shared_completed_observations": team_completed,
-            "warning": "Raw FTB state observations; counts are not yet verified unique completed quests.",
+            "personal_completed_state_entries_unverified": personal,
+            "team_shared_completed_state_entries_unverified": team_completed,
+            "warning": "Raw FTB state entries; counts are not verified unique completed quests or tasks.",
         }
-        profile["notes"] = profile.pop("important_notes")
+        profile["notes"] = [
+            note for note in profile.pop("important_notes")
+            if note["importance"] in ("I", "M")
+        ]
         return profile
 
 
