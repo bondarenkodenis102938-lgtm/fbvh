@@ -172,8 +172,14 @@ def _signature(db) -> str:
     h = hashlib.sha256()
     for r in db.execute("SELECT content_hash FROM sync_state WHERE source_path LIKE '%ftbquests/quests/chapters/%' ORDER BY 1"):
         h.update(str(r[0]).encode())
-    h.update(str(db.execute("SELECT COUNT(*) FROM qx_lang").fetchone()[0]).encode())
-    h.update(b"v1")
+    # Количество ключей недостаточно: перевод может измениться без изменения числа строк.
+    # Включаем в подпись сами ключи и тексты, чтобы индекс пересобирался при любом изменении.
+    for row in db.execute("SELECT key,text FROM qx_lang ORDER BY key"):
+        h.update(str(row["key"]).encode("utf-8"))
+        h.update(b"\0")
+        h.update(str(row["text"]).encode("utf-8"))
+        h.update(b"\0")
+    h.update(b"v2")
     return h.hexdigest()
 
 
