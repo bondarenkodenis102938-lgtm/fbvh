@@ -61,3 +61,22 @@ python gaika.py --test
 - `pack_info.txt` — версия сборки, сведения о сервере и приоритет источников.
 - `anvil.py` — локальный калькулятор ковки.
 - `tools.py` — веб-поиск и чтение страниц.
+
+## Experimental world data backend
+
+A separate read-only collector and SQLite layer are now included as an isolated first integration stage:
+
+- `collector.py` polls RCON every five minutes and imports player/team records, FTB quest definitions and raw progress observations over read-only SFTP only while players are online.
+- `world_db.py` stores the imported data and provides bounded profile, note and quest lookup functions.
+- `scripts/ftb_snbt.py` parses the newline-separated SNBT dialect used by FTB.
+- The collector does not write to the Minecraft server. Credentials remain in the local `.env` file.
+
+This backend is **not yet connected to Gaika's chat/tool flow**. Run it separately only after installing updated dependencies and validating the tests:
+
+```cmd
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m py_compile world_db.py collector.py gaika.py
+```
+
+Then, in a separate CMD window, start the collector with `python collector.py`. It shares the existing local `.env` configuration. The SQLite database is created under `data/gaika_world.sqlite` and is not committed.
