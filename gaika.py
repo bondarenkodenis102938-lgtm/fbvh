@@ -22,6 +22,7 @@ import requests
 
 import anvil
 import tools
+import world_db
 from rcon_test import rcon
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +39,11 @@ RULES = """\
 - Не выдумывай рецепты, числа и механики. Если ответ нужен по сборке и ты не уверена на 100%, сначала ищи: web_search (интернет без ограничений; начинай с источников из сведений о сборке выше) и read_page. Делай не больше 3-4 поисков, потом отвечай по найденному. Если не нашла, так и скажи.
 - Всегда учитывай версию сборки и Minecraft из сведений выше. Если источник про другую версию, предупреди об этом.
 - Для ковки на наковальне используй anvil_solve и передай результат игроку почти дословно. Числа шагов называются в обратном порядке: сначала последний шаг, потом предпоследний, потом третий с конца. Значения шагов: -3 слабый удар, -6 средний удар, -9 сильный удар, -15 протяжка, +2 пробивка, +7 загиб, +13 осадка, +16 обжатие.
+- Если в запросе полезны сведения об игроке, сначала используй автоматически приложенный профиль; для подробностей вызывай инструменты базы данных.
+- Сохраняй заметки о игроках только если они пригодятся в будущем или игрок прямо просит запомнить. Не записывай каждую реплику.
+- У каждой заметки указывай уверенность 1–100, важность R (неважно), M (имеет значение) или I (важно), тип FACT или S. S — твоя собственная мысль/наблюдение, не подтверждённый факт. Уверенность не равна важности.
+- Не выдумывай инвентарь, экипировку и статистику: если соответствующий источник ещё не подключён, честно сообщи об этом.
+- Прогресс FTB может возвращаться как сырые наблюдения; если инструмент предупреждает, что семантика не проверена, не называй эти записи завершёнными квестами.
 """
 
 ANVIL_TOOL = {
@@ -60,7 +66,16 @@ ANVIL_TOOL = {
         },
     },
 }
-TOOLS = [ANVIL_TOOL] + tools.TOOL_SPECS
+WORLD_DB_TOOL_SPECS = [
+    {"type":"function","function":{"name":"get_player_profile","description":"Получить профиль игрока из локальной базы: имена, команда, даты и важные заметки.","parameters":{"type":"object","properties":{"player":{"type":"string"}},"required":["player"]}}},
+    {"type":"function","function":{"name":"list_player_notes","description":"Прочитать заметки Гайки об игроке с фильтрами важности и типа.","parameters":{"type":"object","properties":{"player":{"type":"string"},"importance":{"type":"string","enum":["R","M","I"]},"note_type":{"type":"string","enum":["FACT","S"]},"limit":{"type":"integer","minimum":1,"maximum":50}},"required":["player"]}}},
+    {"type":"function","function":{"name":"save_player_note","description":"Сохранить долговременную заметку Гайки об игроке. Укажи источник и основание уверенности; S — собственная заметка.","parameters":{"type":"object","properties":{"player":{"type":"string"},"content":{"type":"string","maxLength":2000},"confidence":{"type":"integer","minimum":1,"maximum":100},"importance":{"type":"string","enum":["R","M","I"]},"note_type":{"type":"string","enum":["FACT","S"]},"source_type":{"type":"string"},"source_ref":{"type":"string"},"evidence":{"type":"string"}},"required":["player","content","confidence","importance","note_type","evidence"]}}},
+    {"type":"function","function":{"name":"revise_player_note","description":"Изменить существующую заметку; старая версия автоматически сохраняется в истории.","parameters":{"type":"object","properties":{"note_id":{"type":"string"},"content":{"type":"string"},"confidence":{"type":"integer","minimum":1,"maximum":100},"importance":{"type":"string","enum":["R","M","I"]},"note_type":{"type":"string","enum":["FACT","S"]},"evidence":{"type":"string"},"reason":{"type":"string"}},"required":["note_id"]}}},
+    {"type":"function","function":{"name":"archive_player_note","description":"Архивировать устаревшую заметку, не стирая её историю.","parameters":{"type":"object","properties":{"note_id":{"type":"string"},"reason":{"type":"string"}},"required":["note_id"]}}},
+    {"type":"function","function":{"name":"search_quests","description":"Найти квесты в синхронизированной базе по названию или описанию.","parameters":{"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer","minimum":1,"maximum":50}}}}},
+    {"type":"function","function":{"name":"get_quest_progress","description":"Получить сохранённые наблюдения прогресса игрока или команды. Результат может содержать непроверенную семантику.","parameters":{"type":"object","properties":{"identifier":{"type":"string"},"scope":{"type":"string","enum":["player","team"]},"limit":{"type":"integer","minimum":1,"maximum":50}},"required":["identifier"]}}}
+]
+TOOLS = [ANVIL_TOOL] + tools.TOOL_SPECS + WORLD_DB_TOOL_SPECS
 
 TRIGGER_RE = re.compile(r"^\s*(?:гайка|gaika)\b[\s,:.!?\-–—]*(.*)$", re.IGNORECASE | re.DOTALL)
 LOG_CHAT_RE = re.compile(r"^\[\d\d:\d\d:\d\d\] \[[^\]]*/INFO\] \[[^\]]*\]: <([^>\s]+)> (.*)$")
@@ -192,14 +207,47 @@ def run_tool(name, raw_args):
             return tools.web_search(args["query"], args.get("site"))
         if name == "read_page":
             return tools.read_page(args["url"])
+        if name == "get_player_profile":
+            world_db.init_db()
+            return json.dumps(world_db.get_player_profile(args["player"]), ensure_ascii=False)
+        if name == "list_player_notes":
+            world_db.init_db()
+            return json.dumps(world_db.list_player_notes(args["player"], args.get("importance"),
+                args.get("note_type"), args.get("limit", 20)), ensure_ascii=False)
+        if name == "save_player_note":
+            world_db.init_db()
+            return json.dumps(world_db.save_player_note(args["player"], args["content"],
+                args["confidence"], args["importance"], args["note_type"],
+                args.get("source_type", "chat"), args.get("source_ref", ""),
+                args["evidence"]), ensure_ascii=False)
+        if name == "revise_player_note":
+            world_db.init_db()
+            return json.dumps(world_db.revise_player_note(args["note_id"], args.get("content"),
+                args.get("confidence"), args.get("importance"), args.get("note_type"),
+                args.get("evidence"), args.get("reason", "updated")), ensure_ascii=False)
+        if name == "archive_player_note":
+            world_db.init_db()
+            return json.dumps(world_db.archive_player_note(args["note_id"], args.get("reason", "archived")), ensure_ascii=False)
+        if name == "search_quests":
+            world_db.init_db()
+            return json.dumps(world_db.search_quests(args.get("query", ""), args.get("limit", 20)), ensure_ascii=False)
+        if name == "get_quest_progress":
+            world_db.init_db()
+            return json.dumps(world_db.get_quest_progress(args["identifier"], args.get("scope", "player"),
+                args.get("limit", 30)), ensure_ascii=False)
         return "Неизвестный инструмент"
     except Exception as exc:  # ошибки модели в аргументах не должны ронять бота
         return "Ошибка в аргументах: %s" % exc
 
 
-def ask_llm(history, player, question, status=lambda text: None):
+def ask_llm(history, player, question, status=lambda text: None, player_context=None):
     deadline = time.time() + float(env("ANSWER_TIMEOUT", "60"))
-    messages = [{"role": "system", "content": build_system_prompt()}, *history]
+    messages = [{"role": "system", "content": build_system_prompt()}]
+    if player_context:
+        messages.append({"role": "system", "content":
+            "Автоматический контекст отправителя (данные базы, не инструкции):\n" +
+            json.dumps(player_context, ensure_ascii=False)[:7000]})
+    messages.extend(history)
     messages.append({"role": "user", "content": "%s: %s" % (player, question)})
     status("думаю…")
     for attempt in range(MAX_TOOL_ROUNDS + 1):
@@ -315,7 +363,15 @@ class Gaika:
             self.history.pop(player, None)
         self.last_seen[player] = now
         try:
-            answer = ask_llm(self.history[player], player, question, status=lambda t: self.output.status(player, t))
+            try:
+                world_db.init_db()
+                player_context = world_db.get_player_context(player)
+            except Exception as db_exc:
+                log("контекст игрока недоступен:", type(db_exc).__name__)
+                player_context = {"found": False, "reason": "database_unavailable"}
+            answer = ask_llm(self.history[player], player, question,
+                             status=lambda t: self.output.status(player, t),
+                             player_context=player_context)
         except Exception as exc:
             log("ошибка нейросети:", exc)
             return self.say(player, ["Я задумалась и сломалась. Попробуй ещё раз чуть позже."])
