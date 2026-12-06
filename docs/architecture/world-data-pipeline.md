@@ -349,3 +349,42 @@ The script requires the project's existing dependencies `paramiko` and `python-d
 - The SNBT parser is a lightweight structural inspection parser. It is not yet a production-grade SNBT implementation and must be validated against actual files, especially typed arrays, escaped strings, and any comments or unusual syntax.
 - No UUID-to-player mapping or personal/team quest attribution has been confirmed yet.
 - Do not implement the production importer until the live inspection output and in-game cross-checks establish the real schema.
+
+
+## Live inspection findings (2026-12-06)
+
+Based on the first read-only inspection run against the ServerSpark instance:
+
+### Quest definitions
+
+The following paths are confirmed to exist:
+- `config/ftbquests/quests/data.snbt`
+- `config/ftbquests/quests/chapter_groups.snbt`
+- `config/ftbquests/quests/chapters/*.snbt`
+
+Fallback key scanning found chapter/quest-related keys including `quests`, `tasks`, `rewards`, `dependencies`, `quest_links`, `description`, `subtitle`, `title`, `type`, `item`, and `id`. These are key-name observations only; nested structure and semantics still need a successful SNBT parse.
+
+### World quest progress
+
+Four files exist in `world/ftbquests/`, sized approximately 14.9 KB, 21.5 KB, 24.1 KB, and 72.4 KB. Fallback key scanning found `version`, `uuid`, `name`, `lock`, `rewards_blocked`, and `task_progress`, followed by many 16-character hexadecimal keys. These are likely object/quest identifiers, but their exact meaning and the file-to-player/team mapping are not yet confirmed.
+
+### FTB Teams
+
+Confirmed paths include:
+- `world/ftbteams/ftbteams.snbt`
+- `world/ftbteams/party/*.snbt`
+- `world/ftbteams/player/*.snbt`
+
+The three inspected player files exposed key names `id`, `type`, `player_name`, `ranks`, `properties`, `message_history`, and `extra`. Identity values were intentionally not printed. Party files were present but not all were included in the first run because the inspector had a 30-file cap; no party schema is claimed yet.
+
+### Vanilla advancements
+
+Three player advancement JSON files were inspected. Each contained only the top-level `DataVersion` key, with no advancement progress entries.
+
+### Parser and next validation
+
+The first run's lightweight SNBT parser failed on all inspected SNBT files. Therefore the key lists above came from a conservative fallback scan, not a parsed data tree. The inspector was updated to:
+- inspect up to 100 candidate files, so nested party files are included;
+- use `nbtlib.parse_nbt` when the dependency is installed, retaining the lightweight parser as fallback.
+
+Install updated dependencies with `pip install -r requirements.txt`, then rerun `python scripts/inspect_ftb_data.py`. Do not infer player identity, quest completion, or team ownership until the parser output is validated and cross-checked.
