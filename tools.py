@@ -208,3 +208,123 @@ def read_page(url):
         return "Страница пустая."
     suffix = " …[обрезано]" if len(text) > MAX_PAGE_CHARS else ""
     return "Источник: %s\n%s%s" % (url, text[:MAX_PAGE_CHARS], suffix)
+
+
+
+# ---------- локальная база мира Minecraft ----------
+
+WORLD_TOOL_SPECS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "get_player_profile",
+            "description": "Получить профиль игрока по нику или UUID: история имён, команда и заметки. Для текущего собеседника профиль уже автоматически добавлен в контекст.",
+            "parameters": {"type": "object", "properties": {"player": {"type": "string"}}, "required": ["player"]},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_quest_chapters",
+            "description": "Показать главы FTB Quests и количество квестов в каждой главе. Используй для навигации по структуре сборника.",
+            "parameters": {"type": "object", "properties": {"limit": {"type": "integer", "minimum": 1, "maximum": 50}}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_quests",
+            "description": "Искать квесты по названию, описанию или названию главы. Возвращает ID, главу и исходные данные зависимостей. Для подробностей затем вызови get_quest_details.",
+            "parameters": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 50}}, "required": ["query"]},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_quest_details",
+            "description": "Получить полный квест по точному ID: глава, зависимости, связанные квесты, задачи, награды и исходные данные. Используй после поиска.",
+            "parameters": {"type": "object", "properties": {"quest_id": {"type": "string"}}, "required": ["quest_id"]},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_quest_progress",
+            "description": "Получить сохранённые наблюдения прогресса игрока или команды. Значения FTB пока считаются сырыми наблюдениями: не объявляй их завершёнными заданиями без проверки семантики.",
+            "parameters": {"type": "object", "properties": {"identifier": {"type": "string"}, "scope": {"type": "string", "enum": ["player", "team"]}, "limit": {"type": "integer", "minimum": 1, "maximum": 50}}, "required": ["identifier"]},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_player_notes",
+            "description": "Прочитать активные заметки Гайки о конкретном игроке.",
+            "parameters": {"type": "object", "properties": {"player": {"type": "string"}, "importance": {"type": "string", "enum": ["R", "M", "I"]}, "limit": {"type": "integer", "minimum": 1, "maximum": 50}}, "required": ["player"]},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "save_player_note",
+            "description": "Сохранить полезную долговременную заметку о конкретном игроке. Сохраняй только явно подтверждённые или явно обозначенные как наблюдение сведения; не сохраняй догадки, пароли, секреты или мимолётный чат. importance: I=важно, M=средне, R=обычно. note_type FACT=подтверждённый факт, S=наблюдение Гайки.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "player": {"type": "string"},
+                    "content": {"type": "string", "maxLength": 2000},
+                    "confidence": {"type": "integer", "minimum": 1, "maximum": 100},
+                    "importance": {"type": "string", "enum": ["R", "M", "I"]},
+                    "note_type": {"type": "string", "enum": ["FACT", "S"]},
+                    "evidence": {"type": "string", "maxLength": 1000},
+                },
+                "required": ["player", "content", "confidence", "importance"],
+            },
+        },
+    },
+]
+
+WORLD_TOOL_NAMES = {item["function"]["name"] for item in WORLD_TOOL_SPECS}
+TOOL_SPECS.extend(WORLD_TOOL_SPECS)
+
+
+def init_world_db():
+    from world_db import init_db
+    init_db()
+
+
+def player_context_for_chat(player):
+    """Small, read-only context for the player who sent the current message."""
+    import json
+    from world_db import get_player_context
+    try:
+        context = get_player_context(player)
+        if not context.get("found"):
+            return {"found": False, "player": player, "message": "Профиль этого игрока пока не найден в базе."}
+        return context
+    except Exception as exc:
+        return {"found": False, "player": player, "database_error": type(exc).__name__}
+
+
+def run_world_tool(name, args):
+    from world_db import (
+        get_player_profile, list_quest_chapters, search_quests, get_quest_details,
+        get_quest_progress, list_player_notes, save_player_note,
+    )
+    if name == "get_player_profile":
+        return get_player_profile(args["player"])
+    if name == "list_quest_chapters":
+        return list_quest_chapters(args.get("limit", 30))
+    if name == "search_quests":
+        return search_quests(args.get("query", ""), args.get("limit", 20))
+    if name == "get_quest_details":
+        return get_quest_details(args["quest_id"])
+    if name == "get_quest_progress":
+        return get_quest_progress(args["identifier"], args.get("scope", "player"), args.get("limit", 30))
+    if name == "list_player_notes":
+        return list_player_notes(args["player"], args.get("importance"), limit=args.get("limit", 20))
+    if name == "save_player_note":
+        return save_player_note(
+            args["player"], args["content"], args["confidence"], args["importance"],
+            args.get("note_type", "FACT"), evidence=args.get("evidence", ""),
+        )
+    return {"error": "unknown world database tool"}
