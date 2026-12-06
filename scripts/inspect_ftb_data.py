@@ -15,10 +15,7 @@ from collections import Counter
 from dotenv import load_dotenv
 import paramiko
 
-try:
-    import nbtlib
-except ImportError:
-    nbtlib = None
+from ftb_snbt import parse_snbt
 
 MAX_FILE_BYTES = 100_000
 MAX_FILES = 100
