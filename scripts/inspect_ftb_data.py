@@ -204,12 +204,8 @@ def main():
                     print("JSON parse error:", type(exc).__name__)
                 continue
             try:
-                if nbtlib is not None:
-                    parsed = nbtlib.parse_nbt(content)
-                    print("Parser: nbtlib")
-                else:
-                    parsed = Parser(content).parse()
-                    print("Parser: built-in lightweight parser")
+                parsed = parse_snbt(content)
+                print("Parser: FTB-compatible SNBT parser")
                 for line in inspect_node(parsed):
                     print(line)
             except Exception as exc:
