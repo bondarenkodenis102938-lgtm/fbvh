@@ -10,11 +10,17 @@ class QuestIndexTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.path = os.path.join(self.temp.name, "quest-index.sqlite")
+        self.old_db_path = os.environ.get("GAIKA_DB_PATH")
+        os.environ["GAIKA_DB_PATH"] = self.path
         world_db.init_db(self.path)
         with world_db.connect(self.path) as db:
             db.executescript(quest_index.SCHEMA)
 
     def tearDown(self):
+        if self.old_db_path is None:
+            os.environ.pop("GAIKA_DB_PATH", None)
+        else:
+            os.environ["GAIKA_DB_PATH"] = self.old_db_path
         self.temp.cleanup()
 
 
