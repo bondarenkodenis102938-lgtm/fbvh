@@ -311,13 +311,13 @@ def _short(r) -> dict:
 
 # ---------------------------------------------------------------- инструменты
 
-def get_player_stage(player: str) -> dict:
+def get_player_stage(player: str, scope: str = "combined") -> dict:
     with connect() as db:
         ensure_index(db)
-        p, scopes = _scopes(db, player)
+        p, personal, team, combined = _progress_maps(db, player)
         if not p:
             return {"found": False, "player": str(player)[:64]}
-        done = _done_map(db, scopes)
+        done, scope_name = _select_progress(personal, team, combined, scope)
         rows = db.execute("SELECT quest_id,chapter_name,chapter_order,tier_order,tier,title FROM qx_quest").fetchall()
         by_ch: dict[int, dict] = {}
         for r in rows:
@@ -347,36 +347,41 @@ def get_player_stage(player: str) -> dict:
             "by_chapter": [{k: c[k] for k in ("chapter", "tier", "done", "total", "percent")} for c in chapters],
             "recent_completed": recent_out,
             "summary": text,
-            "note": "Прогресс взят из FTB Quests: личный + командный. Закрыто = квест выполнен целиком.",
+            "progress_scope": scope_name,
+            "progress_breakdown": {
+                "personal_completed": len(personal), "team_completed": len(team),
+                "combined_completed": len(combined),
+            },
+            "note": "Личный и командный прогресс доступны раздельно; combined объединяет оба источника. Закрыто = квест выполнен целиком.",
         }
 
 
-def get_recent_quests(player: str, limit: int = 15) -> dict:
+def get_recent_quests(player: str, limit: int = 15, scope: str = "combined") -> dict:
     limit = max(1, min(int(limit), 40))
     with connect() as db:
         ensure_index(db)
-        p, scopes = _scopes(db, player)
+        p, personal, team, combined = _progress_maps(db, player)
         if not p:
             return {"found": False}
-        done = _done_map(db, scopes)
+        done, scope_name = _select_progress(personal, team, combined, scope)
         out = []
         for qid, ms in sorted(done.items(), key=lambda x: -x[1])[:limit]:
             r = db.execute("SELECT * FROM qx_quest WHERE quest_id=?", (qid,)).fetchone()
             if r:
                 out.append({**_short(r), "closed_at": _iso(ms)})
-        return {"found": True, "player": p["last_known_name"], "completed": out}
+        return {"found": True, "player": p["last_known_name"], "progress_scope": scope_name, "completed": out}
 
 
-def get_next_quests(player: str, chapter: str = "", limit: int = 10) -> dict:
+def get_next_quests(player: str, chapter: str = "", limit: int = 10, scope: str = "combined") -> dict:
     """Квесты, которые ещё не закрыты, а все их зависимости уже закрыты."""
     limit = max(1, min(int(limit), 30))
     with connect() as db:
         ensure_index(db)
-        p, scopes = _scopes(db, player)
+        p, personal, team, combined = _progress_maps(db, player)
         if not p:
             return {"found": False}
-        done = _done_map(db, scopes)
-        stage = get_player_stage(player).get("stage")
+        done, scope_name = _select_progress(personal, team, combined, scope)
+        stage = get_player_stage(player, scope_name).get("stage")
         stage_order = next((r["tier_order"] for r in db.execute(
             "SELECT DISTINCT tier,tier_order FROM qx_quest WHERE tier=?", (stage,))), None)
         available = []
@@ -405,12 +410,15 @@ def get_next_quests(player: str, chapter: str = "", limit: int = 10) -> dict:
                 "SELECT DISTINCT item_id FROM qx_item WHERE quest_id=? AND role='task' LIMIT 4", (q["quest_id"],))]
             result.append({**_short(q), "needs": key_items})
         return {"found": True, "player": p["last_known_name"], "current_stage": stage,
+                "progress_scope": scope_name,
+                "progress_breakdown": {"personal_completed": len(personal), "team_completed": len(team),
+                                       "combined_completed": len(combined)},
                 "available_total": sum(counts.values()), "available_by_chapter": counts, "quests": result}
 
 
 def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
                    chapter: str = "", tier: str = "", status: str = "",
-                   task_type: str = "") -> list[dict]:
+                   task_type: str = "", scope: str = "combined") -> list[dict]:
     """Поиск с независимыми фильтрами; status доступен только при переданном player."""
     limit = max(1, min(int(limit), 40))
     tokens = [t for t in re.split(r"[\s,]+", str(query).lower().strip()) if t][:6]
@@ -422,8 +430,8 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
         status = ""
     done = {}
     if player:
-        p, scopes = _scopes(db, player)
-        done = _done_map(db, scopes) if p else {}
+        p, personal, team, combined = _progress_maps(db, player)
+        done, _ = _select_progress(personal, team, combined, scope) if p else ({}, "combined")
     scored = []
     for q in db.execute("SELECT * FROM qx_quest ORDER BY chapter_order").fetchall():
         if chapter and chapter not in (q["chapter_name"] + " " + q["chapter_file"]).lower():
@@ -462,11 +470,12 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
 
 
 def search_quests(query: str = "", limit: int = 15, player: str = "", chapter: str = "",
-                  tier: str = "", status: str = "", task_type: str = "") -> list[dict]:
+                  tier: str = "", status: str = "", task_type: str = "",
+                  scope: str = "combined") -> list[dict]:
     """Поиск по тексту плюс фильтры по главе, этапу, статусу и типу задачи."""
     with connect() as db:
         ensure_index(db)
-        return _search_quests(db, query, limit, player, chapter, tier, status, task_type)
+        return _search_quests(db, query, limit, player, chapter, tier, status, task_type, scope)
 
 
 def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") -> dict:
