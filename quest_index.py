@@ -522,8 +522,31 @@ def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") 
                     raw = json.loads(r["raw_json"] or "{}")
                 except (TypeError, ValueError):
                     raw = {}
-                out.append({"id": r[id_col], "type": r[kind_col],
-                            "title": r["title"] if "title" in r.keys() else "", "data": raw})
+                entry = {"id": r[id_col], "type": r[kind_col],
+                         "title": r["title"] if "title" in r.keys() else "", "data": raw}
+                if player and table == "quest_tasks":
+                    observations = []
+                    scopes = [("personal", p["uuid"])] if p else []
+                    if p:
+                        scopes.extend(("team", x["team_id"]) for x in db.execute(
+                            "SELECT team_id FROM team_memberships WHERE player_uuid=? AND active=1",
+                            (p["uuid"],)))
+                    for scope_type, scope_id in scopes:
+                        observation = db.execute(
+                            """SELECT value_json,observed_at FROM progress_observations
+                               WHERE scope_type=? AND scope_id=? AND state_kind='task_progress'
+                                 AND object_id=? ORDER BY observed_at DESC LIMIT 1""",
+                            (("player" if scope_type == "personal" else "team"), scope_id, r[id_col]),
+                        ).fetchone()
+                        if observation:
+                            try:
+                                value = json.loads(observation["value_json"])
+                            except (TypeError, ValueError):
+                                value = observation["value_json"]
+                            observations.append({"scope": scope_type, "value": value,
+                                                 "observed_at": observation["observed_at"]})
+                    entry["progress_observations"] = observations
+                out.append(entry)
             return out
 
         task_rows = raw_entries("quest_tasks", "task_id", "task_type")
@@ -579,6 +602,10 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
             node = {"quest_id": current, "title": row["title"], "chapter": row["chapter_name"],
                     "tier": row["tier"], "url": "quest://" + current,
                     "done": current in done if player else None}
+            if player:
+                node["progress"] = {"personal_done": current in personal,
+                                    "team_done": current in team,
+                                    "combined_done": current in combined}
             nodes[current] = node
             relations = []
             if direction in ("both", "requires"):
