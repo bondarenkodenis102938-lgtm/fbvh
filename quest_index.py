@@ -322,10 +322,10 @@ def get_player_stage(player: str, scope: str = "combined") -> dict:
         if not p:
             return {"found": False, "player": str(player)[:64]}
         done, scope_name = _select_progress(personal, team, combined, scope)
-        rows = db.execute("SELECT quest_id,chapter_name,chapter_order,tier_order,tier,title FROM qx_quest").fetchall()
-        by_ch: dict[int, dict] = {}
+        rows = db.execute("SELECT quest_id,chapter_file,chapter_name,chapter_order,tier_order,tier,title FROM qx_quest").fetchall()
+        by_ch: dict[str, dict] = {}
         for r in rows:
-            c = by_ch.setdefault(r["chapter_order"], {"chapter": r["chapter_name"], "tier": r["tier"],
+            c = by_ch.setdefault(r["chapter_file"], {"chapter": r["chapter_name"], "tier": r["tier"],
                                                       "tier_order": r["tier_order"], "done": 0, "total": 0})
             c["total"] += 1
             c["done"] += r["quest_id"] in done
@@ -402,13 +402,13 @@ def get_next_quests(player: str, chapter: str = "", limit: int = 10, scope: str 
                     unresolved_dependencies.add(dep_id)
             if all(d in done for d in known_deps) and len(known_deps) == len(deps):
                 available.append(q)
-        counts: dict[str, int] = {}
-        for q in available:
-            counts[q["chapter_name"]] = counts.get(q["chapter_name"], 0) + 1
         needle = chapter.strip().lower()
         if needle:
             available = [q for q in available if needle in (q["chapter_name"] + " " + (q["tier"] or "") +
                                                             " " + q["chapter_file"]).lower()]
+        counts: dict[str, int] = {}
+        for q in available:
+            counts[q["chapter_name"]] = counts.get(q["chapter_name"], 0) + 1
 
         def rank(q):
             if q["tier_order"] is None or stage_order is None:
@@ -477,6 +477,7 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
         row["task_types"] = task_types
         if player:
             row["done"] = q["quest_id"] in done
+            row["progress_scope"] = _select_progress({}, {}, {}, scope)[1]
         out.append(row)
     return out
 
