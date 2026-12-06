@@ -82,7 +82,7 @@ def record_source(db, path, digest, size, mtime):
     )
 
 
-def sync_players(sftp, root, db):
+def sync_players(sftp, root, db, online_names=()):
     paths = remote_files(sftp, root, "world/ftbteams/player")
     now = int(time.time())
     for path, attr in paths:
@@ -94,7 +94,7 @@ def sync_players(sftp, root, db):
         db.execute(
             """INSERT INTO players(uuid,last_known_name,first_seen_at,last_seen_at,source)
                VALUES(?,?,?,?,?) ON CONFLICT(uuid) DO UPDATE SET
-               last_known_name=excluded.last_known_name,last_seen_at=excluded.last_seen_at,source=excluded.source""",
+               last_known_name=excluded.last_known_name,source=excluded.source""",
             (player_id,name,now,now,"ftb_teams"),
         )
         db.execute(
@@ -102,6 +102,8 @@ def sync_players(sftp, root, db):
                ON CONFLICT(player_uuid,name) DO UPDATE SET last_seen_at=excluded.last_seen_at""",
             (player_id,name,now,now),
         )
+        if name.lower() in {str(n).lower() for n in online_names}:
+            db.execute("UPDATE players SET last_seen_at=? WHERE uuid=?", (now,player_id))
         record_source(db,path,digest,size,attr.st_mtime)
     return len(paths)
 
@@ -236,7 +238,7 @@ def sync_progress(sftp, root, db):
     return imported
 
 
-def run_sync():
+def run_sync(online_names=(), online_player_count=0):
     host,user,password = os.getenv("SFTP_HOST"),os.getenv("SFTP_USER"),os.getenv("SFTP_PASSWORD")
     if not all((host,user,password)):
         raise RuntimeError("Missing SFTP_HOST / SFTP_USER / SFTP_PASSWORD in .env")
@@ -252,7 +254,7 @@ def run_sync():
                 (int(time.time()),"running"),
             ).lastrowid
             try:
-                player_count = sync_players(sftp,root,db)
+                player_count = sync_players(sftp,root,db,online_names)
                 team_count = sync_teams(sftp,root,db)
                 chapter_count = sync_chapters(sftp,root,db)
                 progress_count = sync_progress(sftp,root,db)
@@ -289,7 +291,10 @@ def online_count():
     match = ONLINE_RE.search(answer or "")
     if not match:
         raise ValueError("Unrecognized RCON list response; no sync is triggered")
-    return int(match.group(1)), answer
+    names = []
+    if ':' in (answer or ''):
+        names = [name.strip() for name in answer.split(':',1)[1].split(',') if name.strip()]
+    return int(match.group(1)), answer, names
 
 
 def main():
@@ -299,10 +304,10 @@ def main():
     print("Gaika collector started; interval=%ss; read-only SFTP" % interval,flush=True)
     while True:
         try:
-            count, detail = online_count()
+            count, detail, online_names = online_count()
             if count > 0:
                 print("Online players:",count,"— syncing",flush=True)
-                run_sync()
+                run_sync(online_names, count)
             else:
                 print("No players online — sync skipped; database preserved",flush=True)
         except KeyboardInterrupt:
