@@ -78,7 +78,7 @@ WORLD_DB_TOOL_SPECS = [
 TOOLS = [ANVIL_TOOL] + tools.TOOL_SPECS + WORLD_DB_TOOL_SPECS
 
 TRIGGER_RE = re.compile(r"^\s*(?:гайка|gaika)\b[\s,:.!?\-–—]*(.*)$", re.IGNORECASE | re.DOTALL)
-LOG_CHAT_RE = re.compile(r"^\[\d\d:\d\d:\d\d\] \[[^\]]*/INFO\] \[[^\]]*\]: <([^>\s]+)> (.*)$")
+LOG_CHAT_RE = re.compile(r"^\[\d\d:\d\d:\d\d\] \[[^\]]*/INFO\] \[[^\]]*\]: (?:\[Not Secure\]\s*)?<([^>\s]+)> (.*)$")
 TEST_CHAT_RE = re.compile(r"^<([^>\s]+)>\s+(.*)$")
 THANKS_RE = re.compile(r"^(?:большое\s+)?(?:спасибо|спс|благодарю|thanks|thx)\b", re.IGNORECASE)
 RESET_RE = re.compile(r"^(?:сброс|забудь|очисти|reset)\b", re.IGNORECASE)
