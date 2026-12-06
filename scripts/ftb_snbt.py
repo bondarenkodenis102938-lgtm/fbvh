@@ -93,7 +93,7 @@ class _Parser:
             return False
         if _INTEGER_RE.fullmatch(token):
             suffix = token[-1:].lower()
-            number = token[:-1] if suffix in "bsl" else token
+            number = token[:-1] if suffix and suffix in "bsl" else token
             try:
                 return int(number)
             except ValueError:
@@ -101,7 +101,7 @@ class _Parser:
         match = _NUMBER_RE.fullmatch(token)
         if match:
             suffix = token[-1:].lower()
-            number = token[:-1] if suffix in "bs lfd".replace(" ", "") else token
+            number = token[:-1] if suffix and suffix in "bslfd" else token
             try:
                 if suffix in ("f", "d") or any(c in number.lower() for c in ".e"):
                     return float(number)
