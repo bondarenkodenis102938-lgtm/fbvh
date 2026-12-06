@@ -35,7 +35,7 @@ def list_dir(sftp: paramiko.SFTPClient, path: str, limit: int = 100) -> None:
         print("(empty)")
         return
 
-    entries.sort(key=lambda item: (not paramiko.SFTPAttributes.st_mode.__class__ if False else item.filename.lower()))
+    entries.sort(key=lambda item: item.filename.lower())
     for item in entries[:limit]:
         kind = "DIR " if item.st_mode is not None and (item.st_mode & 0o170000) == 0o040000 else "FILE"
         size = "" if kind == "DIR " else f"  {item.st_size} bytes"
