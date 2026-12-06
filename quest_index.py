@@ -656,7 +656,7 @@ def list_quest_chapters(player: str = "", scope: str = "combined") -> list[dict]
             completed = sum(qid in done for qid in quest_ids)
             item = {"chapter_file": row["chapter_file"], "chapter": row["chapter"],
                     "tier": row["tier"], "quests": row["quests"]}
-            if player:
+            if p:
                 item.update({"completed": completed, "remaining": row["quests"] - completed,
                              "percent": round(100 * completed / row["quests"]) if row["quests"] else 0,
                              "progress_scope": scope_name})
