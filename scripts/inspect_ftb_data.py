@@ -3,6 +3,9 @@
 
 Run from the Gaika project root. Reads selected small text files into memory only;
 does not write to the server or save/download remote files.
+
+The report is structural only: scalar values, chat/message history, player names,
+UUIDs, and opaque FTB IDs are never printed.
 """
 from __future__ import annotations
 
@@ -11,6 +14,7 @@ import os
 import re
 import stat
 from collections import Counter
+
 from dotenv import load_dotenv
 import paramiko
 
@@ -20,57 +24,70 @@ MAX_FILE_BYTES = 100_000
 MAX_FILES = 100
 MAX_DEPTH = 7
 UUID_RE = re.compile(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b")
-SENSITIVE_KEY_RE = re.compile(r"(uuid|player|owner|name|member|user|team.?id)", re.I)
+OPAQUE_ID_RE = re.compile(r"(?i)(?<![0-9a-f])[0-9a-f]{16,32}(?![0-9a-f])")
+SENSITIVE_KEY_RE = re.compile(
+    r"(uuid|player|owner|name|member|user|team.?id|message|history|"
+    r"chat|text|content|display|from|sender|recipient)",
+    re.I,
+)
 
-def clean_scalar(value, key=""):
-    if isinstance(value, (dict, list)):
-        return None
-    s = str(value)
-    if SENSITIVE_KEY_RE.search(key):
-        return "<redacted>"
-    s = UUID_RE.sub("<UUID>", s)
-    if len(s) > 90:
-        s = s[:87] + "..."
-    return s
+
+def safe_identifier(value):
+    """Hide UUIDs and opaque FTB IDs wherever they occur in paths or keys."""
+    value = UUID_RE.sub("<UUID>", str(value))
+    return OPAQUE_ID_RE.sub("<ID>", value)
+
+
+def safe_path(path):
+    return safe_identifier(path)
+
 
 def inspect_node(node, path="$", depth=0, key=""):
+    """Emit structure and types only; never emit scalar values."""
     rows = []
     if isinstance(node, dict):
         rows.append(f"{path}: compound ({len(node)} keys)")
         if depth >= MAX_DEPTH:
             return rows
-        for k, v in list(node.items())[:250]:
-            safe_k = UUID_RE.sub("<UUID>", str(k))
-            child = f"{path}.{safe_k}"
-            if isinstance(v, dict):
-                rows.extend(inspect_node(v, child, depth + 1, str(k)))
-            elif isinstance(v, list):
-                rows.append(f"{child}: list ({len(v)} items)")
-                if v and depth < MAX_DEPTH:
-                    counts = Counter(type(x).__name__ for x in v)
+        for raw_key, value in list(node.items())[:250]:
+            original_key = str(raw_key)
+            display_key = safe_identifier(original_key)
+            child = f"{path}.{display_key}"
+
+            # Do not inspect potentially private message or identity subtrees.
+            if SENSITIVE_KEY_RE.search(original_key):
+                kind = "compound" if isinstance(value, dict) else "list" if isinstance(value, list) else type(value).__name__
+                count = f" ({len(value)} entries)" if isinstance(value, (dict, list)) else ""
+                rows.append(f"{child}: <redacted {kind}{count}>")
+                continue
+
+            if isinstance(value, dict):
+                rows.extend(inspect_node(value, child, depth + 1, original_key))
+            elif isinstance(value, list):
+                rows.append(f"{child}: list ({len(value)} items)")
+                if value and depth < MAX_DEPTH:
+                    counts = Counter(type(item).__name__ for item in value)
                     rows.append(f"{child} item types: {dict(counts)}")
-                    if isinstance(v[0], dict):
-                        rows.extend(inspect_node(v[0], child + "[0]", depth + 1, str(k)))
-                    elif not SENSITIVE_KEY_RE.search(str(k)):
-                        rows.append(f"{child}[0] sample: {clean_scalar(v[0], str(k))}")
+                    if isinstance(value[0], dict):
+                        rows.extend(inspect_node(value[0], child + "[0]", depth + 1, original_key))
+                    else:
+                        rows.append(f"{child}[0]: {type(value[0]).__name__} (value hidden)")
             else:
-                sample = clean_scalar(v, str(k))
-                rows.append(f"{child}: {sample}")
+                rows.append(f"{child}: {type(value).__name__} (value hidden)")
     elif isinstance(node, list):
         rows.append(f"{path}: list ({len(node)} items)")
     else:
-        rows.append(f"{path}: {clean_scalar(node, key)}")
+        rows.append(f"{path}: {type(node).__name__} (value hidden)")
     return rows
 
-def safe_path(path):
-    return UUID_RE.sub("<UUID>", path)
 
 def read_remote(sftp, path):
-    with sftp.open(path, "rb") as f:
-        data = f.read(MAX_FILE_BYTES + 1)
+    with sftp.open(path, "rb") as remote_file:
+        data = remote_file.read(MAX_FILE_BYTES + 1)
     if len(data) > MAX_FILE_BYTES:
         return None, f"skipped: exceeds {MAX_FILE_BYTES} bytes"
     return data.decode("utf-8", "replace"), None
+
 
 def main():
     load_dotenv()
@@ -87,16 +104,18 @@ def main():
         transport.connect(username=user, password=password)
         sftp = paramiko.SFTPClient.from_transport(transport)
         targets = []
+
         def walk(relative_folder, max_depth=5):
             base = f"{root}/{relative_folder}"
             found = []
+
             def visit(remote_dir, depth):
                 if depth > max_depth:
                     return
                 try:
                     entries = sftp.listdir_attr(remote_dir)
                 except IOError as exc:
-                    print(f"UNAVAILABLE {safe_path(remote_dir)}: {exc}")
+                    print(f"UNAVAILABLE {safe_path(remote_dir)}: {type(exc).__name__}")
                     return
                 for entry in entries:
                     remote = f"{remote_dir}/{entry.filename}"
@@ -104,18 +123,26 @@ def main():
                         visit(remote, depth + 1)
                     elif entry.filename.lower().endswith((".snbt", ".json")):
                         found.append((relative_folder, remote, entry.st_size or 0))
+
             visit(base, 0)
             return found
 
-        for folder in ("world/ftbquests", "world/ftbteams", "config/ftbquests/quests", "world/advancements"):
+        for folder in (
+            "world/ftbquests",
+            "world/ftbteams",
+            "config/ftbquests/quests",
+            "world/advancements",
+        ):
             targets.extend(walk(folder))
 
-        targets.sort(key=lambda x: (x[0], x[2], x[1]))
+        targets.sort(key=lambda item: (item[0], item[2], item[1]))
         print("READ-ONLY FTB DATA INSPECTION")
         print("Remote files are read into memory only; no server writes or local downloads.")
-        print("UUIDs and identity-related fields are redacted. Scalar samples are limited.")
+        print("PRIVACY MODE: scalar values, chat history, player identities, UUIDs, and opaque IDs are hidden.")
+
         for group, path, size in targets[:MAX_FILES]:
-            print(f"\n### {group}/{safe_path(path.rsplit('/', 1)[-1])} ({size} bytes)")
+            filename = safe_path(path.rsplit("/", 1)[-1])
+            print(f"\n### {group}/{filename} ({size} bytes)")
             if size > MAX_FILE_BYTES:
                 print(f"SKIPPED: larger than {MAX_FILE_BYTES} bytes")
                 continue
@@ -126,12 +153,11 @@ def main():
             if path.lower().endswith(".json"):
                 try:
                     data = json.loads(content)
-                    print("JSON root:", type(data).__name__)
+                    print("JSON root type:", type(data).__name__)
                     if isinstance(data, dict):
-                        print("Top-level keys:", ", ".join(sorted(data.keys())[:80]) or "(none)")
+                        print("Top-level key count:", len(data))
+                    elif isinstance(data, list):
                         print("Top-level entry count:", len(data))
-                    else:
-                        print("Entry count:", len(data) if hasattr(data, "__len__") else "n/a")
                 except Exception as exc:
                     print("JSON parse error:", type(exc).__name__)
                 continue
@@ -141,15 +167,18 @@ def main():
                 for line in inspect_node(parsed):
                     print(line)
             except Exception as exc:
-                print("SNBT structural parse failed:", type(exc).__name__, str(exc)[:160])
-                # Fallback: show key names only, never raw values.
+                print("SNBT structural parse failed:", type(exc).__name__)
+                # Fallback exposes key names only, after identifier sanitization.
                 keys = re.findall(r'(?m)(?:^|[{,\s])([A-Za-z0-9_.+-]+)\s*:', content)
-                print("Detected keys:", ", ".join(dict.fromkeys(keys[:100])) or "(none)")
+                safe_keys = [safe_identifier(key) for key in dict.fromkeys(keys[:100])]
+                print("Detected key names:", ", ".join(safe_keys) or "(none)")
+
         if len(targets) > MAX_FILES:
             print(f"\nNOTE: inspected first {MAX_FILES} of {len(targets)} candidate files.")
         sftp.close()
     finally:
         transport.close()
+
 
 if __name__ == "__main__":
     main()
