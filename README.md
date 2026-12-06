@@ -48,3 +48,8 @@ python -m py_compile world_db.py collector.py gaika.py
 ~~~
 
 Implementation notes and current data limitations: [Database and Collector MVP](docs/architecture/database-collector-mvp.md).
+
+
+## Quest graph and navigation
+
+The next quest-database milestone is specified in [Quest Graph and Navigation](docs/architecture/quest-graph-and-navigation.md). It separates chapter membership, prerequisite dependencies, visual links, layout metadata and player/team progress. The current MVP stores raw dependency arrays but does not yet expose a validated quest tree or completion-aware route planner.
