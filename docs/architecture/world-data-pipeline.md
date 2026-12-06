@@ -388,3 +388,52 @@ The first run's lightweight SNBT parser failed on all inspected SNBT files. Ther
 - use `nbtlib.parse_nbt` when the dependency is installed, retaining the lightweight parser as fallback.
 
 Install updated dependencies with `pip install -r requirements.txt`, then rerun `python scripts/inspect_ftb_data.py`. Do not infer player identity, quest completion, or team ownership until the parser output is validated and cross-checked.
+
+
+## Confirmed FTB SNBT syntax and parser finding (2026-12-06)
+
+A read-only sample was fetched from `config/ftbquests/quests/chapters/queststfg.snbt` (first 1,000 characters only; no player save data). The sample begins with a compound whose fields are separated by newlines and whitespace, not commas:
+
+```snbt
+{
+    default_hide_dependency_lines: false
+    default_quest_shape: ""
+    disable_toast: true
+    filename: "queststfg"
+    group: ""
+    icon: "tfg:terra_firma_greg"
+    id: "..."
+    quests: [
+        {
+            can_repeat: false
+            description: ["..."]
+            icon: "..."
+            id: "..."
+            shape: "gear"
+            size: 4.0d
+            title: "..."
+        }
+    ]
+}
+```
+
+This is FTB's extended SNBT dialect, not the comma-delimited form expected by the generic `nbtlib.parse_nbt` parser. FTB documents that its SNBT supports multiline structures and does not require commas between fields in multiline objects/lists: https://docs.feed-the-beast.com/mod-docs/1.21.1/mods/technical/SNBT/. The FTB format reference also documents newline-separated fields and list entries: https://github.com/ParticleG/ftb-quests/blob/master/references/snbt-format.md.
+
+Consequences:
+- The `nbtlib` parse errors such as `Expected comma` are an incompatibility with the FTB dialect, not evidence that the remote files are corrupt.
+- Do not use `nbtlib.parse_nbt` as the parser for these FTB-generated files.
+- Implement or adopt a parser that explicitly supports FTB SNBT: newline-separated compound fields and list entries, nested structures, quoted/unquoted strings, escaped strings, typed numeric suffixes (for example `d`), and inline comma-separated structures where present.
+- Do not apply a global text replacement that inserts commas; it would corrupt nested values and quoted strings.
+- The observed chapter sample confirms that chapter files contain a `quests` list, and that quest objects can contain `id`, `title`, `description`, `dependencies`, `tasks`, and `rewards` fields. The complete task/reward schema and localization behavior still require structured parsing and validation.
+- The observed 16-character hexadecimal keys in world progress files remain unidentified until a valid FTB SNBT parse maps their values and relationships.
+
+The user's second read-only command also confirmed that the chapter sample is located at `config/ftbquests/quests/chapters/queststfg.snbt` (not directly under `config/ftbquests/quests/`).
+
+### Revised parser phase
+
+Before implementing the production collector:
+1. Replace the generic SNBT parser path with an FTB-SNBT-compatible parser.
+2. Add sanitized fixtures from one chapter, one progress file, one party file, and one player file.
+3. Test nested compounds/lists, newline separators, inline compounds, quoted strings, escaped characters, and typed numbers.
+4. Only after successful parsing, determine whether each progress file is player-scoped or team-scoped and map opaque IDs to quest/task definitions.
+5. Verify completion state against the in-game quest book before treating parsed values as authoritative progress.
