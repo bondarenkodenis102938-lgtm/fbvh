@@ -1,42 +1,53 @@
 #!/usr/bin/env python3
 """Read-only inventory of useful Minecraft server files over SFTP.
 
-This script lists remote paths and metadata only. It never downloads file
-contents and never writes, renames, or deletes anything on the server.
+Lists remote paths and metadata only. Never downloads file contents and never
+writes, renames, or deletes anything on the server.
 """
 from __future__ import annotations
 
 import os
 import posixpath
 import stat
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import paramiko
 from dotenv import load_dotenv
 
-MAX_DEPTH = 7
-MAX_FILES = 3000
-MAX_DIRECTORIES = 1500
-MAX_ENTRIES_PER_DIRECTORY = 2000
+MAX_DEPTH = 8
+MAX_FILES = 5000
+MAX_DIRECTORIES = 2000
+MAX_ENTRIES_PER_DIRECTORY = 3000
 
-# Large/generated data that is not needed for a source inventory.
+# Large/generated data that is not useful for a source inventory.
 SKIP_DIR_NAMES = {
     ".git", ".venv", "venv", "__pycache__", "logs", "crash-reports",
     "backups", "backup", "region", "entities", "poi", "cache",
+    "sounds", "textures", "models", "shaders", "font", "particles",
 }
 SKIP_FILE_NAMES = {".env", ".env.local", ".env.production"}
+
+# Lower number = inspect earlier. This prevents resource-pack assets from
+# consuming the file limit before gameplay data is inventoried.
+PRIORITY_DIRS = {
+    "world": 0, "config": 1, "defaultconfigs": 2, "mods": 3,
+    "kubejs": 4, "datapacks": 5, "scripts": 6, "crafttweaker": 7,
+    "ftbquests": 0, "ftbteams": 0, "resourcepacks": 20, "tacz": 15,
+}
+
 CATEGORY_RULES = (
     ("FTB Quests", ("ftbquests",)),
     ("FTB Teams / игроки", ("ftbteams",)),
-    ("Рецепты / datapacks", ("datapacks", "kubejs", "crafttweaker", "scripts")),
-    ("Моды и библиотеки", ("mods/",)),
-    ("Конфигурация", ("config/", "defaultconfigs/")),
-    ("Ресурспаки и переводы", ("resourcepacks", "assets/", "lang/")),
-    ("Достижения и статистика", ("advancements", "stats/")),
-    ("Мир / измерения (только метаданные)", ("world/", "dimensions/")),
+    ("Рецепты / datapacks", ("/datapacks/", "/kubejs/data/", "/kubejs/server_scripts/", "/kubejs/startup_scripts/", "/crafttweaker/", "/scripts/")),
+    ("Моды и библиотеки", ("/mods/",)),
+    ("Конфигурация", ("/config/", "/defaultconfigs/")),
+    ("Ресурспаки и переводы", ("resourcepacks", "/assets/", "/lang/")),
+    ("Достижения и статистика", ("/advancements/", "/stats/")),
+    ("Мир / измерения (только метаданные)", ("/world/", "/dimensions/")),
 )
+
 
 def classify(path: str) -> str:
     lower = path.lower().replace("\\", "/")
@@ -46,13 +57,21 @@ def classify(path: str) -> str:
     suffix = Path(lower).suffix or "(без расширения)"
     return "Прочее " + suffix
 
+
 def fmt_time(timestamp) -> str:
     if not timestamp:
         return "—"
     return datetime.fromtimestamp(timestamp, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
+
 def md_escape(value) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def dir_priority(path: str) -> tuple[int, str]:
+    name = posixpath.basename(path).lower()
+    return PRIORITY_DIRS.get(name, 10), path.lower()
+
 
 def audit(sftp, root: str):
     files = []
@@ -78,6 +97,7 @@ def audit(sftp, root: str):
             entries = entries[:MAX_ENTRIES_PER_DIRECTORY]
             truncated = True
 
+        child_dirs = []
         for entry in entries:
             name = entry.filename
             if name in {".", ".."} or name in SKIP_FILE_NAMES:
@@ -85,13 +105,12 @@ def audit(sftp, root: str):
             remote_path = posixpath.join(folder, name)
             mode = entry.st_mode or 0
 
-            # Do not follow symlinks.
             if stat.S_ISLNK(mode):
                 continue
             if stat.S_ISDIR(mode):
                 directories.append(remote_path)
                 if name.lower() not in SKIP_DIR_NAMES and depth < MAX_DEPTH:
-                    stack.append((remote_path, depth + 1))
+                    child_dirs.append((remote_path, depth + 1))
                 elif depth >= MAX_DEPTH:
                     truncated = True
                 continue
@@ -106,7 +125,12 @@ def audit(sftp, root: str):
                     truncated = True
                     break
 
+        # Stack is LIFO: append low-priority directories first so important
+        # game-data folders are popped and inspected first.
+        stack.extend(sorted(child_dirs, key=dir_priority, reverse=True))
+
     return files, directories, errors, visited_dirs, truncated
+
 
 def write_report(files, directories, errors, visited_dirs, truncated, root):
     report_dir = Path("reports")
@@ -118,8 +142,7 @@ def write_report(files, directories, errors, visited_dirs, truncated, root):
         Path(item["path"]).suffix.lower() or "(без расширения)" for item in files
     )
     lines = [
-        "# Аудит источников Minecraft-сервера",
-        "",
+        "# Аудит источников Minecraft-сервера", "",
         f"- Дата аудита: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
         f"- SFTP root: `{root}`",
         "- Режим: только список путей и метаданных; содержимое файлов не скачивалось.",
@@ -129,11 +152,8 @@ def write_report(files, directories, errors, visited_dirs, truncated, root):
         f"- Найдено каталогов: {len(directories)}",
         f"- Ошибок доступа к каталогам: {len(errors)}",
         f"- Достигнут лимит обхода: {'ДА — аудит может быть неполным' if truncated else 'нет'}",
-        "",
-        "## Сводка по категориям",
-        "",
-        "| Категория | Файлов |",
-        "|---|---:|",
+        "", "## Сводка по категориям", "",
+        "| Категория | Файлов |", "|---|---:|",
     ]
     for category, count in sorted(category_counts.items()):
         lines.append(f"| {md_escape(category)} | {count} |")
@@ -153,6 +173,10 @@ def write_report(files, directories, errors, visited_dirs, truncated, root):
             f"{item['size']} | {fmt_time(item['mtime'])} |"
         )
 
+    lines += ["", "## Обнаруженные каталоги", ""]
+    for folder in sorted(directories, key=str.lower):
+        lines.append(f"- `{md_escape(folder)}`")
+
     lines += ["", "## Каталоги, к которым нет доступа", ""]
     if errors:
         for folder, error in errors:
@@ -164,14 +188,15 @@ def write_report(files, directories, errors, visited_dirs, truncated, root):
         "", "## Ограничения и безопасность", "",
         "- Скрипт не читает содержимое удалённых файлов.",
         "- Скрипт не скачивает JAR, мир, чанки, playerdata или логи.",
-        "- Каталоги с большими данными мира (region/entities/poi), логи и резервные копии пропускаются.",
+        "- Каталоги с большими данными мира (region/entities/poi), логи, резервные копии, звуки, текстуры и модели пропускаются.",
         "- Символические ссылки не обходятся.",
-        "- Если указан лимит обхода, нужно повторить аудит с более точечными каталогами.",
+        "- Если указан лимит обхода, аудит может быть неполным.",
         "- Наличие файла ещё не означает, что его формат уже разобран или что данные доступны для импорта.",
         "",
     ]
     output.write_text("\n".join(lines), encoding="utf-8")
     return output
+
 
 def main():
     load_dotenv()
@@ -201,6 +226,7 @@ def main():
     print("Directory access errors:", len(errors))
     print("Traversal capped:", "YES" if truncated else "NO")
     print("Local report:", output.as_posix())
+
 
 if __name__ == "__main__":
     main()
