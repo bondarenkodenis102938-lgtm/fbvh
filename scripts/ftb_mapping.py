@@ -73,21 +73,24 @@ def analyze_progress(progress_files, player_records, party_records, definitions)
         if rid:
             parties[rid] = record
 
-    party_memberships = 0
     players_in_party = set()
+    party_owner_matches = 0
     for party in parties.values():
         ranks = party.get("ranks")
         for member_id in _keys(ranks):
             member = _uuid(member_id)
             if member in players:
                 players_in_party.add(member)
-    party_memberships = len(players_in_party)
+        owner = _uuid(party.get("owner"))
+        if owner in players:
+            party_owner_matches += 1
 
     quest_ids = definitions["quest_ids"]
     task_ids = definitions["task_ids"]
     rows = []
     for progress in progress_files:
         raw_uuid = _uuid(progress.get("uuid"))
+        filename_uuid = _uuid(progress.get("_source_filename_uuid"))
         player_match = raw_uuid in players if raw_uuid else False
         party_match = raw_uuid in parties if raw_uuid else False
         if player_match and party_match:
@@ -104,9 +107,16 @@ def analyze_progress(progress_files, player_records, party_records, definitions)
         task_progress = _keys(progress.get("task_progress"))
         claimed = progress.get("claimed_rewards")
         claimed_keys = _keys(claimed)
+        claimed_quest_matches = sum(
+            1 for key in claimed_keys
+            if key in quest_ids or (isinstance(key, str) and key.split(":", 1)[0] in quest_ids)
+        )
         rows.append({
             "scope": scope,
             "uuid_present": raw_uuid is not None,
+            "filename_uuid_matches_internal_uuid": (
+                filename_uuid == raw_uuid if filename_uuid and raw_uuid else None
+            ),
             "completed_keys": len(completed),
             "completed_quest_matches": len(completed & quest_ids),
             "started_keys": len(started),
@@ -114,12 +124,14 @@ def analyze_progress(progress_files, player_records, party_records, definitions)
             "task_progress_keys": len(task_progress),
             "task_progress_task_matches": len(task_progress & task_ids),
             "claimed_reward_outer_keys": len(claimed_keys),
+            "claimed_reward_quest_matches": claimed_quest_matches,
         })
 
     return {
         "players": len(players),
         "parties": len(parties),
-        "players_found_in_party_ranks": party_memberships,
+        "players_found_in_party_ranks": len(players_in_party),
+        "party_owner_matches_player_records": party_owner_matches,
         "definitions": {
             key: value for key, value in definitions.items()
             if key not in ("quest_ids", "task_ids")
