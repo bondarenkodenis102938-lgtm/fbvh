@@ -209,3 +209,35 @@ The model should not be allowed to write to world_state.sqlite. Notes are separa
 - Gaika answers progress questions from SQLite without SFTP access.
 - Gaika can save a concise note without changing authoritative world data.
 - The system works with the LLM API offline (collector still syncs).
+
+
+## Confirmed ServerSpark SFTP discovery (2026-12-06)
+
+The user ran a read-only SFTP listing from the project environment. The following facts are confirmed and should be reused rather than asking the user to rerun the discovery command:
+
+- SFTP connection and authentication succeeded.
+- SFTP-visible server root contains a directory named `world`.
+- SFTP-visible server root contains `server.properties`.
+- `server.properties` reports `level-name=world`.
+- Therefore the configured world directory is `world/` relative to this SFTP root.
+
+The root listing also showed these relevant entries:
+- `usercache.json`
+- `usernamecache.json`
+- `config/`
+- `mods/`
+- `kubejs/`
+- `patchouli_books/`
+- `logs/`
+- `backups/`
+
+The following paths are now the next discovery targets (not yet confirmed to exist):
+- `world/advancements/`
+- `world/ftbquests/`
+- `world/data/` (inspect for team/player data only if relevant)
+- `config/ftbquests/` and other FTB-related config directories
+- installed FTB Quests / FTB Teams mod jar names and versions under `mods/`
+
+Important: the root listing alone does **not** establish the exact FTB Quests progress file layout, team ownership format, or whether the expected directories exist. The next collector discovery step should list and inspect these paths read-only, without asking the user to repeat the already successful root listing or `server.properties` query.
+
+Do not store or commit SFTP hostnames, usernames, passwords, API keys, player UUIDs, or the full private server listing. The confirmed relative world path `world/` is safe project configuration metadata.
