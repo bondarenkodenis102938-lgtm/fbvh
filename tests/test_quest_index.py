@@ -94,7 +94,6 @@ class QuestIndexTests(unittest.TestCase):
                     ) VALUES(?,?,?,?,?,?,?,?)""",
                     (scope_type, scope_id, "completed", quest_id, "quest", "123000", "test.snbt", 1),
                 )
-            personal = quest_index.get_player_stage("TestPlayer", "personal") if False else None
             p, personal_map, team_map, combined_map = quest_index._progress_maps(db, "TestPlayer")
         self.assertIn("q1", personal_map)
         self.assertNotIn("q2", personal_map)
@@ -106,7 +105,7 @@ class QuestIndexTests(unittest.TestCase):
         self._seed_quests()
         with world_db.connect(self.path) as db:
             db.execute("INSERT INTO qx_dep(quest_id,dep_id) VALUES(?,?)", ("q2", "q1"))
-            result = quest_index.get_quest_tree("q1", max_depth=3)
+        result = quest_index.get_quest_tree("q1", max_depth=3)
         self.assertTrue(result["found"])
         self.assertEqual({n["quest_id"] for n in result["nodes"]}, {"q1", "q2"})
         self.assertIn({"from": "q1", "to": "q2", "type": "unlocks"}, result["edges"])
