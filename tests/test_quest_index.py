@@ -124,7 +124,7 @@ class QuestIndexTests(unittest.TestCase):
                 "INSERT INTO quest_rewards(reward_id,quest_id,reward_type,raw_json,updated_at) VALUES(?,?,?,?,?)",
                 ("r1", "q1", "item", '{"item":{"id":"minecraft:iron_ingot","Count":4}}', 1),
             )
-            result = quest_index.get_quest_details("q1")
+        result = quest_index.get_quest_details("q1")
         self.assertEqual(result["tasks"][0]["type"], "item")
         self.assertIn("data", result["tasks"][0])
         self.assertEqual(result["rewards"][0]["type"], "item")
