@@ -122,6 +122,7 @@ def sync_teams(sftp, root, db):
                ON CONFLICT(team_id) DO UPDATE SET display_name=excluded.display_name,updated_at=excluded.updated_at""",
             (team_id,display,"ftb_teams",now),
         )
+        db.execute("UPDATE team_memberships SET active=0 WHERE team_id=?", (team_id,))
         ranks = data.get("ranks") if isinstance(data.get("ranks"),dict) else {}
         members = {valid_uuid(k) for k in ranks}
         owner = valid_uuid(data.get("owner"))
