@@ -17,7 +17,12 @@ from collections import Counter
 import paramiko
 from dotenv import load_dotenv
 
-from ftb_snbt import parse_snbt
+try:
+    # Package import: used by unittest and `python -m`.
+    from .ftb_snbt import parse_snbt
+except ImportError:
+    # Direct script execution: `python scripts/inspect_ftb_progress_semantics.py`.
+    from ftb_snbt import parse_snbt
 
 MAX_FILE_BYTES = 100_000
 MAX_FILES_PER_GROUP = 100
