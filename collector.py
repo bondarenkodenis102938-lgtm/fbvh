@@ -95,7 +95,7 @@ def sync_players(sftp, root, db, online_names=()):
             """INSERT INTO players(uuid,last_known_name,first_seen_at,last_seen_at,source)
                VALUES(?,?,?,?,?) ON CONFLICT(uuid) DO UPDATE SET
                last_known_name=excluded.last_known_name,source=excluded.source""",
-            (player_id,name,now,now,"ftb_teams"),
+            (player_id,name,now,0,"ftb_teams"),
         )
         db.execute(
             """INSERT INTO player_names(player_uuid,name,first_seen_at,last_seen_at) VALUES(?,?,?,?)
