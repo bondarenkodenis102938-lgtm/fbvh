@@ -12,7 +12,7 @@ import uuid
 from contextlib import contextmanager
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.getenv("GAIKA_DB_PATH", os.path.join(BASE_DIR, "data", "gaika_world.sqlite"))
+DEFAULT_DB_PATH = os.path.join(BASE_DIR, "data", "gaika_world.sqlite")
 SCHEMA_VERSION = 1
 
 SCHEMA = """
@@ -154,7 +154,7 @@ CREATE TABLE IF NOT EXISTS sync_errors (
 
 @contextmanager
 def connect(db_path: str | None = None):
-    path = db_path or DB_PATH
+    path = db_path or os.getenv("GAIKA_DB_PATH", DEFAULT_DB_PATH)
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     conn = sqlite3.connect(path, timeout=15)
     conn.row_factory = sqlite3.Row
