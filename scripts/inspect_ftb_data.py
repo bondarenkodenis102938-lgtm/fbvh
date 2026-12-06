@@ -153,22 +153,28 @@ def main():
         transport.connect(username=user, password=password)
         sftp = paramiko.SFTPClient.from_transport(transport)
         targets = []
-        for folder in ("world/ftbquests", "world/ftbteams", "config/ftbquests/quests"):
-            try:
-                for entry in sftp.listdir_attr(f"{root}/{folder}"):
-                    remote = f"{root}/{folder}/{entry.filename}"
-                    if entry.st_mode is not None and not stat.S_ISDIR(entry.st_mode):
-                        if entry.filename.lower().endswith((".snbt", ".json")):
-                            targets.append((folder, remote, entry.st_size or 0))
-            except IOError as exc:
-                print(f"UNAVAILABLE {folder}: {exc}")
-        try:
-            folder = f"{root}/world/advancements"
-            for entry in sftp.listdir_attr(folder):
-                if entry.filename.lower().endswith(".json"):
-                    targets.append(("world/advancements", f"{folder}/{entry.filename}", entry.st_size or 0))
-        except IOError as exc:
-            print(f"UNAVAILABLE world/advancements: {exc}")
+        def walk(relative_folder, max_depth=5):
+            base = f"{root}/{relative_folder}"
+            found = []
+            def visit(remote_dir, depth):
+                if depth > max_depth:
+                    return
+                try:
+                    entries = sftp.listdir_attr(remote_dir)
+                except IOError as exc:
+                    print(f"UNAVAILABLE {safe_path(remote_dir)}: {exc}")
+                    return
+                for entry in entries:
+                    remote = f"{remote_dir}/{entry.filename}"
+                    if entry.st_mode is not None and stat.S_ISDIR(entry.st_mode):
+                        visit(remote, depth + 1)
+                    elif entry.filename.lower().endswith((".snbt", ".json")):
+                        found.append((relative_folder, remote, entry.st_size or 0))
+            visit(base, 0)
+            return found
+
+        for folder in ("world/ftbquests", "world/ftbteams", "config/ftbquests/quests", "world/advancements"):
+            targets.extend(walk(folder))
 
         targets.sort(key=lambda x: (x[0], x[2], x[1]))
         print("READ-ONLY FTB DATA INSPECTION")
