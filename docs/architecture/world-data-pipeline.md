@@ -241,3 +241,44 @@ The following paths are now the next discovery targets (not yet confirmed to exi
 Important: the root listing alone does **not** establish the exact FTB Quests progress file layout, team ownership format, or whether the expected directories exist. The next collector discovery step should list and inspect these paths read-only, without asking the user to repeat the already successful root listing or `server.properties` query.
 
 Do not store or commit SFTP hostnames, usernames, passwords, API keys, player UUIDs, or the full private server listing. The confirmed relative world path `world/` is safe project configuration metadata.
+
+
+## Confirmed server data discovery results (2026-12-06)
+
+A subsequent read-only run of `scripts/discover_server_data.py` completed successfully. These results supersede the earlier list of unverified discovery targets:
+
+### World and advancement paths
+
+- `world/advancements/` exists and contains **3 JSON files**.
+- Each listed advancement file is **25 bytes**. The filenames are UUIDs; UUID values are intentionally not copied into this repository.
+- The file contents have **not** been inspected yet. Do not assume these are valid populated advancement records; inspect sanitized samples before designing the parser.
+- `world/ftbquests/` exists.
+- `world/ftbteams/` exists.
+- `world/playerdata/` and `world/stats/` exist.
+- `world/data/` exists. Its top-level listing included general world/mod data files and a `lootr/` directory; no obvious FTB Teams or FTB Quests file was identified in that top-level listing.
+
+### FTB Quests configuration and installed mods
+
+- `config/ftbquests/quests/` exists. Its nested contents have not yet been listed.
+- `defaultconfigs/ftbquests/` exists and contains `client-config.snbt`.
+- `defaultconfigs/ftbchunks/` and `defaultconfigs/ftbranks/` exist.
+- The following installed mod jars were found in `mods/`:
+  - `ftb-quests-forge-2001.4.22.jar`
+  - `ftb-teams-forge-2001.3.2.jar`
+  - `ftb-library-forge-2001.2.13.jar`
+  - `ftb-chunks-forge-2001.3.8.jar`
+  - `ftb-essentials-forge-2001.2.4.jar`
+  - `ftb-ranks-forge-2001.1.7.jar`
+  - `ftb-xmod-compat-forge-2.1.3.jar`
+  - `emi-1.1.24+1.20.1+forge.jar`
+  - `Patchouli-1.20.1-85-FORGE.jar`
+
+### Discovery limitations and next step
+
+This discovery was a directory/name/size inventory, not a content parser. It confirms the relevant world directories and installed mod versions, but does **not** yet reveal:
+- the actual file layout and format inside `world/ftbquests/` and `world/ftbteams/`;
+- whether quest definitions are stored in the world save, `config/ftbquests/quests/`, or both;
+- how FTB Teams stores team membership and shared quest progress;
+- the structure and meaning of the 25-byte advancement JSON files.
+
+Next step: extend the read-only discovery script to list the nested contents of `world/ftbquests/`, `world/ftbteams/`, `config/ftbquests/quests/`, and relevant player metadata, then inspect only small, sanitized sample files. Do not download the 1.75 GB archive found in the server root as part of this discovery. Do not copy UUIDs, player names, credentials, or private save contents into Git.
