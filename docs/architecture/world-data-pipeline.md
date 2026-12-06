@@ -346,7 +346,7 @@ The script requires the project's existing dependencies `paramiko` and `python-d
 
 - Script committed to the discovery branch.
 - The script has not yet been run against the live server; its output must be reviewed before making schema claims.
-- The SNBT parser is a lightweight structural inspection parser. It is not yet a production-grade SNBT implementation and must be validated against actual files, especially typed arrays, escaped strings, and any comments or unusual syntax.
+- `scripts/ftb_snbt.py` now provides a dedicated structural parser for FTB's newline-separated SNBT dialect, including optional commas, nested compounds/lists, quoted strings, typed numeric suffixes, and typed arrays. It is an inspection parser and still requires validation against the live server files.
 - No UUID-to-player mapping or personal/team quest attribution has been confirmed yet.
 - Do not implement the production importer until the live inspection output and in-game cross-checks establish the real schema.
 
@@ -431,9 +431,10 @@ The user's second read-only command also confirmed that the chapter sample is lo
 
 ### Revised parser phase
 
-Before implementing the production collector:
-1. Replace the generic SNBT parser path with an FTB-SNBT-compatible parser.
-2. Add sanitized fixtures from one chapter, one progress file, one party file, and one player file.
-3. Test nested compounds/lists, newline separators, inline compounds, quoted strings, escaped characters, and typed numbers.
-4. Only after successful parsing, determine whether each progress file is player-scoped or team-scoped and map opaque IDs to quest/task definitions.
-5. Verify completion state against the in-game quest book before treating parsed values as authoritative progress.
+Progress:
+1. **Implemented:** replace the generic parser path with `scripts/ftb_snbt.py`, a parser for FTB's formatted SNBT dialect.
+2. **Implemented:** add sanitized synthetic unit fixtures in `tests/test_ftb_snbt.py`.
+3. **Implemented in tests:** nested compounds/lists, newline separators, inline commas, quoted/escaped strings, typed numeric suffixes, typed arrays, and malformed trailing content.
+4. **Next:** run the unit tests locally, then run the read-only inspector against the live server and review any parse errors.
+5. Only after successful live parsing, determine whether each progress file is player-scoped or team-scoped and map opaque IDs to quest/task definitions.
+6. Verify completion state against the in-game quest book before treating parsed values as authoritative progress.
