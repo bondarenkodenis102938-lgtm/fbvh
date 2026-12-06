@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import sys
 import stat
 from collections import Counter
 from dotenv import load_dotenv
@@ -22,73 +21,6 @@ MAX_FILES = 100
 MAX_DEPTH = 7
 UUID_RE = re.compile(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b")
 SENSITIVE_KEY_RE = re.compile(r"(uuid|player|owner|name|member|user|team.?id)", re.I)
-
-class Parser:
-    """Small SNBT structural parser. Preserves structure, not source formatting."""
-    token_re = re.compile(
-        r'\s*(?:(?P<punct>[{}\[\],:])|(?P<quoted>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|(?P<bare>[^{}\[\],:\s]+))',
-        re.S,
-    )
-    def __init__(self, source):
-        self.tokens = []
-        pos = 0
-        while pos < len(source):
-            m = self.token_re.match(source, pos)
-            if not m:
-                if source[pos:].strip() == "":
-                    break
-                raise ValueError(f"Unrecognized SNBT near offset {pos}")
-            self.tokens.append(m.group("punct") or m.group("quoted") or m.group("bare"))
-            pos = m.end()
-        self.i = 0
-
-    def peek(self):
-        return self.tokens[self.i] if self.i < len(self.tokens) else None
-
-    def pop(self):
-        t = self.peek()
-        if t is None:
-            raise ValueError("Unexpected end of SNBT")
-        self.i += 1
-        return t
-
-    def parse(self):
-        return self.value()
-
-    def value(self):
-        t = self.peek()
-        if t == "{":
-            self.pop()
-            obj = {}
-            while self.peek() != "}":
-                if self.peek() is None: raise ValueError("Unclosed compound")
-                key = self.pop()
-                if key in (",", ":"): raise ValueError("Unexpected delimiter")
-                if key[:1] in ('"', "'"):
-                    key = key[1:-1]
-                if self.pop() != ":": raise ValueError("Expected colon")
-                obj[key] = self.value()
-                if self.peek() == ",": self.pop()
-                elif self.peek() != "}": raise ValueError("Expected comma or }")
-            self.pop()
-            return obj
-        if t == "[":
-            self.pop()
-            # Typed arrays use [B;...], [I;...], [L;...]
-            if self.peek() and re.fullmatch(r"[BILbili];", self.peek()):
-                self.pop()
-            arr = []
-            while self.peek() != "]":
-                if self.peek() is None: raise ValueError("Unclosed list")
-                arr.append(self.value())
-                if self.peek() == ",": self.pop()
-                elif self.peek() != "]": raise ValueError("Expected comma or ]")
-            self.pop()
-            return arr
-        t = self.pop()
-        if t[:1] in ('"', "'"):
-            return t[1:-1]
-        return t
 
 def clean_scalar(value, key=""):
     if isinstance(value, (dict, list)):
