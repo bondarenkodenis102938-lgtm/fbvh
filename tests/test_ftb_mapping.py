@@ -46,6 +46,20 @@ class FtbMappingTests(unittest.TestCase):
         self.assertNotIn(player_id, repr(report))
         self.assertNotIn(party_id, repr(report))
 
+    def test_filename_uuid_can_resolve_progress_when_embedded_uuid_is_not_string(self):
+        player_id = "12345678-1234-4234-8234-123456789abc"
+        definitions = collect_definition_ids([])
+        report = analyze_progress(
+            [{"uuid": [1, 2, 3, 4], "_source_filename_uuid": player_id}],
+            [{"id": player_id}],
+            [],
+            definitions,
+        )
+        row = report["progress_files"][0]
+        self.assertEqual(row["scope"], "player")
+        self.assertEqual(row["identity_source"], "filename")
+        self.assertEqual(row["embedded_uuid_type"], "list")
+
     def test_invalid_uuid_does_not_match(self):
         definitions = collect_definition_ids([])
         report = analyze_progress([{"uuid": "not-a-uuid"}], [], [], definitions)
