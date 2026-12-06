@@ -1,0 +1,1 @@
+"""Gaika project scripts package."""
