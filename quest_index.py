@@ -442,8 +442,10 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
         status = ""
     done = {}
     progress_scope = None
+    player_found = False
     if player:
         p, personal, team, combined = _progress_maps(db, player)
+        player_found = p is not None
         done, progress_scope = _select_progress(personal, team, combined, scope) if p else ({}, "combined")
     scored = []
     for q in db.execute("SELECT * FROM qx_quest ORDER BY chapter_order").fetchall():
@@ -459,7 +461,7 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
             if not found_type:
                 continue
         is_done = q["quest_id"] in done
-        if status in ("done", "open") and (not player or (status == "done") != is_done):
+        if status in ("done", "open") and (not player_found or (status == "done") != is_done):
             continue
         title = q["title"].lower()
         task_types = [r["task_type"] for r in db.execute(
@@ -476,7 +478,7 @@ def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
     for _, q, task_types in scored[:limit]:
         row = _short(q)
         row["task_types"] = task_types
-        if player:
+        if player_found:
             row["done"] = q["quest_id"] in done
             row["progress_scope"] = progress_scope
         out.append(row)
@@ -508,7 +510,7 @@ def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") 
             d = {"quest_id": qid, "title": r["title"], "chapter": r["chapter_name"],
                  "tier": r["tier"], "resolved": True,
                  "url": "quest://" + qid}
-            if player:
+            if p:
                 d["done"] = qid in done
             return d
 
@@ -524,7 +526,7 @@ def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") 
                     raw = {}
                 entry = {"id": r[id_col], "type": r[kind_col],
                          "title": r["title"] if "title" in r.keys() else "", "data": raw}
-                if player and table == "quest_tasks":
+                if p and table == "quest_tasks":
                     observations = []
                     scopes = [("personal", p["uuid"])] if p else []
                     if p:
@@ -564,7 +566,7 @@ def get_quest_details(quest_id: str, player: str = "", scope: str = "combined") 
             "reward_items": [{"item": r["item_id"], "count": r["count"]} for r in db.execute(
                 "SELECT item_id,count FROM qx_item WHERE quest_id=? AND role='reward'", (q["quest_id"],))],
         }
-        if player:
+        if p:
             out["progress_scope"] = scope_name
             out["done"] = q["quest_id"] in done
             out["progress"] = {
@@ -601,8 +603,8 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                 continue
             node = {"quest_id": current, "title": row["title"], "chapter": row["chapter_name"],
                     "tier": row["tier"], "url": "quest://" + current,
-                    "done": current in done if player else None}
-            if player:
+                    "done": current in done if p else None}
+            if p:
                 node["progress"] = {"personal_done": current in personal,
                                     "team_done": current in team,
                                     "combined_done": current in combined}
@@ -629,7 +631,7 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                     "SELECT 1 FROM qx_quest WHERE quest_id=?", (endpoint,)).fetchone() is None:
                     unresolved.add(endpoint)
         return {"found": True, "root": quest_id, "direction": direction,
-                "progress_scope": scope_name if player else None,
+                "progress_scope": scope_name if p else None,
                 "nodes": list(nodes.values()), "edges": edges,
                 "unresolved_dependencies": sorted(unresolved),
                 "truncated": bool(queue) or len(nodes) >= 250}
