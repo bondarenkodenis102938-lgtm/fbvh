@@ -61,6 +61,53 @@ class WorldDatabaseTests(unittest.TestCase):
         notes = world_db.list_player_notes("TestPlayer", db_path=self.path)
         self.assertEqual(notes["notes"], [])
 
+    def test_quest_details_returns_tasks_rewards_and_dependencies(self):
+        now = 1
+        with world_db.connect(self.path) as db:
+            db.execute(
+                "INSERT INTO quest_chapters(chapter_id,filename,title,subtitle,icon,raw_json,source_hash,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                ("chapter-a", "chapter-a.snbt", "Chapter A", "", "", "{}", "hash", now),
+            )
+            db.execute(
+                """INSERT INTO quest_definitions(quest_id,chapter_id,title,description_json,dependencies_json,
+                   repeatable,raw_json,source_hash,updated_at) VALUES(?,?,?,?,?,?,?,?,?)""",
+                ("quest-a", "chapter-a", "Quest A", "[]", "[]", 0, '{"id":"quest-a"}', "hash", now),
+            )
+            db.execute(
+                """INSERT INTO quest_definitions(quest_id,chapter_id,title,description_json,dependencies_json,
+                   repeatable,raw_json,source_hash,updated_at) VALUES(?,?,?,?,?,?,?,?,?)""",
+                ("quest-b", "chapter-a", "Quest B", "[]", '["quest-a"]', 0, '{"id":"quest-b"}', "hash", now),
+            )
+            db.execute(
+                "INSERT INTO quest_tasks(task_id,quest_id,task_type,title,raw_json,updated_at) VALUES(?,?,?,?,?,?)",
+                ("task-b", "quest-b", "item", "Get item", '{"id":"task-b"}', now),
+            )
+            db.execute(
+                "INSERT INTO quest_rewards(reward_id,quest_id,reward_type,raw_json,updated_at) VALUES(?,?,?,?,?)",
+                ("reward-b", "quest-b", "item", '{"id":"reward-b"}', now),
+            )
+        details = world_db.get_quest_details("quest-b", self.path)
+        self.assertTrue(details["found"])
+        self.assertEqual(details["chapter_title"], "Chapter A")
+        self.assertEqual(details["resolved_dependencies"][0]["title"], "Quest A")
+        self.assertEqual(details["tasks"][0]["title"], "Get item")
+        self.assertEqual(details["rewards"][0]["reward_id"], "reward-b")
+
+    def test_list_quest_chapters_counts_quests(self):
+        with world_db.connect(self.path) as db:
+            db.execute(
+                "INSERT INTO quest_chapters(chapter_id,filename,title,subtitle,icon,raw_json,source_hash,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                ("chapter-b", "chapter-b.snbt", "Chapter B", "", "", "{}", "hash", 1),
+            )
+            db.execute(
+                """INSERT INTO quest_definitions(quest_id,chapter_id,title,description_json,dependencies_json,
+                   repeatable,raw_json,source_hash,updated_at) VALUES(?,?,?,?,?,?,?,?,?)""",
+                ("quest-c", "chapter-b", "Quest C", "[]", "[]", 0, "{}", "hash", 1),
+            )
+        chapters = world_db.list_quest_chapters(db_path=self.path)
+        chapter = next(item for item in chapters if item["chapter_id"] == "chapter-b")
+        self.assertEqual(chapter["quest_count"], 1)
+
     def test_note_constraints(self):
         with self.assertRaises(ValueError):
             world_db.save_player_note(
