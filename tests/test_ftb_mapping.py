@@ -24,7 +24,8 @@ class FtbMappingTests(unittest.TestCase):
         ])
         report = analyze_progress(
             [
-                {"uuid": player_id, "completed": {"Q1": 1}, "started": {"Q1": 1},
+                {"uuid": player_id, "_source_filename_uuid": player_id,
+                 "completed": {"Q1": 1}, "started": {"Q1": 1},
                  "task_progress": {"T1": 1}, "claimed_rewards": {}},
                 {"uuid": party_id, "completed": {"Q1": 1}, "started": {},
                  "task_progress": {"UNKNOWN": 1}, "claimed_rewards": {}},
@@ -38,6 +39,7 @@ class FtbMappingTests(unittest.TestCase):
             "player": 1, "team": 1, "unmatched": 1
         })
         self.assertEqual(report["players_found_in_party_ranks"], 1)
+        self.assertTrue(report["progress_files"][0]["filename_uuid_matches_internal_uuid"])
         self.assertEqual(report["progress_files"][0]["completed_quest_matches"], 1)
         self.assertEqual(report["progress_files"][0]["task_progress_task_matches"], 1)
         self.assertEqual(report["progress_files"][1]["task_progress_task_matches"], 0)
