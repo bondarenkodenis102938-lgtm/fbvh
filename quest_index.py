@@ -384,33 +384,65 @@ def get_next_quests(player: str, chapter: str = "", limit: int = 10) -> dict:
                 "available_total": sum(counts.values()), "available_by_chapter": counts, "quests": result}
 
 
-def search_quests(query: str = "", limit: int = 15, player: str = "") -> list[dict]:
-    """Поиск по названию, главе, описанию И предметам (напр. 'electric blast furnace')."""
+def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
+                   chapter: str = "", tier: str = "", status: str = "",
+                   task_type: str = "") -> list[dict]:
+    """Поиск с независимыми фильтрами; status доступен только при переданном player."""
     limit = max(1, min(int(limit), 40))
     tokens = [t for t in re.split(r"[\s,]+", str(query).lower().strip()) if t][:6]
+    chapter = str(chapter or "").strip().lower()
+    tier = str(tier or "").strip().lower()
+    status = str(status or "").strip().lower()
+    task_type = str(task_type or "").strip().lower()
+    if status not in ("", "all", "done", "open"):
+        status = ""
+    done = {}
+    if player:
+        p, scopes = _scopes(db, player)
+        done = _done_map(db, scopes) if p else {}
+    scored = []
+    for q in db.execute("SELECT * FROM qx_quest ORDER BY chapter_order").fetchall():
+        if chapter and chapter not in (q["chapter_name"] + " " + q["chapter_file"]).lower():
+            continue
+        if tier and tier not in (q["tier"] or "").lower():
+            continue
+        if task_type:
+            found_type = db.execute(
+                "SELECT 1 FROM quest_tasks WHERE quest_id=? AND lower(task_type) LIKE ? LIMIT 1",
+                (q["quest_id"], "%" + task_type + "%"),
+            ).fetchone()
+            if not found_type:
+                continue
+        is_done = q["quest_id"] in done
+        if status in ("done", "open") and (not player or (status == "done") != is_done):
+            continue
+        title = q["title"].lower()
+        task_types = " ".join(r["task_type"] for r in db.execute(
+            "SELECT DISTINCT task_type FROM quest_tasks WHERE quest_id=?", (q["quest_id"],)))
+        hay = " ".join((title, q["chapter_name"].lower(), (q["items_text"] or "").lower().replace("_", " "),
+                        (q["description"] or "").lower(), task_types.lower()))
+        if tokens and not all(t.replace("_", " ") in hay for t in tokens):
+            continue
+        score = sum(2 for t in tokens if t in title) + sum(
+            1 for t in tokens if t in (q["items_text"] or "").lower())
+        scored.append((-score, q, task_types.split()))
+    scored.sort(key=lambda x: x[0])
+    out = []
+    for _, q, task_types in scored[:limit]:
+        row = _short(q)
+        row["task_types"] = task_types
+        if player:
+            row["done"] = q["quest_id"] in done
+        out.append(row)
+    return out
+
+
+def search_quests(query: str = "", limit: int = 15, player: str = "", chapter: str = "",
+                  tier: str = "", status: str = "", task_type: str = "") -> list[dict]:
+    """Поиск по тексту плюс фильтры по главе, этапу, статусу и типу задачи."""
     with connect() as db:
         ensure_index(db)
-        done = {}
-        if player:
-            p, scopes = _scopes(db, player)
-            done = _done_map(db, scopes) if p else {}
-        scored = []
-        for q in db.execute("SELECT * FROM qx_quest ORDER BY chapter_order").fetchall():
-            title = q["title"].lower()
-            hay = " ".join((title, q["chapter_name"].lower(), (q["items_text"] or "").lower().replace("_", " "),
-                            (q["description"] or "").lower()))
-            if tokens and not all(t.replace("_", " ") in hay for t in tokens):
-                continue
-            score = sum(2 for t in tokens if t in title) + sum(1 for t in tokens if t in (q["items_text"] or "").lower())
-            scored.append((-score, q))
-        scored.sort(key=lambda x: x[0])
-        out = []
-        for _, q in scored[:limit]:
-            row = _short(q)
-            if player:
-                row["done"] = q["quest_id"] in done
-            out.append(row)
-        return out
+        return _search_quests(db, query, limit, player, chapter, tier, status, task_type)
 
 
 def get_quest_details(quest_id: str, player: str = "") -> dict:
@@ -475,8 +507,12 @@ QUEST_TOOL_SPECS = [
         "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {
         "name": "search_quests",
-        "description": "Искать квесты по названию, главе, описанию и предметам (ищи по id предмета на английском, например 'electric blast furnace' или 'hv_polarizer'). Если передан player, у каждого квеста будет done.",
-        "parameters": {"type": "object", "properties": {"query": _P, "player": _P, "limit": {"type": "integer", "minimum": 1, "maximum": 40}}, "required": ["query"]}}},
+        "description": "Искать квесты по названию, описанию и предметам. Дополнительно фильтруй по chapter (часть названия главы), tier (STONE/METAL/STEAM/LV/MV/HV/EV/IV), task_type (тип задачи из FTB) и status (done/open). Для status обязательно передай player. Можно сочетать несколько фильтров в одном вызове. Ищи предметы по английскому ID, например 'electric blast furnace'.",
+        "parameters": {"type": "object", "properties": {
+            "query": _P, "player": _P, "chapter": _P, "tier": _P,
+            "status": {"type": "string", "enum": ["done", "open", "all"]},
+            "task_type": _P, "limit": {"type": "integer", "minimum": 1, "maximum": 40}
+        }, "required": ["query"]}}},
     {"type": "function", "function": {
         "name": "get_quest_details",
         "description": "Один квест по ID: описание, что нужно сделать, что открывает, награды. С player показывает, что уже закрыто.",
@@ -495,7 +531,11 @@ def run_quest_tool(name: str, args: dict) -> Any:
     if name == "list_quest_chapters":
         return list_quest_chapters()
     if name == "search_quests":
-        return search_quests(args.get("query", ""), args.get("limit", 15), args.get("player", ""))
+        return search_quests(
+            args.get("query", ""), args.get("limit", 15), args.get("player", ""),
+            args.get("chapter", ""), args.get("tier", ""), args.get("status", ""),
+            args.get("task_type", ""),
+        )
     if name == "get_quest_details":
         return get_quest_details(args["quest_id"], args.get("player", ""))
     return {"error": "unknown quest tool"}
