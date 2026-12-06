@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import stat
 from collections import Counter
 from dotenv import load_dotenv
 import paramiko
@@ -156,7 +157,7 @@ def main():
             try:
                 for entry in sftp.listdir_attr(f"{root}/{folder}"):
                     remote = f"{root}/{folder}/{entry.filename}"
-                    if entry.st_mode is not None and not paramiko.sftp_attr.S_ISDIR(entry.st_mode):
+                    if entry.st_mode is not None and not stat.S_ISDIR(entry.st_mode):
                         if entry.filename.lower().endswith((".snbt", ".json")):
                             targets.append((folder, remote, entry.st_size or 0))
             except IOError as exc:
