@@ -271,7 +271,11 @@ def _done_map(db, scopes) -> dict[str, int]:
     """quest_id -> время закрытия (мс). Личный и командный прогресс объединены."""
     done: dict[str, int] = {}
     for st, sid in scopes:
-        for r in db.execute("SELECT quest_id,done_ms FROM v_quest_done WHERE scope_type=? AND scope_id=?", (st, sid)):
+        for r in db.execute(
+            """SELECT d.quest_id,d.done_ms FROM v_quest_done d
+               JOIN qx_quest q ON q.quest_id=d.quest_id
+               WHERE d.scope_type=? AND d.scope_id=?""", (st, sid)
+        ):
             done[r["quest_id"]] = max(done.get(r["quest_id"], 0), r["done_ms"] or 0)
     return done
 
@@ -385,11 +389,18 @@ def get_next_quests(player: str, chapter: str = "", limit: int = 10, scope: str 
         stage_order = next((r["tier_order"] for r in db.execute(
             "SELECT DISTINCT tier,tier_order FROM qx_quest WHERE tier=?", (stage,))), None)
         available = []
+        unresolved_dependencies = set()
         for q in db.execute("SELECT * FROM qx_quest ORDER BY chapter_order").fetchall():
             if q["quest_id"] in done:
                 continue
             deps = [r["dep_id"] for r in db.execute("SELECT dep_id FROM qx_dep WHERE quest_id=?", (q["quest_id"],))]
-            if all(d in done for d in deps):
+            known_deps = set()
+            for dep_id in deps:
+                if db.execute("SELECT 1 FROM qx_quest WHERE quest_id=?", (dep_id,)).fetchone():
+                    known_deps.add(dep_id)
+                else:
+                    unresolved_dependencies.add(dep_id)
+            if all(d in done for d in known_deps) and len(known_deps) == len(deps):
                 available.append(q)
         counts: dict[str, int] = {}
         for q in available:
@@ -413,7 +424,8 @@ def get_next_quests(player: str, chapter: str = "", limit: int = 10, scope: str 
                 "progress_scope": scope_name,
                 "progress_breakdown": {"personal_completed": len(personal), "team_completed": len(team),
                                        "combined_completed": len(combined)},
-                "available_total": sum(counts.values()), "available_by_chapter": counts, "quests": result}
+                "available_total": sum(counts.values()), "available_by_chapter": counts, "quests": result,
+                "unresolved_dependency_ids": sorted(unresolved_dependencies)}
 
 
 def _search_quests(db, query: str = "", limit: int = 15, player: str = "",
@@ -578,6 +590,7 @@ def get_quest_tree(quest_id: str, player: str = "", scope: str = "combined",
                 other = source if rel == "requires" else target
                 if other not in visited and depth < max_depth:
                     queue.append((other, depth + 1))
+        edges = list({(e["from"], e["to"], e["type"]): e for e in edges}.values())
         for edge in edges:
             for endpoint in (edge["from"], edge["to"]):
                 if endpoint not in nodes and db.execute(
