@@ -218,7 +218,7 @@ def main():
             except Exception as exc:
                 print("SNBT structural parse failed:", type(exc).__name__, str(exc)[:160])
                 # Fallback: show key names only, never raw values.
-                keys = re.findall(r'(?m)(?:^|[{,\\s])([A-Za-z0-9_.+-]+)\\s*:', content)
+                keys = re.findall(r'(?m)(?:^|[{,\s])([A-Za-z0-9_.+-]+)\s*:', content)
                 print("Detected keys:", ", ".join(dict.fromkeys(keys[:100])) or "(none)")
         if len(targets) > MAX_FILES:
             print(f"\nNOTE: inspected first {MAX_FILES} of {len(targets)} candidate files.")
